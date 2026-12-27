@@ -119,7 +119,7 @@ export function buildScan(rows,lookback,catalog,source,from,to){
     const issuer=catalog[a.ticker];
     return {
       ticker:a.ticker,name:issuer?.name||history.rows.at(-1).name||'',
-      band:issuer?.band||null,signal:a.signal,price:a.price,acc:a.acc,dist:a.dist,
+      band:issuer?.band||null,signal:a.signal,price:a.price,resistance:a.resistance,acc:a.acc,dist:a.dist,
       score:a.score,volRatio:a.volRatio,breakdown:a.breakdown,confidence:a.confidence,
       ...moment(history,a,lookback)
     };

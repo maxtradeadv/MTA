@@ -78,24 +78,26 @@ figure { margin: 0; }
 
 .pareto-legend p { color: var(--muted); font-size: .84rem; margin-top: 7px; }
 .rank-table { width: 100%; border-collapse: collapse; text-align: left; table-layout: fixed; }
-.rank-table th, .rank-table td { padding: 8px 4px; border-bottom: 1px solid var(--line); }
+.rank-table th, .rank-table td { padding: 4px; border-bottom: 1px solid var(--line); }
 .rank-table th { color: var(--muted); font-size: .74rem; }
 .rank-table td { font-size: .85rem; }
 .rank-table th:first-child { width: 4%; }
 .rank-table th:nth-child(2) { width: 18%; }
 .rank-table th:nth-child(n+3):nth-child(-n+5) { width: 7%; }
-.rank-table th:nth-child(6) { width: 14%; }
+.rank-table th:nth-child(6) { width: 11%; }
+.rank-table th:nth-child(7) { width: 12%; }
+.rank-table .resistance { font-variant-numeric: tabular-nums; }
 .rank-table .phase { flex-direction: column; align-items: flex-start; overflow-wrap: anywhere; }
-.rank-table .phase svg { max-width: 100%; }
-.backtest-chart { display: block; width: 100%; max-width: 500px; margin: auto; }
+.rank-table .phase svg { width: 52px; max-width: 100%; }
+.backtest-chart { display: block; width: 100%; max-width: 300px; margin: auto; }
 @media (max-width: 650px) {
   .rank-table, .rank-table thead, .rank-table tbody { display: block; }
-  .rank-table tr { display: grid; grid-template-columns: 18px minmax(0, 1fr) repeat(3, 39px) minmax(55px, .75fr); align-items: center; }
+  .rank-table tr { display: grid; grid-template-columns: 16px minmax(0, 1fr) repeat(3, 34px) minmax(50px, .65fr) minmax(49px, .65fr); align-items: center; }
   .rank-table tr > th { width: auto !important; font-size: .65rem; }
   .rank-table td, .rank-table th { border: 0; padding-inline: 2px; }
   .rank-table td:nth-child(2) { overflow-wrap: anywhere; }
   .rank-table .phase { font-size: .61rem; }
   .rank-table th:last-child { position: absolute; width: 1px !important; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .rank-table .chart-cell { grid-column: 1 / -1; padding-bottom: 10px; }
+  .rank-table .chart-cell { grid-column: 1 / -1; padding-bottom: 5px; }
   .rank-table tr { border-bottom: 1px solid var(--line); }
 }

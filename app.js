@@ -55,7 +55,7 @@ function backtestChart(stock, scale = chartScale([stock])) {
   const rows = stock.backtest || [];
   if (!rows.some(row => row.count > 0)) return '<span class="condition">Belum ada sampel backtest.</span>';
   const x = i => 66 + 62 * i;
-  const top = 15, bottom = 95, height = bottom - top;
+  const top = 12, bottom = 78, height = bottom - top;
   const percentY = value => bottom - height * (value - scale.minPercent) / (scale.maxPercent - scale.minPercent);
   const signalY = value => bottom - height * value / scale.signals;
   const path = (key, position) => {
@@ -81,13 +81,13 @@ function backtestChart(stock, scale = chartScale([stock])) {
       <text x="286" y="${y + 3}" fill="#405b50">${value}</text>`;
   }).join('');
   const description = rows.map(row => `T+${row.h}: return ${percentage(row.return)}, hit rate ${percentage(row.hitRate, 0)}, ${row.count} sinyal`).join('; ');
-  return `<svg class="backtest-chart" viewBox="0 0 332 116" role="img" aria-label="${escapeHTML(description)}" font-size="10">
+  return `<svg class="backtest-chart" viewBox="0 0 332 98" role="img" aria-label="${escapeHTML(description)}" font-size="10">
     <title>${escapeHTML(description)}</title>
     <path d="M40 ${top}V${bottom}H278V${top}" fill="none" stroke="#91a89b"/>
     ${leftAxis}${rightAxis}
     ${rows.map((row, i) => `<rect x="${x(i)-10}" y="${signalY(row.count)}" width="20"
       height="${bottom-signalY(row.count)}" fill="#e6eee9" stroke="#a4bbae"/>
-      <text x="${x(i)}" y="109" text-anchor="middle" fill="#15251f">T+${row.h}</text>`).join('')}
+      <text x="${x(i)}" y="92" text-anchor="middle" fill="#15251f">T+${row.h}</text>`).join('')}
     <path d="${path('return', percentY)}" fill="none" stroke="#b43a34" stroke-width="2"/>
     <path d="${path('hitRate', percentY)}" fill="none" stroke="#126746" stroke-width="2"/>
     ${dots('return', percentY, '#b43a34')}${dots('hitRate', percentY, '#126746')}
@@ -97,7 +97,8 @@ function backtestChart(stock, scale = chartScale([stock])) {
 function paretoTable(stocks, side) {
   if (!stocks.length) return `<p>Belum ada kandidat ${side} yang memenuhi syarat.</p>`;
   const scale = chartScale(stocks);
-  const headers = ['#', 'Emiten', 'Accum', 'Distrib', 'Timing', 'Fase', 'Backtest'];
+  const price = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 });
+  const headers = ['#', 'Emiten', 'Accum', 'Distrib', 'Timing', 'Ref. Resistance', 'Fase', 'Backtest'];
   return `<table class="rank-table" aria-label="Pareto ${side}">
     <thead><tr>${headers.map(label => `<th scope="col">${label}</th>`).join('')}</tr></thead>
     <tbody>${stocks.map((stock, i) => {
@@ -108,7 +109,9 @@ function paretoTable(stocks, side) {
         <button class="ticker" type="button" data-ticker="${escapeHTML(stock.ticker)}">${escapeHTML(stock.ticker)}</button>
         <p class="company">${escapeHTML(stock.name)}</p></td>
         <td>${number(stock.acc)}</td><td>${number(stock.dist)}</td>
-        <td>${number(stock.timing)}</td><td>${phaseGraphic(stock) || '—'}</td>
+        <td>${number(stock.timing)}</td>
+        <td class="resistance">${Number.isFinite(stock.resistance) ? price.format(stock.resistance) : '—'}</td>
+        <td>${phaseGraphic(stock) || '—'}</td>
         <td class="chart-cell">${backtestChart(stock, scale)}</td></tr>`;
     }).join('')}</tbody></table>`;
 }
