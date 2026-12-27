@@ -58,17 +58,21 @@
             </div>
           </div>
         </section>
+        <section class="card pareto-legend" aria-label="Legenda Pareto">
+          <h2>Cara membaca Pareto</h2>
+          <p><strong>Backtest</strong> · Merah: return net (%) di kiri. Hijau: hit rate (%) di kanan. Batang: jumlah sinyal pada skala paling kanan. T+X dihitung dalam sesi bursa. Return SELL menunjukkan potensi penurunan yang dihindari setelah biaya.</p>
+        <p><strong>Fundamental</strong> · <span class="dot purple"></span> Sehat + murah · <span class="dot green"></span> Sehat · <span class="dot yellow"></span> Moderat · <span class="dot orange"></span> Lemah · <span class="dot red"></span> Buruk · <span class="dot"></span> Data belum tersedia</p>
+          <p><strong>Fase</strong> · Titik merah menandai posisi fase. Accum, Distrib, dan Timing memakai skala 0–100. Kandidat diurutkan berdasarkan Timing tertinggi.</p>
+        </section>
         <section class="card">
           <h2>🏆 Pareto Top 5 BUY</h2>
-          <p class="condition"><strong>BUY condition</strong> · Score ↑ · Accum ↑ · Dist ↓ · Trend ↑</p>
+          <p class="condition"><strong>Syarat BUY</strong> · Accum ≥ 68, Distrib &lt; 58, penalti chase &lt; 35.</p>
           <div id="buy-list" class="rank-list"></div>
-          <p class="note">Strength dan Timing memakai skala 0–100. Strength menentukan kelayakan sinyal. Timing mengurutkan kandidat. Grafik fase menunjukkan posisi dalam siklus; backtest diukur dari sinyal historis.</p>
         </section>
         <section class="card">
           <h2>⚠️ Pareto Top 5 SELL</h2>
-          <p class="condition"><strong>SELL condition</strong> · Score ↓ · Accum ↓ · Dist ↑ · Trend ↓</p>
+          <p class="condition"><strong>Syarat SELL</strong> · Distrib ≥ 65, Accum &lt; 58.</p>
           <div id="sell-list" class="rank-list"></div>
-          <p class="note">Distrib dan Timing memakai skala 0–100. Fase membedakan Breakdown dan Panic / Late Exit. Return SELL menunjukkan potensi penurunan yang dihindari setelah biaya.</p>
         </section>
         <section class="card" id="detail" hidden aria-live="polite"></section>
       </div>
@@ -84,7 +88,6 @@
         <h2>APP LOG</h2>
         <p>AUTO · Daily Remote CSV → Yahoo Finance · hasil tersimpan lokal</p>
         <p id="metadata"></p>
-        <p>Fundamental · <span class="dot purple"></span> Sehat + murah · <span class="dot green"></span> Sehat · <span class="dot yellow"></span> Moderat · <span class="dot orange"></span> Lemah · <span class="dot red"></span> Buruk · <span class="dot"></span> Data belum tersedia</p>
       </section>
     </div>
     <footer><strong>Disclaimer</strong> · Algoritme Maxsave memindai emiten Bursa Efek Indonesia untuk membantu analisis. Informasi ini bukan ajakan membeli atau menjual. Investasi di bursa berisiko tinggi. Pertimbangkan setiap keputusan dengan matang.</footer>

@@ -41,53 +41,70 @@ function phaseGraphic(stock) {
     </svg><span>${escapeHTML(stock.phase)}</span></div>`;
 }
 
-function backtestChart(stock) {
-  if (!stock.backtest) return '';
-  const rows = stock.backtest;
-  const maxReturn = Math.max(1, ...rows.map(row => Math.abs(row.return ?? 0)));
-  const maxSignals = Math.max(1, ...rows.map(row => row.count));
-  const x = i => 48 + 67 * i;
-  const netY = value => 53 - value / maxReturn * 38;
-  const hitY = value => 91 - value / 100 * 76;
-  const path = (key, scale) => {
+function chartScale(stocks) {
+  const rows = stocks.flatMap(stock => stock.backtest || []);
+  return {
+    net: Math.max(1, Math.ceil(Math.max(0, ...rows.map(row => Math.abs(row.return ?? 0))))),
+    signals: Math.max(2, 2 * Math.ceil(Math.max(0, ...rows.map(row => row.count)) / 2)),
+  };
+}
+
+function backtestChart(stock, scale = chartScale([stock])) {
+  const rows = stock.backtest || [];
+  if (!rows.some(row => row.count > 0)) return '<span class="condition">Belum ada sampel backtest.</span>';
+  const x = i => 58 + 60 * i;
+  const top = 15, bottom = 95, height = bottom - top;
+  const netY = value => top + height * (1 - value / scale.net) / 2;
+  const hitY = value => bottom - height * value / 100;
+  const signalY = value => bottom - height * value / scale.signals;
+  const path = (key, position) => {
     let drawing = false;
     return rows.map((row, i) => {
       if (!Number.isFinite(row[key])) { drawing = false; return ''; }
-      const instruction = drawing ? 'L' : 'M';
+      const command = drawing ? 'L' : 'M';
       drawing = true;
-      return `${instruction}${x(i)},${scale(row[key])}`;
+      return `${command}${x(i)},${position(row[key])}`;
     }).join(' ');
   };
-  const dots = (key, scale, color) => rows.map((row, i) => Number.isFinite(row[key])
-    ? `<circle cx="${x(i)}" cy="${scale(row[key])}" r="2.5" fill="${color}"/>` : '').join('');
-  return `<figure class="chart">
-    <figcaption>Backtest View · ${escapeHTML(stock.ticker)}</figcaption>
-    <svg viewBox="0 0 300 100" aria-hidden="true">
-      <path d="M15 11V92H283V11 M15 53H283" fill="none" stroke="#c8d7ce"/>
-      ${rows.map((row,i) => `<rect x="${x(i)-10}" y="${92-70*row.count/maxSignals}"
-        width="20" height="${70*row.count/maxSignals}" fill="#e6eee9" stroke="#a4bbae"/>`).join('')}
-      <path d="${path('return',netY)}" fill="none" stroke="#b43a34" stroke-width="2"/>
-      <path d="${path('hitRate',hitY)}" fill="none" stroke="#126746" stroke-width="2"/>
-      ${dots('return',netY,'#b43a34')}${dots('hitRate',hitY,'#126746')}
-    </svg>
-    <div class="chart-data">${rows.map(row => `<div><strong>T+${row.h}</strong>
-      <span>${percentage(row.return)} net</span><span>${percentage(row.hitRate,0)} hit</span><span>${row.count} sinyal</span></div>`).join('')}</div>
-    <p class="chart-key">Merah · return net (garis tengah 0%) · Hijau · hit rate · Batang · jumlah sinyal</p>
-  </figure>`;
+  const dots = (key, position, color) => rows.map((row, i) => Number.isFinite(row[key])
+    ? `<circle cx="${x(i)}" cy="${position(row[key])}" r="2.5" fill="${color}"/>` : '').join('');
+  const ticks = [0, .5, 1].map(ratio => {
+    const y = top + height * ratio;
+    return `<path d="M36 ${y}H260" stroke="#c8d7ce"/>
+      <text x="32" y="${y + 3}" text-anchor="end" fill="#b43a34">${scale.net * (1 - 2 * ratio)}%</text>
+      <text x="265" y="${y + 3}" fill="#126746">${100 * (1 - ratio)}%</text>
+      <text x="324" y="${y + 3}" text-anchor="end" fill="#405b50">${scale.signals * (1 - ratio)}</text>`;
+  }).join('');
+  const description = rows.map(row => `T+${row.h}: return ${percentage(row.return)}, hit rate ${percentage(row.hitRate, 0)}, ${row.count} sinyal`).join('; ');
+  return `<svg class="backtest-chart" viewBox="0 0 332 116" role="img" aria-label="${escapeHTML(description)}" font-size="10">
+    <title>${escapeHTML(description)}</title>
+    ${ticks}
+    ${rows.map((row, i) => `<rect x="${x(i)-10}" y="${signalY(row.count)}" width="20"
+      height="${bottom-signalY(row.count)}" fill="#e6eee9" stroke="#a4bbae"/>
+      <text x="${x(i)}" y="109" text-anchor="middle" fill="#15251f">T+${row.h}</text>`).join('')}
+    <path d="${path('return', netY)}" fill="none" stroke="#b43a34" stroke-width="2"/>
+    <path d="${path('hitRate', hitY)}" fill="none" stroke="#126746" stroke-width="2"/>
+    ${dots('return', netY, '#b43a34')}${dots('hitRate', hitY, '#126746')}
+  </svg>`;
 }
 
-function rank(stock, i) {
-  const band = Object.hasOwn(bands, stock.band) ? stock.band : '';
-  const label = bands[band] || 'Data fundamental belum tersedia';
-  return `<article class="rank-row">
-    <div><div class="stock-top"><div>
-      <h3>${i + 1}. <span class="dot ${band}" title="${label}" role="img" aria-label="${label}"></span>
-      <button class="ticker" type="button" data-ticker="${escapeHTML(stock.ticker)}">${escapeHTML(stock.ticker)}</button></h3>
-      <p class="company">${escapeHTML(stock.name)}</p>
-    </div><dl class="stock-metrics">${metric(stock.signal === 'BUY' ? 'Strength' : 'Distrib', number(stock.score))}
-      ${metric('Timing', number(stock.timing))}</dl></div>
-    ${phaseGraphic(stock)}</div>${backtestChart(stock)}
-  </article>`;
+function paretoTable(stocks, side) {
+  if (!stocks.length) return `<p>Belum ada kandidat ${side} yang memenuhi syarat.</p>`;
+  const scale = chartScale(stocks);
+  const headers = ['#', 'Emiten', 'Accum', 'Distrib', 'Timing', 'Fase', 'Backtest'];
+  return `<table class="rank-table" aria-label="Pareto ${side}">
+    <thead><tr>${headers.map(label => `<th scope="col">${label}</th>`).join('')}</tr></thead>
+    <tbody>${stocks.map((stock, i) => {
+      const band = Object.hasOwn(bands, stock.band) ? stock.band : '';
+      const label = bands[band] || 'Data fundamental belum tersedia';
+      return `<tr><td>${i + 1}</td><td>
+        <span class="dot ${band}" title="${label}" role="img" aria-label="${label}"></span>
+        <button class="ticker" type="button" data-ticker="${escapeHTML(stock.ticker)}">${escapeHTML(stock.ticker)}</button>
+        <p class="company">${escapeHTML(stock.name)}</p></td>
+        <td>${number(stock.acc)}</td><td>${number(stock.dist)}</td>
+        <td>${number(stock.timing)}</td><td>${phaseGraphic(stock) || '—'}</td>
+        <td class="chart-cell">${backtestChart(stock, scale)}</td></tr>`;
+    }).join('')}</tbody></table>`;
 }
 
 function display(result) {
@@ -112,8 +129,8 @@ function display(result) {
     metric('Avg Vol Ratio', number(avg('volRatio'), 2) + 'x') +
     metric('Avg Distrib', number(avg('dist'))) + metric('Avg Breakdown Risk', number(avg('breakdown')));
   $('market-summary').textContent = `Akumulasi ${level(avg('acc'))}, distribusi ${level(avg('dist'))}. Risiko turun ${number(avg('breakdown'))}/100.`;
-  $('buy-list').innerHTML = buy.map(rank).join('') || '<p>Belum ada kandidat BUY yang memenuhi syarat.</p>';
-  $('sell-list').innerHTML = sell.map(rank).join('') || '<p>Belum ada kandidat SELL yang memenuhi syarat.</p>';
+  $('buy-list').innerHTML = paretoTable(buy, 'BUY');
+  $('sell-list').innerHTML = paretoTable(sell, 'SELL');
   $('metadata').textContent = `Data Connection · ${source} · ${results.length} emiten dianalisis · ${barCount} baris OHLCV · ${from} s.d. ${to} · Sesi terakhir ${latest}`;
   $('scan-form').hidden = true;
   $('payment').hidden = true;
