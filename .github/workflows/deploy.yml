@@ -70,6 +70,7 @@ jobs:
             throw Error('R2 bucket check returned HTTP ' + bucket.status);
           }
           JS
+          set -o pipefail
           if ! npm exec --yes --package=wrangler@4.177.0 -- wrangler deploy 2>&1 | tee "$RUNNER_TEMP/mta-wrangler.log"; then
             log="$RUNNER_TEMP/mta-wrangler.log"
             codes=$(grep -oE '\[code: [0-9]+\]' "$log" | sort -u | tr '\n' ' ' || true)
