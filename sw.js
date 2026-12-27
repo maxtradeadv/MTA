@@ -1,4 +1,4 @@
-const CACHE = 'stock-flow-v29';
+const CACHE = 'stock-flow-v30';
 const ASSETS = ['/', '/styles.css', '/app.js', '/capture.js', '/manifest.webmanifest',
   '/icon.svg', '/icon-180.png', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'];
 

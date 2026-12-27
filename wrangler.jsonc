@@ -9,12 +9,6 @@
     "run_worker_first": true
   },
   "keep_vars": true,
-  "r2_buckets": [
-    {
-      "binding": "SCAN_ORDERS",
-      "bucket_name": "mta-scan-orders"
-    }
-  ],
   "vars": {
     "MIDTRANS_PRODUCTION": "true",
     "APP_PRIVATE_ACCESS": "false"

@@ -1,6 +1,5 @@
 import { requireAccess } from './access.ts';
 import { createCheckoutHandler } from './checkout.ts';
-import { diskOrders } from './disk-orders.ts';
 import { frontendAssets } from './frontend-assets.ts';
 
 const checkout = createCheckoutHandler();
@@ -28,7 +27,7 @@ Deno.serve(async req => {
     if (guard) return guard;
   }
   if (pathname.startsWith('/api/scans/')) return checkout(
-    req, diskOrders, key, production,
+    req, key, production,
   );
 
   const file = frontendAssets.get(pathname);

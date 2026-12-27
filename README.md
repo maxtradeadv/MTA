@@ -1,10 +1,10 @@
 # MTA Stock Flow Scanner
 
-PWA untuk memindai akumulasi, distribusi, dan timing saham Indonesia. Pilih lookback 5 atau 30 sesi, lalu klik **Scan**. Server menyiapkan hasil dari 60 hari kalender dalam empat rentang 15 hari. Prioritas data adalah Daily Remote CSV, lalu Yahoo Finance jika data CSV belum cukup. Jika kalkulasi gagal, checkout tidak dibuat.
+PWA untuk memindai akumulasi, distribusi, dan timing saham Indonesia. Pilih lookback 5 atau 30 sesi, lalu klik **Scan**. Worker menyiapkan hasil dari 60 hari kalender dalam empat rentang 15 hari. Prioritas data adalah Daily Remote CSV, lalu Yahoo Finance jika data CSV belum cukup. Jika kalkulasi gagal, checkout tidak dibuat.
 
 ## Alur pembayaran
 
-Checkout Midtrans Snap mengenakan Rp1.900 per scan. Browser dialihkan ke halaman pembayaran Midtrans dan memeriksa status saat kembali. **Cek pembayaran** juga dapat digunakan untuk pembayaran yang belum langsung terkonfirmasi. Server mencocokkan ID pesanan dan nominal dengan status Midtrans sebelum mengirim hasil. Verifikasi saat ini memakai status order langsung dari API Midtrans dan tidak memakai `Signature_Secret_Key`. Hasil yang telah dibuka disimpan di browser untuk pencarian emiten dan ekspor PNG. Tutup atau kosongkan data situs untuk menghapus salinan browser.
+Checkout Midtrans Snap mengenakan Rp1.900 per scan. Browser dialihkan ke halaman pembayaran Midtrans dan memeriksa status saat kembali. **Cek pembayaran** juga dapat digunakan untuk pembayaran yang belum langsung terkonfirmasi. Server mencocokkan ID pesanan dan nominal dengan status Midtrans sebelum mengirim hasil. Verifikasi saat ini memakai status order langsung dari API Midtrans dan tidak memakai `Signature_Secret_Key`. Sebelum checkout, browser menyimpan hasil terenkripsi. Worker memverifikasi nominal dan status pembayaran sebelum membuka hasil untuk ID pesanan yang sama. Hasil terbuka disimpan di browser untuk pencarian emiten dan ekspor PNG. Gunakan browser yang sama hingga pembayaran terverifikasi. Rotasi Server Key Midtrans membuat hasil terenkripsi yang masih menunggu pembayaran tidak dapat dibuka. Tutup atau kosongkan data situs untuk menghapus salinan browser.
 
 ## Pengembangan lokal
 
@@ -17,11 +17,11 @@ deno test tests/checkout_test.ts
 deno check main.ts worker.ts
 ```
 
-Halaman MTA dapat dibuka tanpa login. Untuk mengaktifkan lagi mode akses privat, set `APP_PRIVATE_ACCESS=true` dan sediakan `APP_ACCESS_CODE` serta `APP_SESSION_SECRET` melalui konfigurasi rahasia server. Berikan `MIDTRANS_SERVER_KEY_MTA` melalui konfigurasi rahasia server. Pembayaran memakai Sandbox secara default. Pesanan Deno disimpan di `.mta-data/`. Gunakan penyimpanan persisten untuk mempertahankan pesanan setelah restart dan cadangkan direktori ini di lingkungan yang aksesnya terbatas.
+Halaman MTA dapat dibuka tanpa login. Untuk mengaktifkan lagi mode akses privat, set `APP_PRIVATE_ACCESS=true` dan sediakan `APP_ACCESS_CODE` serta `APP_SESSION_SECRET` melalui konfigurasi rahasia server. Berikan `MIDTRANS_SERVER_KEY_MTA` melalui konfigurasi rahasia server. Pembayaran memakai Sandbox secara default.
 
 ## Cloudflare Worker
 
-Buat atau pilih bucket R2 **privat** khusus pesanan. Konfigurasi `wrangler.jsonc` mengikat bucket `mta-scan-orders` sebagai `SCAN_ORDERS`. Sesuaikan nama bucket jika akun memakai nama lain. Pasang `MIDTRANS_SERVER_KEY_MTA` melalui Worker secrets. Konfigurasi Worker menonaktifkan login dengan `APP_PRIVATE_ACCESS=false`. `APP_SESSION_SECRET` hanya diperlukan dalam mode privat. Konfigurasi Worker memilih Production melalui `MIDTRANS_PRODUCTION=true`. Gunakan Server Key Production. Jika layanan di depan Worker mengganti origin, pastikan URL publik diteruskan dengan benar untuk callback checkout dan validasi request.
+Hasil scan dan data checkout disimpan di browser pelanggan. Pasang `MIDTRANS_SERVER_KEY_MTA` melalui Worker secrets. Konfigurasi Worker menonaktifkan login dengan `APP_PRIVATE_ACCESS=false`. `APP_SESSION_SECRET` hanya diperlukan dalam mode privat. Konfigurasi Worker memilih Production melalui `MIDTRANS_PRODUCTION=true`. Gunakan Server Key Production. Jika layanan di depan Worker mengganti origin, pastikan URL publik diteruskan dengan benar untuk callback checkout dan validasi request.
 
 Jika token deployment bernama `CLOUDFLARE_API_TOKEN2`, petakan ke `CLOUDFLARE_API_TOKEN` saat menjalankan Wrangler. Wrangler membaca ID akun dari `CLOUDFLARE_ACCOUNT_ID`.
 

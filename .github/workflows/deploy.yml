@@ -54,31 +54,12 @@ jobs:
             throw Error('The existing mta Worker needs a Midtrans Production Server Key.');
           }
 
-          const bucketUrl = api + '/r2/buckets';
-          const bucketName = 'mta-scan-orders';
-          const bucket = await fetch(bucketUrl + '/' + bucketName, { headers });
-          if (bucket.status === 404) {
-            const created = await fetch(bucketUrl, {
-              method: 'POST',
-              headers: { ...headers, 'Content-Type': 'application/json' },
-              body: JSON.stringify({ name: bucketName }),
-            });
-            if (!created.ok) throw Error('R2 bucket creation returned HTTP ' + created.status);
-          } else if (bucket.status === 403) {
-            console.log('::warning::Token cannot manage R2. Wrangler will validate the binding to the existing bucket.');
-          } else if (!bucket.ok) {
-            throw Error('R2 bucket check returned HTTP ' + bucket.status);
-          }
           JS
           set -o pipefail
           if ! npm exec --yes --package=wrangler@4.177.0 -- wrangler deploy 2>&1 | tee "$RUNNER_TEMP/mta-wrangler.log"; then
             log="$RUNNER_TEMP/mta-wrangler.log"
             codes=$(grep -oE '\[code: [0-9]+\]' "$log" | sort -u | tr '\n' ' ' || true)
-            if grep -qiE 'bucket.*(does not exist|not found)|could not find.*bucket' "$log"; then
-              echo "::error::Cloudflare could not find the mta-scan-orders R2 bucket. ${codes}"
-            else
-              echo "::error::Wrangler deploy failed. Cloudflare API codes: ${codes:-none reported}."
-            fi
+            echo "::error::Wrangler deploy failed. Cloudflare API codes: ${codes:-none reported}."
             exit 1
           fi
 

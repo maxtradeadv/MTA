@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const orderKey = 'mta-scan-order-v1';
+const orderKey = 'mta-scan-order-v2';
 const resultKey = 'mta-scan-result-v1';
 const phases = {
   'PRE-ACCUMULATION': [23, 39],
@@ -121,13 +121,12 @@ function display(result) {
   $('status').textContent = `Pembayaran terverifikasi · Lookback ${lookback} hari bursa`;
 }
 
-async function api(order, method = 'GET') {
+async function api(order, input) {
   const response = await fetch('/api/scans/' + order.id, {
-    method, cache: 'no-store',
-    ...(method === 'POST' ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lookback: order.lookback }) } : {}),
+    method: 'POST', cache: 'no-store',
+    headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input),
   });
   const body = await response.json().catch(() => null);
-  if (response.status === 404 && body?.state === 'missing') return body;
   if (!body) throw Error('Sesi berakhir. Muat ulang untuk masuk kembali.');
   if (!response.ok) throw Object.assign(Error(body.error || 'Pembayaran belum dapat diverifikasi.'), { status: response.status });
   return body;
@@ -148,10 +147,13 @@ async function verify() {
   $('verify').disabled = true;
   $('scan').disabled = true;
   try {
-    const result = await api(order);
+    const result = await api(order, { action: 'verify', envelope: order.envelope });
     if (result.state === 'paid') {
       display(result.snapshot);
-      try { localStorage.setItem(resultKey, JSON.stringify(result.snapshot)); }
+      try {
+        localStorage.setItem(resultKey, JSON.stringify(result.snapshot));
+        localStorage.removeItem(orderKey);
+      }
       catch { $('status').textContent += ' · Penyimpanan browser penuh.'; }
     } else if (result.state === 'closed') {
       localStorage.removeItem(orderKey);
@@ -160,7 +162,7 @@ async function verify() {
       for (const radio of $('scan-form').querySelectorAll('input')) radio.disabled = false;
       $('status').textContent = 'Pembayaran ditutup. Pilih Scan untuk memulai lagi.';
     } else if (result.state === 'pending') {
-      pending(result.checkout);
+      pending(order.checkout);
     }
   } catch (error) {
     $('status').textContent = error.message;
@@ -178,14 +180,21 @@ $('scan-form').addEventListener('submit', async event => {
   busy = true;
   $('scan').disabled = true;
   try {
-    const order = read(orderKey) || {
+    const order = {
       id: 'mta-' + crypto.randomUUID(), lookback: Number(new FormData(event.currentTarget).get('lookback')),
     };
-    localStorage.setItem(orderKey, JSON.stringify(order));
     $('status').textContent = 'Mengambil 60 hari data dan menghitung sinyal…';
-    const result = await api(order, 'POST');
+    const result = await api(order, { lookback: order.lookback });
+    if (!result.id || !result.envelope || !result.checkout) throw Error('Hasil scan belum siap.');
+    try {
+      localStorage.setItem(orderKey, JSON.stringify({
+        id: result.id, lookback: order.lookback, envelope: result.envelope, checkout: result.checkout,
+      }));
+    } catch {
+      throw Error('Penyimpanan browser tidak tersedia. Pembayaran belum dibuka.');
+    }
     pending(result.checkout);
-    if (result.checkout) location.assign(result.checkout);
+    location.assign(result.checkout);
   } catch (error) {
     if (error.status === 422) {
       localStorage.removeItem(orderKey);

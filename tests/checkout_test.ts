@@ -1,4 +1,4 @@
-import { createCheckoutHandler, type OrderStore, type ScanOrder } from '../checkout.ts';
+import { createCheckoutHandler } from '../checkout.ts';
 import { buildScan } from '../scan-engine.js';
 
 const base = 'http://127.0.0.1:3000';
@@ -24,20 +24,7 @@ function sample() {
   return buildScan(rows, 5, {}, 'Fixture', '2025-01-01', '2025-02-09');
 }
 
-Deno.test('checkout persists a single computed scan and verifies amount before release', async () => {
-  const orders = new Map<string, ScanOrder>();
-  const store: OrderStore = {
-    get: id => Promise.resolve(orders.get(id) ?? null),
-    insert: (id, order) => {
-      if (orders.has(id)) return Promise.resolve(false);
-      orders.set(id, order);
-      return Promise.resolve(true);
-    },
-    save: (id, order) => {
-      orders.set(id, order);
-      return Promise.resolve();
-    },
-  };
+Deno.test('checkout returns a sealed scan and verifies amount before release', async () => {
   const report = sample();
   assert(report, 'Fixture must produce a report');
   assert(report.buy.length && report.sell.length, 'Fixture must exercise both Pareto sides');
@@ -50,6 +37,7 @@ Deno.test('checkout persists a single computed scan and verifies amount before r
   let transaction_status = 'pending';
   let gross_amount = '1900.00';
   let fraud_status = 'accept';
+  let paymentOrder = '';
   const handle = createCheckoutHandler(
     () => { calculations++; return Promise.resolve(report); },
     (input, init) => {
@@ -57,20 +45,23 @@ Deno.test('checkout persists a single computed scan and verifies amount before r
         creations++;
         const payload = JSON.parse(String(init?.body));
         assert(payload.transaction_details.gross_amount === 1900, 'Wrong amount');
-        assert(orders.has(id), 'Report must exist before checkout');
+        paymentOrder = payload.transaction_details.order_id;
+        assert(paymentOrder !== id, 'Order ID should be assigned by the server');
         return Promise.resolve(Response.json({ redirect_url: 'https://app.sandbox.midtrans.com/snap/v4/redirection/test' }));
       }
-      return Promise.resolve(Response.json({ order_id: id, gross_amount, transaction_status, fraud_status }));
+      return Promise.resolve(Response.json({ order_id: paymentOrder, gross_amount, transaction_status, fraud_status }));
     },
   );
-  const reserve = () => handle(request(), store, 'test-key', false);
-  const check = () => handle(new Request(url), store, 'test-key', false);
+  const reserve = () => handle(request(), 'test-key', false);
   const created = await Promise.all([reserve(), reserve()]);
-  for (const response of created) {
-    const body = await response.json();
-    assert(body.checkout && !body.snapshot, 'Creation must return checkout only');
-  }
+  const order = await created[0].json();
+  const repeated = await created[1].json();
+  assert(order.checkout && order.envelope && !order.snapshot, 'Creation must return encrypted report only');
+  assert(order.envelope === repeated.envelope, 'Concurrent calls must return the same envelope');
   assert(calculations === 1 && creations === 1, 'Checkout must deduplicate');
+  const check = (envelope = order.envelope) => handle(new Request(base + '/api/scans/' + order.id, {
+    method: 'POST', headers: { origin: base }, body: JSON.stringify({ action: 'verify', envelope }),
+  }), 'test-key', false);
   assert(!(await (await check()).json()).snapshot, 'Pending must not leak report');
   transaction_status = 'capture';
   fraud_status = 'challenge';
@@ -80,6 +71,9 @@ Deno.test('checkout persists a single computed scan and verifies amount before r
   gross_amount = '100.00';
   assert((await check()).status === 502, 'Mismatched amount must not unlock');
   gross_amount = '1900.00';
+  const [iv, data] = order.envelope.split('.');
+  const tampered = iv + '.' + (data[0] === 'A' ? 'B' : 'A') + data.slice(1);
+  assert((await check(tampered)).status === 400, 'Modified ciphertext must fail');
   const paid = await (await check()).json();
   assert(paid.state === 'paid' && paid.snapshot.results.length === 2, 'Verified payment lost snapshot');
   assert(calculations === 1, 'Paid read must not recalculate');
@@ -90,10 +84,5 @@ Deno.test('failed calculation creates no order or Midtrans transaction', async (
     () => Promise.resolve(null),
     () => { throw Error('Gateway should not be called'); },
   );
-  const store: OrderStore = {
-    get: () => Promise.resolve(null),
-    insert: () => { throw Error('Nothing should be stored'); },
-    save: () => { throw Error('Nothing should be saved'); },
-  };
-  assert((await handle(request(), store, 'test-key', false)).status === 422, 'Expected missing data error');
+  assert((await handle(request(), 'test-key', false)).status === 422, 'Expected missing data error');
 });

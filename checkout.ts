@@ -3,11 +3,35 @@ import { calculateSnapshot } from './market-snapshot.ts';
 const PRICE = 1900;
 const ORDER_ID = /^mta-[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
 type Snapshot = NonNullable<Awaited<ReturnType<typeof calculateSnapshot>>>;
-export type ScanOrder = { snapshot: Snapshot; checkout?: string };
-export interface OrderStore {
-  get(id: string): Promise<ScanOrder | null>;
-  insert(id: string, order: ScanOrder): Promise<boolean>;
-  save(id: string, order: ScanOrder): Promise<void>;
+const encoder = new TextEncoder();
+const maxEnvelopeLength = 2_000_000;
+
+async function snapshotKey(secret: string) {
+  const material = await crypto.subtle.importKey('raw', encoder.encode(secret), 'HKDF', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({
+    name: 'HKDF', hash: 'SHA-256', salt: encoder.encode('mta-snapshot-v1'),
+    info: encoder.encode('browser-storage'),
+  }, material, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+
+async function seal(snapshot: Snapshot, secret: string, context: string) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const encrypted = await crypto.subtle.encrypt({
+    name: 'AES-GCM', iv, additionalData: encoder.encode(context),
+  }, await snapshotKey(secret), encoder.encode(JSON.stringify(snapshot)));
+  const envelope = iv.toBase64() + '.' + new Uint8Array(encrypted).toBase64();
+  if (envelope.length > maxEnvelopeLength) throw Error('Scan snapshot exceeds browser storage limit');
+  return envelope;
+}
+
+async function unseal(envelope: string, secret: string, context: string): Promise<string> {
+  const [nonce, data] = envelope.split('.');
+  const iv = Uint8Array.fromBase64(nonce);
+  if (iv.length !== 12) throw Error('Invalid nonce');
+  const plain = await crypto.subtle.decrypt({
+    name: 'AES-GCM', iv, additionalData: encoder.encode(context),
+  }, await snapshotKey(secret), Uint8Array.fromBase64(data));
+  return new TextDecoder().decode(plain);
 }
 
 const reply = (body: object, status = 200) => Response.json(body, {
@@ -22,22 +46,30 @@ export function createCheckoutHandler(
 
   return async function checkout(
     req: Request,
-    store: OrderStore | undefined,
     serverKey: string | undefined,
     production: boolean,
   ): Promise<Response> {
     const url = new URL(req.url);
-    const id = url.pathname.split('/').at(-1) ?? '';
-    if (!ORDER_ID.test(id)) return reply({ error: 'ID scan tidak valid.' }, 400);
-    if (!store || !serverKey?.trim()) return reply({ error: 'Pembayaran Midtrans belum dikonfigurasi.' }, 503);
+    const requestId = url.pathname.split('/').at(-1) ?? '';
+    if (!ORDER_ID.test(requestId)) return reply({ error: 'ID scan tidak valid.' }, 400);
+    if (!serverKey?.trim()) return reply({ error: 'Pembayaran Midtrans belum dikonfigurasi.' }, 503);
     const checkoutHost = production ? 'app.midtrans.com' : 'app.sandbox.midtrans.com';
     const statusHost = production ? 'api.midtrans.com' : 'api.sandbox.midtrans.com';
     const authorization = 'Basic ' + btoa(serverKey.trim() + ':');
 
     try {
-      if (req.method === 'GET') {
-        const order = await store.get(id);
-        if (!order) return reply({ state: 'missing' }, 404);
+      if (req.method !== 'POST') return reply({ error: 'Metode tidak didukung.' }, 405);
+      if (req.headers.get('origin') !== url.origin) return reply({ error: 'Origin tidak valid.' }, 403);
+      const input = await req.json().catch(() => null);
+      const context = (id: string) => statusHost + '/' + id;
+
+      if (input?.action === 'verify') {
+        const id = requestId;
+        const envelope = input.envelope;
+        if (typeof envelope !== 'string' || envelope.length > maxEnvelopeLength ||
+            !/^[A-Za-z0-9+/]{16}\.[A-Za-z0-9+/=]+$/.test(envelope)) {
+          return reply({ error: 'Hasil scan lokal tidak valid.' }, 400);
+        }
         const response = await midtransFetch(`https://${statusHost}/v2/${id}/status`, {
           headers: { Authorization: authorization, Accept: 'application/json' },
           cache: 'no-store',
@@ -45,7 +77,7 @@ export function createCheckoutHandler(
         });
         const payment = await response.json();
         if ([response.status, Number(payment.status_code)].includes(404) && response.status < 500) {
-          return reply({ state: 'pending', checkout: order.checkout });
+          return reply({ state: 'pending' });
         }
         if (!response.ok) throw Error('Midtrans status request failed');
         if (payment.order_id !== id || Number(payment.gross_amount) !== PRICE ||
@@ -55,31 +87,26 @@ export function createCheckoutHandler(
         const settled = payment.transaction_status === 'settlement' &&
           (!payment.fraud_status || payment.fraud_status === 'accept');
         const captured = payment.transaction_status === 'capture' && payment.fraud_status === 'accept';
-        if (settled || captured) return reply({ state: 'paid', snapshot: order.snapshot });
+        if (settled || captured) {
+          const snapshot = await unseal(envelope, serverKey.trim(), context(id)).catch(() => null);
+          if (!snapshot) return reply({ error: 'Hasil scan lokal tidak dapat dibuka.' }, 400);
+          return reply({ state: 'paid', snapshot: JSON.parse(snapshot) });
+        }
         if (['deny', 'cancel', 'expire', 'failure', 'refund', 'partial_refund'].includes(payment.transaction_status) ||
             payment.fraud_status === 'deny') return reply({ state: 'closed' });
-        return reply({ state: 'pending', checkout: order.checkout });
+        return reply({ state: 'pending' });
       }
 
-      if (req.method !== 'POST') return reply({ error: 'Metode tidak didukung.' }, 405);
-      if (req.headers.get('origin') !== url.origin) return reply({ error: 'Origin tidak valid.' }, 403);
-      const input = await req.json().catch(() => null);
       const lookback = input?.lookback;
       if (lookback !== 5 && lookback !== 30) return reply({ error: 'Pilih lookback 5 atau 30 hari.' }, 400);
 
-      const running = preparing.get(id);
+      const running = preparing.get(requestId);
       if (running) return (await running).clone();
       const task = (async () => {
-        let order = await store.get(id);
-        if (!order) {
-          const snapshot = await calculate(lookback);
-          if (!snapshot) return reply({ error: 'Data OHLCV terbaru belum cukup. Pembayaran belum dibuat.' }, 422);
-          order = { snapshot };
-          if (!await store.insert(id, order)) order = await store.get(id);
-          if (!order) throw Error('Scan order was not persisted');
-        }
-        if (order.snapshot.lookback !== lookback) return reply({ error: 'Lookback pesanan sudah dikunci.' }, 409);
-        if (order.checkout) return reply({ state: 'pending', checkout: order.checkout });
+        const snapshot = await calculate(lookback);
+        if (!snapshot) return reply({ error: 'Data OHLCV terbaru belum cukup. Pembayaran belum dibuat.' }, 422);
+        const id = 'mta-' + crypto.randomUUID();
+        const envelope = await seal(snapshot, serverKey.trim(), context(id));
 
         const response = await midtransFetch(`https://${checkoutHost}/snap/v1/transactions`, {
           method: 'POST',
@@ -95,14 +122,13 @@ export function createCheckoutHandler(
         const result = await response.json();
         const redirect = new URL(result.redirect_url);
         if (redirect.origin !== `https://${checkoutHost}`) throw Error('Unexpected Midtrans checkout URL');
-        await store.save(id, { ...order, checkout: redirect.href });
-        return reply({ state: 'pending', checkout: redirect.href });
+        return reply({ state: 'pending', id, envelope, checkout: redirect.href });
       })();
-      preparing.set(id, task);
+      preparing.set(requestId, task);
       try {
         return (await task).clone();
       } finally {
-        preparing.delete(id);
+        preparing.delete(requestId);
       }
     } catch (error) {
       console.error('[MTA checkout]', error instanceof Error ? error.name : 'error');
