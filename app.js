@@ -43,8 +43,10 @@ function phaseGraphic(stock) {
 
 function chartScale(stocks) {
   const rows = stocks.flatMap(stock => stock.backtest || []);
+  const returns = rows.map(row => row.return ?? 0);
   return {
-    net: Math.max(1, Math.ceil(Math.max(0, ...rows.map(row => Math.abs(row.return ?? 0))))),
+    minPercent: 25 * Math.floor(Math.min(0, ...returns) / 25),
+    maxPercent: 25 * Math.ceil(Math.max(100, ...returns) / 25),
     signals: Math.max(2, 2 * Math.ceil(Math.max(0, ...rows.map(row => row.count)) / 2)),
   };
 }
@@ -52,10 +54,9 @@ function chartScale(stocks) {
 function backtestChart(stock, scale = chartScale([stock])) {
   const rows = stock.backtest || [];
   if (!rows.some(row => row.count > 0)) return '<span class="condition">Belum ada sampel backtest.</span>';
-  const x = i => 58 + 60 * i;
+  const x = i => 66 + 62 * i;
   const top = 15, bottom = 95, height = bottom - top;
-  const netY = value => top + height * (1 - value / scale.net) / 2;
-  const hitY = value => bottom - height * value / 100;
+  const percentY = value => bottom - height * (value - scale.minPercent) / (scale.maxPercent - scale.minPercent);
   const signalY = value => bottom - height * value / scale.signals;
   const path = (key, position) => {
     let drawing = false;
@@ -68,23 +69,28 @@ function backtestChart(stock, scale = chartScale([stock])) {
   };
   const dots = (key, position, color) => rows.map((row, i) => Number.isFinite(row[key])
     ? `<circle cx="${x(i)}" cy="${position(row[key])}" r="2.5" fill="${color}"/>` : '').join('');
-  const ticks = [0, .5, 1].map(ratio => {
-    const y = top + height * ratio;
-    return `<path d="M36 ${y}H260" stroke="#c8d7ce"/>
-      <text x="32" y="${y + 3}" text-anchor="end" fill="#b43a34">${scale.net * (1 - 2 * ratio)}%</text>
-      <text x="265" y="${y + 3}" fill="#126746">${100 * (1 - ratio)}%</text>
-      <text x="324" y="${y + 3}" text-anchor="end" fill="#405b50">${scale.signals * (1 - ratio)}</text>`;
+  const percentTicks = [...new Set([scale.minPercent, 0, 50, scale.maxPercent])];
+  const leftAxis = percentTicks.map(value => {
+    const y = percentY(value);
+    return `<path d="M40 ${y}H278" stroke="${value === 0 ? '#91a89b' : '#dce6df'}"/>
+      <text x="36" y="${y + 3}" text-anchor="end" fill="#405b50">${value}%</text>`;
+  }).join('');
+  const rightAxis = [0, scale.signals / 2, scale.signals].map(value => {
+    const y = signalY(value);
+    return `<path d="M278 ${y}h4" stroke="#91a89b"/>
+      <text x="286" y="${y + 3}" fill="#405b50">${value}</text>`;
   }).join('');
   const description = rows.map(row => `T+${row.h}: return ${percentage(row.return)}, hit rate ${percentage(row.hitRate, 0)}, ${row.count} sinyal`).join('; ');
   return `<svg class="backtest-chart" viewBox="0 0 332 116" role="img" aria-label="${escapeHTML(description)}" font-size="10">
     <title>${escapeHTML(description)}</title>
-    ${ticks}
+    <path d="M40 ${top}V${bottom}H278V${top}" fill="none" stroke="#91a89b"/>
+    ${leftAxis}${rightAxis}
     ${rows.map((row, i) => `<rect x="${x(i)-10}" y="${signalY(row.count)}" width="20"
       height="${bottom-signalY(row.count)}" fill="#e6eee9" stroke="#a4bbae"/>
       <text x="${x(i)}" y="109" text-anchor="middle" fill="#15251f">T+${row.h}</text>`).join('')}
-    <path d="${path('return', netY)}" fill="none" stroke="#b43a34" stroke-width="2"/>
-    <path d="${path('hitRate', hitY)}" fill="none" stroke="#126746" stroke-width="2"/>
-    ${dots('return', netY, '#b43a34')}${dots('hitRate', hitY, '#126746')}
+    <path d="${path('return', percentY)}" fill="none" stroke="#b43a34" stroke-width="2"/>
+    <path d="${path('hitRate', percentY)}" fill="none" stroke="#126746" stroke-width="2"/>
+    ${dots('return', percentY, '#b43a34')}${dots('hitRate', percentY, '#126746')}
   </svg>`;
 }
 

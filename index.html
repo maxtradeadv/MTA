@@ -60,13 +60,13 @@
         </section>
         <section class="card pareto-legend" aria-label="Legenda Pareto">
           <h2>Cara membaca Pareto</h2>
-          <p><strong>Backtest</strong> · Merah: return net (%) di kiri. Hijau: hit rate (%) di kanan. Batang: jumlah sinyal pada skala paling kanan. T+X dihitung dalam sesi bursa. Return SELL menunjukkan potensi penurunan yang dihindari setelah biaya.</p>
+          <p><strong>Backtest</strong> · Sumbu kiri (%): return net (merah) dan hit rate (hijau). Sumbu kanan: jumlah sinyal (batang). T+X dihitung dalam sesi bursa. Pada SELL, garis merah menunjukkan hasil simulasi keluar setelah biaya jual.</p>
         <p><strong>Fundamental</strong> · <span class="dot purple"></span> Sehat + murah · <span class="dot green"></span> Sehat · <span class="dot yellow"></span> Moderat · <span class="dot orange"></span> Lemah · <span class="dot red"></span> Buruk · <span class="dot"></span> Data belum tersedia</p>
           <p><strong>Fase</strong> · Titik merah menandai posisi fase. Accum, Distrib, dan Timing memakai skala 0–100. Kandidat diurutkan berdasarkan Timing tertinggi.</p>
         </section>
         <section class="card">
           <h2>🏆 Pareto Top 5 BUY</h2>
-          <p class="condition"><strong>Syarat BUY</strong> · Accum ≥ 68, Distrib &lt; 58, penalti chase &lt; 35.</p>
+          <p class="condition"><strong>Syarat BUY</strong> · Accum ≥ 68, Distrib &lt; 58, skor risiko mengejar harga &lt; 35/100. Skor ini naik saat harga penutupan makin jauh di atas resistance, diukur terhadap volatilitas harian (ATR).</p>
           <div id="buy-list" class="rank-list"></div>
         </section>
         <section class="card">
