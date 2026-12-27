@@ -1,4 +1,4 @@
-window.StockFlow = (() => {
+globalThis.StockFlow = (() => {
   const clamp=(x,a=0,b=100)=>Math.max(a,Math.min(b,x));
   const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
   const sum=a=>a.reduce((s,x)=>s+x,0);

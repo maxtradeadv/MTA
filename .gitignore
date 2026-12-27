@@ -1,0 +1,4 @@
+.mta-data/
+.wrangler/
+.dev.vars*
+.env*

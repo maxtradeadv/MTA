@@ -1,13 +1,15 @@
 {
+  "id": "/",
   "name": "Stock Flow Scanner",
-  "short_name": "Stock Flow",
-  "start_url": "./",
-  "scope": "./",
+  "short_name": "MTA",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#16a34a",
-  "description": "Accumulation and distribution stock scanner",
+  "background_color": "#f2f6f3",
+  "theme_color": "#101d19",
+  "description": "MTA Stock Flow Scanner",
   "icons": [
-    {"src":"icon-180.png?v=5","sizes":"180x180","type":"image/png","purpose":"any"}
+    {"src":"/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
   ]
 }

@@ -7,3 +7,15 @@ wrangler.jsonc
 providers/
 .github/
 *.md
+.git/
+.gitignore
+.wrangler/
+.mta-data/
+.dev.vars*
+.env*
+*.ts
+issuers.json
+scan-engine.js
+
+tests/
+scripts/

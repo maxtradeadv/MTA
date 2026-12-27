@@ -1,5 +1,21 @@
-const CACHE='stock-flow-v28';
-const ASSETS=['./','./index.html','./styles.css','./analysis.js','./data-provider.js','./calibration.js','./app.js','./manifest.webmanifest','./icon.svg','./icon-180.png','./icon-192.png','./apple-touch-icon.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(res=>{if(res.ok){const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{});}return res;}).catch(()=>caches.match(e.request).then(r=>r||caches.match('./index.html'))));});
+const CACHE = 'stock-flow-v29';
+const ASSETS = ['/', '/styles.css', '/app.js', '/capture.js', '/manifest.webmanifest',
+  '/icon.svg', '/icon-180.png', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'];
+
+self.addEventListener('install', event => event.waitUntil(
+  caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()),
+));
+self.addEventListener('activate', event => event.waitUntil(
+  caches.keys().then(keys => Promise.all(keys
+    .filter(key => key.startsWith('stock-flow-') && key !== CACHE)
+    .map(key => caches.delete(key)))).then(() => self.clients.claim()),
+));
+self.addEventListener('fetch', event => {
+  const url = new URL(event.request.url);
+  if (event.request.method !== 'GET' || url.origin !== self.location.origin ||
+      !ASSETS.includes(url.pathname)) return;
+  event.respondWith(fetch(event.request).catch(async () => {
+    const cache = await caches.open(CACHE);
+    return await cache.match(url.pathname) || Response.error();
+  }));
+});

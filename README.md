@@ -1,32 +1,38 @@
-# Stock Flow Scanner
+# MTA Stock Flow Scanner
 
-PWA mobile-first untuk screening akumulasi/distribusi saham.
+PWA untuk memindai akumulasi, distribusi, dan timing saham Indonesia. Pilih lookback 5 atau 30 sesi, lalu klik **Scan**. Server menyiapkan hasil dari 60 hari kalender dalam empat rentang 15 hari. Prioritas data adalah Daily Remote CSV, lalu Yahoo Finance jika data CSV belum cukup. Jika kalkulasi gagal, checkout tidak dibuat.
 
-## MVP
-- Mode ALL Stocks dan single stock
-- Pareto Top 5 BUY dan Top 5 SELL
-- Accumulation / Distribution score
-- Volume anomaly, trend, support, resistance, breakdown risk
-- Backtest T+1/T+3/T+5 tanpa look-ahead
-- CSV import
-- Offline service worker
+## Alur pembayaran
 
-## Broker flow
-CSV dapat memakai kolom opsional `brokerNetValue`. Nilai positif berarti net flow masuk menurut data yang diimpor, negatif berarti net flow keluar. Aplikasi **tidak menebak identitas pembeli/penjual dari OHLCV**. Kode broker akan menjadi lapisan tambahan ketika data broker-summary tersedia.
+Checkout Midtrans Snap mengenakan Rp1.900 per scan. Browser dialihkan ke halaman pembayaran Midtrans dan memeriksa status saat kembali. **Cek pembayaran** juga dapat digunakan untuk pembayaran yang belum langsung terkonfirmasi. Server mencocokkan ID pesanan dan nominal dengan status Midtrans sebelum mengirim hasil. Verifikasi saat ini memakai status order langsung dari API Midtrans dan tidak memakai `Signature_Secret_Key`. Hasil yang telah dibuka disimpan di browser untuk pencarian emiten dan ekspor PNG. Tutup atau kosongkan data situs untuk menghapus salinan browser.
 
-Format CSV minimum:
-`date,ticker,open,high,low,close,volume`
+## Pengembangan lokal
 
-Opsional:
-`value,brokerNetValue`
+Gunakan Deno 2. Untuk lingkungan lokal dengan port 3000:
 
-Untuk broker detail, tahap berikutnya dapat memakai data per broker per hari: `date,ticker,broker,buyValue,sellValue,buyVolume,sellVolume`. Dari sana engine akan menghitung persistence, concentration, rotation, dan net-flow consistency tanpa menganggap broker tertentu selalu mewakili retail atau institusi.
+```sh
+export DENO_SERVE_ADDRESS=tcp:127.0.0.1:3000
+deno task start
+deno test tests/checkout_test.ts
+deno check main.ts worker.ts
+```
 
-## Data
-Versi awal memakai data demo dan CSV. Untuk data IDX otomatis/live, gunakan provider berlisensi atau sumber yang memang mengizinkan penggunaan aplikasi; jangan menaruh API secret di JavaScript frontend GitHub Pages.
+Halaman MTA dapat dibuka tanpa login. Untuk mengaktifkan lagi mode akses privat, set `APP_PRIVATE_ACCESS=true` dan sediakan `APP_ACCESS_CODE` serta `APP_SESSION_SECRET` melalui konfigurasi rahasia server. Berikan `MIDTRANS_SERVER_KEY_MTA` melalui konfigurasi rahasia server. Pembayaran memakai Sandbox secara default. Pesanan Deno disimpan di `.mta-data/`. Gunakan penyimpanan persisten untuk mempertahankan pesanan setelah restart dan cadangkan direktori ini di lingkungan yang aksesnya terbatas.
 
+## Cloudflare Worker
 
-### V3 accuracy engine
-- Accumulation and distribution are scored independently; distribution is no longer a simple inverse of accumulation.
-- Live Index Alpha detail fetches broker summaries across the latest 20 trading sessions so persistence, divergence and rotation can use historical broker flow.
-- Signal thresholds were made slightly more sensitive on the SELL side, but should be calibrated further against out-of-sample historical results rather than tuned to a single stock.
+Buat atau pilih bucket R2 **privat** khusus pesanan. Konfigurasi `wrangler.jsonc` mengikat bucket `mta-scan-orders` sebagai `SCAN_ORDERS`. Sesuaikan nama bucket jika akun memakai nama lain. Pasang `MIDTRANS_SERVER_KEY_MTA` melalui Worker secrets. Konfigurasi Worker menonaktifkan login dengan `APP_PRIVATE_ACCESS=false`. `APP_SESSION_SECRET` hanya diperlukan dalam mode privat. Konfigurasi Worker memilih Production melalui `MIDTRANS_PRODUCTION=true`. Gunakan Server Key Production. Jika layanan di depan Worker mengganti origin, pastikan URL publik diteruskan dengan benar untuk callback checkout dan validasi request.
+
+Jika token deployment bernama `CLOUDFLARE_API_TOKEN2`, petakan ke `CLOUDFLARE_API_TOKEN` saat menjalankan Wrangler. Wrangler membaca ID akun dari `CLOUDFLARE_ACCOUNT_ID`.
+
+Uji awal Production tanpa uang dapat dilakukan dengan `deno run --allow-env=MIDTRANS_SERVER_KEY_MTA --allow-net=api.midtrans.com scripts/check-midtrans-production.ts`. Uji ini hanya membaca status order acak yang belum pernah dibuat. Respons Midtrans `404` untuk order tersebut adalah hasil yang diharapkan. Metode pembayaran yang tersedia bergantung pada konfigurasi merchant dan batas minimal metode Midtrans. Gunakan paket Worker yang mampu menangani jumlah subrequest sumber data, terutama fallback Yahoo per emiten. Periksa `/health` untuk melihat mode Midtrans dan apakah akses serta checkout telah dikonfigurasi.
+
+## Data emiten dan grafik
+
+`issuers.json` merupakan daftar lokal tanpa permintaan jaringan saat scan. Perbarui sebulan sekali dari data nama dan fundamental yang terverifikasi. Format entri adalah `"TICKER": {"name":"Nama perusahaan", "band":"purple"}`. Skala MTAUP memakai `purple` (≥80), `green` (≥70), `yellow` (≥45), `orange` (≥30), dan `red` (<30). Hilangkan `band` jika fundamental sumber belum tersedia. Rilis awal memuat nama beberapa emiten. Ticker di luar daftar memakai nama dari provider bila tersedia.
+
+Untuk menerapkan rumus MTAUP pada data terverifikasi, siapkan satu baris JSON per ticker dengan kolom `ticker`, `name`, `roe`, `roa`, `der`, `yoy`, `cfps`, `eps`, `per`, dan `pbv`. Jalankan `node scripts/update-issuers.mjs sumber-bulanan.json > issuers.next.json`, periksa hasilnya, lalu ganti `issuers.json`.
+
+Aturan sinyal BUY/SELL tetap berasal dari engine MTA. Kandidat yang lolos diurutkan berdasarkan Timing yang dinormalisasi, lalu Strength. Grafik fase menunjukkan kategori, bukan grafik harga atau prediksi. Backtest per emiten memakai engine walk-forward pada T+1, T+3, T+5 dan T+7 dengan data yang tersedia dalam snapshot. Garis return memakai biaya beli 0,15% dan jual 0,25% sesuai model kalibrasi. Sinyal tanpa cukup histori tampil dengan nilai kosong dan jumlah nol.
+
+Ekspor PNG menggunakan html2canvas 1.4.1. Lisensi MIT disertakan di `HTML2CANVAS-LICENSE.md`.

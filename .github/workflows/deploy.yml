@@ -1,0 +1,79 @@
+name: Deploy MTA Worker
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mta-worker-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+
+      - name: Check types and payment gate
+        run: |
+          npm exec --yes --package=deno@2.9.10 -- deno check main.ts worker.ts
+          npm exec --yes --package=deno@2.9.10 -- deno test tests/checkout_test.ts
+
+      - name: Prepare Production bindings and deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN2 }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          node --input-type=module <<'JS'
+          const { CLOUDFLARE_API_TOKEN: token, CLOUDFLARE_ACCOUNT_ID: account } = process.env;
+          if (!token || !/^[a-f0-9]{32}$/i.test(account ?? '')) {
+            throw Error('Configure CLOUDFLARE_API_TOKEN2 and CLOUDFLARE_ACCOUNT_ID in GitHub.');
+          }
+          const api = `https://api.cloudflare.com/client/v4/accounts/${account}`;
+          const headers = { Authorization: `Bearer ${token}` };
+          const secrets = await fetch(api + '/workers/scripts/mta/secrets', { headers });
+          if (!secrets.ok) throw Error('Worker secret check returned HTTP ' + secrets.status);
+          const { result } = await secrets.json();
+          if (!result?.some(item => item.name === 'MIDTRANS_SERVER_KEY_MTA' || item.name === 'MIDTRANS_SERVER_KEY')) {
+            throw Error('The existing mta Worker needs a Midtrans Production Server Key.');
+          }
+
+          const bucketUrl = api + '/r2/buckets';
+          const bucketName = 'mta-scan-orders';
+          const bucket = await fetch(bucketUrl + '/' + bucketName, { headers });
+          if (bucket.status === 404) {
+            const created = await fetch(bucketUrl, {
+              method: 'POST',
+              headers: { ...headers, 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name: bucketName }),
+            });
+            if (!created.ok) throw Error('R2 bucket creation returned HTTP ' + created.status);
+          } else if (!bucket.ok) {
+            throw Error('R2 bucket check returned HTTP ' + bucket.status);
+          }
+          JS
+          npm exec --yes --package=wrangler@4.177.0 -- wrangler deploy
+
+      - name: Verify Production health without checkout
+        run: |
+          for attempt in {1..12}; do
+            if curl --fail --silent --max-time 10 https://mta.maxsave.workers.dev/health |
+               jq -e '.ok and .checkoutConfigured and (.midtransMode == "production") and (.privateAccess == false)' > /dev/null; then
+              echo "MTA Production is reachable, with checkout configured and public access enabled."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "The Production health endpoint did not confirm the new deployment."
+          exit 1

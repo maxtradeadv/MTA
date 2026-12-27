@@ -1,4 +1,4 @@
-window.StockFlowCalibration = (() => {
+globalThis.StockFlowCalibration = (() => {
   const avg = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
   const median = a => {
     if (!a.length) return null;
@@ -80,7 +80,7 @@ window.StockFlowCalibration = (() => {
         // Signal is calculated only from bars through T. Nothing after T is
         // passed into the engine before the signal is frozen.
         const history = r.slice(0, i + 1);
-        const a = window.StockFlow.analyze(history, lookback);
+        const a = globalThis.StockFlow.analyze(history, lookback);
         if (!a || a.signal === 'NEUTRAL') continue;
         const entry = num(r[i].close);
         if (!entry) continue;
