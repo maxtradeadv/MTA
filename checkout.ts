@@ -1,4 +1,3 @@
-import { demoSnapshot } from './trial-snapshot.ts';
 import { calculateSnapshot } from './market-snapshot.ts';
 
 const PRICE = 1900;
@@ -108,10 +107,9 @@ export function createCheckoutHandler(
       if (running) return (await running).clone();
       const task = (async () => {
         if (trial) {
-          const live = await calculate(lookback).catch(() => null);
-          const snapshot = live ?? demoSnapshot(lookback);
-          if (!snapshot) return reply({ error: 'Data trial belum tersedia.' }, 422);
-          return reply({ state: 'trial', snapshot: { ...snapshot, trial: true, demo: !live } });
+          const snapshot = await calculate(lookback);
+          if (!snapshot) return reply({ error: 'Data OHLCV live belum cukup untuk lookback ini. Coba lagi setelah sumber data diperbarui.' }, 422);
+          return reply({ state: 'trial', snapshot: { ...snapshot, trial: true } });
         }
         const snapshot = await calculate(lookback);
         if (!snapshot) return reply({ error: 'Data OHLCV terbaru belum cukup. Pembayaran belum dibuat.' }, 422);

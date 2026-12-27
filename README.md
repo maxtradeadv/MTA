@@ -4,7 +4,7 @@ PWA untuk memindai akumulasi, distribusi, dan timing saham Indonesia. Pilih look
 
 ## Trial gratis
 
-Saat `APP_TRIAL_MODE=true`, hasil scan langsung terbuka tanpa checkout. Jika sumber live tidak cukup, Worker menampilkan OHLCV sintetis dengan label DEMO pada hasil dan PNG. Set `APP_TRIAL_MODE=false` untuk mengaktifkan kembali alur pembayaran.
+Saat `APP_TRIAL_MODE=true`, hasil scan langsung terbuka tanpa checkout. Jika riwayat terbaru tidak cukup, Worker menampilkan pesan bahwa data belum tersedia. Fallback Yahoo Finance memakai cakupan katalog emiten MTA. Set `APP_TRIAL_MODE=false` untuk mengaktifkan kembali alur pembayaran.
 
 ## Alur pembayaran
 

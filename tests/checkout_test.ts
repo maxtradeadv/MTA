@@ -87,14 +87,14 @@ Deno.test('failed calculation creates no order or Midtrans transaction', async (
   assert((await handle(request(), 'test-key', false)).status === 422, 'Expected missing data error');
 });
 
-Deno.test('trial returns a clearly marked demo when live data is unavailable, without calling Midtrans', async () => {
-  const checkout = createCheckoutHandler(
-    () => Promise.resolve(null),
-    () => { throw Error('Trial must never call the payment gateway'); },
-  );
+Deno.test('trial returns live results without checkout and rejects missing data', async () => {
+  const noGateway = () => { throw Error('Trial must never call the payment gateway'); };
+  const checkout = createCheckoutHandler(() => Promise.resolve(sample()), noGateway);
   const response = await checkout(request(), undefined, true, true);
   const result = await response.json();
   assert(response.ok && result.state === 'trial', 'Expected a free trial result');
-  assert(result.snapshot.demo && result.snapshot.results.length, 'Expected labeled demo data');
+  assert(result.snapshot.results.length && !result.snapshot.demo, 'Expected scan results');
   assert(!result.checkout, 'Trial must not create checkout');
+  const unavailable = createCheckoutHandler(() => Promise.resolve(null), noGateway);
+  assert((await unavailable(request(), undefined, true, true)).status === 422, 'Missing live data must not show demo');
 });

@@ -305,7 +305,7 @@ $('save').addEventListener('click', async () => {
 });
 
 const cached = read(resultKey);
-if (cached?.results?.length) display(cached);
+if (cached?.results?.length && !cached.demo) display(cached);
 else {
   const order = read(orderKey);
   if (order) {
