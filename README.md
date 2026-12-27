@@ -1,10 +1,10 @@
 # MTA Stock Flow Scanner
 
-PWA untuk memindai akumulasi, distribusi, dan timing saham Indonesia. Pilih lookback 5 atau 30 sesi, lalu klik **Scan**. Worker menyiapkan hasil dari 60 hari kalender dalam empat rentang 15 hari. Prioritas data adalah Daily Remote CSV, lalu Yahoo Finance jika data CSV belum cukup. Jika kalkulasi gagal, checkout tidak dibuat.
+PWA untuk memindai akumulasi, distribusi, dan timing saham Indonesia. Pilih lookback 5 atau 30 sesi, lalu klik **Scan**. Worker mengambil riwayat OHLCV 60 hari kalender dari Yahoo Finance untuk emiten dalam katalog MTA. Jika kalkulasi gagal, checkout tidak dibuat.
 
 ## Trial gratis
 
-Saat `APP_TRIAL_MODE=true`, hasil scan langsung terbuka tanpa checkout. Jika riwayat terbaru tidak cukup, Worker menampilkan pesan bahwa data belum tersedia. Fallback Yahoo Finance memakai cakupan katalog emiten MTA. Set `APP_TRIAL_MODE=false` untuk mengaktifkan kembali alur pembayaran.
+Saat `APP_TRIAL_MODE=true`, hasil scan langsung terbuka tanpa checkout. Jika riwayat terbaru tidak cukup, Worker menampilkan pesan bahwa data belum tersedia. Scan Yahoo Finance memakai cakupan katalog emiten MTA. Set `APP_TRIAL_MODE=false` untuk mengaktifkan kembali alur pembayaran.
 
 ## Alur pembayaran
 
@@ -29,7 +29,7 @@ Hasil scan dan data checkout disimpan di browser pelanggan. Pasang `MIDTRANS_SER
 
 Jika token deployment bernama `CLOUDFLARE_API_TOKEN2`, petakan ke `CLOUDFLARE_API_TOKEN` saat menjalankan Wrangler. Wrangler membaca ID akun dari `CLOUDFLARE_ACCOUNT_ID`.
 
-Uji awal Production tanpa uang dapat dilakukan dengan `deno run --allow-env=MIDTRANS_SERVER_KEY_MTA --allow-net=api.midtrans.com scripts/check-midtrans-production.ts`. Uji ini hanya membaca status order acak yang belum pernah dibuat. Respons Midtrans `404` untuk order tersebut adalah hasil yang diharapkan. Metode pembayaran yang tersedia bergantung pada konfigurasi merchant dan batas minimal metode Midtrans. Gunakan paket Worker yang mampu menangani jumlah subrequest sumber data, terutama fallback Yahoo per emiten. Periksa `/health` untuk melihat mode Midtrans dan apakah akses serta checkout telah dikonfigurasi.
+Uji awal Production tanpa uang dapat dilakukan dengan `deno run --allow-env=MIDTRANS_SERVER_KEY_MTA --allow-net=api.midtrans.com scripts/check-midtrans-production.ts`. Uji ini hanya membaca status order acak yang belum pernah dibuat. Respons Midtrans `404` untuk order tersebut adalah hasil yang diharapkan. Metode pembayaran yang tersedia bergantung pada konfigurasi merchant dan batas minimal metode Midtrans. Gunakan paket Worker yang mampu menangani jumlah subrequest sumber data, untuk permintaan Yahoo per emiten. Periksa `/health` untuk melihat mode Midtrans dan apakah akses serta checkout telah dikonfigurasi.
 
 ## Data emiten dan grafik
 
