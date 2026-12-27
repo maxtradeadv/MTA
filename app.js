@@ -91,6 +91,13 @@ function backtestChart(stock, scale = chartScale([stock])) {
     <path d="${path('return', percentY)}" fill="none" stroke="#b43a34" stroke-width="2"/>
     <path d="${path('hitRate', percentY)}" fill="none" stroke="#126746" stroke-width="2"/>
     ${dots('return', percentY, '#b43a34')}${dots('hitRate', percentY, '#126746')}
+    ${rows.map((row, i) => {
+      if (!Number.isFinite(row.return)) return '';
+      const y = percentY(row.return);
+      return `<text x="${x(i)}" y="${y < top + 12 ? y + 13 : y - 6}" text-anchor="middle"
+        fill="#b43a34" stroke="#fff" stroke-width="2.5" paint-order="stroke" font-weight="700">
+        ${percentage(row.return, 2)}</text>`;
+    }).join('')}
   </svg>`;
 }
 
@@ -341,7 +348,15 @@ $('save').addEventListener('click', async () => {
   const button = $('save');
   button.disabled = true;
   try {
-    const canvas = await window.html2canvas($('report'), { scale: Math.min(devicePixelRatio, 1.5), backgroundColor: '#f2f6f3' });
+    const canvas = await window.html2canvas($('report'), {
+      scale: Math.min(devicePixelRatio, 1.5),
+      backgroundColor: '#f2f6f3',
+      onclone: doc => {
+        const footer = doc.getElementById('scan-disclaimer');
+        doc.getElementById('report').append(footer);
+        footer.classList.add('card');
+      },
+    });
     const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
     if (!blob) throw Error('PNG gagal dibuat.');
     const link = document.createElement('a');
