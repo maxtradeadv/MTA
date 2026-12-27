@@ -28,7 +28,7 @@
           <label><input type="radio" name="lookback" value="5"> 5 Days</label>
           <label><input type="radio" name="lookback" value="30" checked> 30 Days</label>
         </fieldset>
-        <button id="scan" class="primary">Scan <span>Rp1.900</span></button>
+        <button id="scan" class="primary">Scan <span id="scan-price"></span></button>
       </form>
       <p id="status" role="status" aria-live="polite">Pilih lookback untuk memindai emiten.</p>
       <div id="payment" class="actions" hidden>
@@ -39,6 +39,7 @@
 
     <div id="paid" hidden>
       <div id="report">
+        <p class="card" id="report-mode" hidden></p>
         <section class="card">
           <h2>Market Signal</h2>
           <div class="market-grid">

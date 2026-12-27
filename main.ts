@@ -13,10 +13,11 @@ const types: Record<string, string> = {
 Deno.serve(async req => {
   const { pathname } = new URL(req.url);
   const key = Deno.env.get('MIDTRANS_SERVER_KEY_MTA') || Deno.env.get('MIDTRANS_SERVER_KEY');
+  const trial = Deno.env.get('APP_TRIAL_MODE') === 'true';
   const production = Deno.env.get('MIDTRANS_PRODUCTION') === 'true';
   const privateAccess = Deno.env.get('APP_PRIVATE_ACCESS') === 'true';
   if (pathname === '/health') return Response.json({
-    ok: true, privateAccess, accessConfigured: !!Deno.env.get('APP_ACCESS_CODE'), checkoutConfigured: !!key,
+    ok: true, privateAccess, accessConfigured: !!Deno.env.get('APP_ACCESS_CODE'), checkoutConfigured: !trial && !!key, trialMode: trial,
     midtransMode: production ? 'production' : 'sandbox',
   }, { headers: { 'Cache-Control': 'no-store' } });
 
@@ -27,7 +28,7 @@ Deno.serve(async req => {
     if (guard) return guard;
   }
   if (pathname.startsWith('/api/scans/')) return checkout(
-    req, key, production,
+    req, key, production, trial,
   );
 
   const file = frontendAssets.get(pathname);

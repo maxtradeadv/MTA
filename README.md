@@ -2,6 +2,10 @@
 
 PWA untuk memindai akumulasi, distribusi, dan timing saham Indonesia. Pilih lookback 5 atau 30 sesi, lalu klik **Scan**. Worker menyiapkan hasil dari 60 hari kalender dalam empat rentang 15 hari. Prioritas data adalah Daily Remote CSV, lalu Yahoo Finance jika data CSV belum cukup. Jika kalkulasi gagal, checkout tidak dibuat.
 
+## Trial gratis
+
+Saat `APP_TRIAL_MODE=true`, hasil scan langsung terbuka tanpa checkout. Jika sumber live tidak cukup, Worker menampilkan OHLCV sintetis dengan label DEMO pada hasil dan PNG. Set `APP_TRIAL_MODE=false` untuk mengaktifkan kembali alur pembayaran.
+
 ## Alur pembayaran
 
 Checkout Midtrans Snap mengenakan Rp1.900 per scan. Browser dialihkan ke halaman pembayaran Midtrans dan memeriksa status saat kembali. **Cek pembayaran** juga dapat digunakan untuk pembayaran yang belum langsung terkonfirmasi. Server mencocokkan ID pesanan dan nominal dengan status Midtrans sebelum mengirim hasil. Verifikasi saat ini memakai status order langsung dari API Midtrans dan tidak memakai `Signature_Secret_Key`. Sebelum checkout, browser menyimpan hasil terenkripsi. Worker memverifikasi nominal dan status pembayaran sebelum membuka hasil untuk ID pesanan yang sama. Hasil terbuka disimpan di browser untuk pencarian emiten dan ekspor PNG. Gunakan browser yang sama hingga pembayaran terverifikasi. Rotasi Server Key Midtrans membuat hasil terenkripsi yang masih menunggu pembayaran tidak dapat dibuka. Tutup atau kosongkan data situs untuk menghapus salinan browser.

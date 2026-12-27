@@ -11,6 +11,7 @@
   "keep_vars": true,
   "vars": {
     "MIDTRANS_PRODUCTION": "true",
-    "APP_PRIVATE_ACCESS": "false"
+    "APP_PRIVATE_ACCESS": "false",
+    "APP_TRIAL_MODE": "true"
   }
 }

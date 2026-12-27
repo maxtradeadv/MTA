@@ -1,3 +1,4 @@
+import { demoSnapshot } from './trial-snapshot.ts';
 import { calculateSnapshot } from './market-snapshot.ts';
 
 const PRICE = 1900;
@@ -48,14 +49,16 @@ export function createCheckoutHandler(
     req: Request,
     serverKey: string | undefined,
     production: boolean,
+    trial = false,
   ): Promise<Response> {
     const url = new URL(req.url);
     const requestId = url.pathname.split('/').at(-1) ?? '';
     if (!ORDER_ID.test(requestId)) return reply({ error: 'ID scan tidak valid.' }, 400);
-    if (!serverKey?.trim()) return reply({ error: 'Pembayaran Midtrans belum dikonfigurasi.' }, 503);
+    if (!trial && !serverKey?.trim()) return reply({ error: 'Pembayaran Midtrans belum dikonfigurasi.' }, 503);
     const checkoutHost = production ? 'app.midtrans.com' : 'app.sandbox.midtrans.com';
     const statusHost = production ? 'api.midtrans.com' : 'api.sandbox.midtrans.com';
-    const authorization = 'Basic ' + btoa(serverKey.trim() + ':');
+    const secret = serverKey?.trim() ?? '';
+    const authorization = 'Basic ' + btoa(secret + ':');
 
     try {
       if (req.method !== 'POST') return reply({ error: 'Metode tidak didukung.' }, 405);
@@ -64,6 +67,7 @@ export function createCheckoutHandler(
       const context = (id: string) => statusHost + '/' + id;
 
       if (input?.action === 'verify') {
+        if (!secret) return reply({ error: 'Pembayaran Midtrans belum dikonfigurasi.' }, 503);
         const id = requestId;
         const envelope = input.envelope;
         if (typeof envelope !== 'string' || envelope.length > maxEnvelopeLength ||
@@ -88,7 +92,7 @@ export function createCheckoutHandler(
           (!payment.fraud_status || payment.fraud_status === 'accept');
         const captured = payment.transaction_status === 'capture' && payment.fraud_status === 'accept';
         if (settled || captured) {
-          const snapshot = await unseal(envelope, serverKey.trim(), context(id)).catch(() => null);
+          const snapshot = await unseal(envelope, secret, context(id)).catch(() => null);
           if (!snapshot) return reply({ error: 'Hasil scan lokal tidak dapat dibuka.' }, 400);
           return reply({ state: 'paid', snapshot: JSON.parse(snapshot) });
         }
@@ -103,10 +107,16 @@ export function createCheckoutHandler(
       const running = preparing.get(requestId);
       if (running) return (await running).clone();
       const task = (async () => {
+        if (trial) {
+          const live = await calculate(lookback).catch(() => null);
+          const snapshot = live ?? demoSnapshot(lookback);
+          if (!snapshot) return reply({ error: 'Data trial belum tersedia.' }, 422);
+          return reply({ state: 'trial', snapshot: { ...snapshot, trial: true, demo: !live } });
+        }
         const snapshot = await calculate(lookback);
         if (!snapshot) return reply({ error: 'Data OHLCV terbaru belum cukup. Pembayaran belum dibuat.' }, 422);
         const id = 'mta-' + crypto.randomUUID();
-        const envelope = await seal(snapshot, serverKey.trim(), context(id));
+        const envelope = await seal(snapshot, secret, context(id));
 
         const response = await midtransFetch(`https://${checkoutHost}/snap/v1/transactions`, {
           method: 'POST',

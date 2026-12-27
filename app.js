@@ -118,7 +118,11 @@ function display(result) {
   $('scan-form').hidden = true;
   $('payment').hidden = true;
   $('paid').hidden = false;
-  $('status').textContent = `Pembayaran terverifikasi · Lookback ${lookback} hari bursa`;
+  const label = result.demo ? 'TRIAL DEMO · Harga dan sinyal simulasi' :
+    result.trial ? 'Trial gratis' : 'Pembayaran terverifikasi';
+  $('report-mode').textContent = result.trial ? label : '';
+  $('report-mode').hidden = !result.trial;
+  $('status').textContent = `${label} · Lookback ${lookback} hari bursa`;
 }
 
 async function api(order, input) {
@@ -185,6 +189,10 @@ $('scan-form').addEventListener('submit', async event => {
     };
     $('status').textContent = 'Mengambil 60 hari data dan menghitung sinyal…';
     const result = await api(order, { lookback: order.lookback });
+    if (result.state === 'trial') {
+      display(result.snapshot);
+      return;
+    }
     if (!result.id || !result.envelope || !result.checkout) throw Error('Hasil scan belum siap.');
     try {
       localStorage.setItem(orderKey, JSON.stringify({
@@ -286,3 +294,7 @@ else {
 }
 window.addEventListener('pageshow', event => { if (event.persisted) verify(); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(console.warn);
+
+fetch('/health', { cache: 'no-store' }).then(response => response.json()).then(health => {
+  $('scan-price').textContent = health.trialMode ? 'Trial gratis' : 'Rp1.900';
+}).catch(() => {});

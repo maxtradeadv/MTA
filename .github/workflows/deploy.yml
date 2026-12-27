@@ -47,11 +47,13 @@ jobs:
           }
           const api = `https://api.cloudflare.com/client/v4/accounts/${account}`;
           const headers = { Authorization: `Bearer ${token}` };
-          const secrets = await fetch(api + '/workers/scripts/mta/secrets', { headers });
-          if (!secrets.ok) throw Error('Worker secret check returned HTTP ' + secrets.status);
-          const { result } = await secrets.json();
-          if (!result?.some(item => item.name === 'MIDTRANS_SERVER_KEY_MTA' || item.name === 'MIDTRANS_SERVER_KEY')) {
-            throw Error('The existing mta Worker needs a Midtrans Production Server Key.');
+          if (JSON.parse((await import("node:fs")).readFileSync("wrangler.jsonc", "utf8")).vars.APP_TRIAL_MODE !== "true") {
+            const secrets = await fetch(api + '/workers/scripts/mta/secrets', { headers });
+            if (!secrets.ok) throw Error('Worker secret check returned HTTP ' + secrets.status);
+            const { result } = await secrets.json();
+            if (!result?.some(item => item.name === 'MIDTRANS_SERVER_KEY_MTA' || item.name === 'MIDTRANS_SERVER_KEY')) {
+              throw Error('The existing mta Worker needs a Midtrans Production Server Key.');
+            }
           }
 
           JS
@@ -65,10 +67,11 @@ jobs:
 
       - name: Verify Production health without checkout
         run: |
+          trial=$(jq -r '.vars.APP_TRIAL_MODE == "true"' wrangler.jsonc)
           for attempt in {1..12}; do
             if curl --fail --silent --max-time 10 https://mta.maxsave.workers.dev/health |
-               jq -e '.ok and .checkoutConfigured and (.midtransMode == "production") and (.privateAccess == false)' > /dev/null; then
-              echo "MTA Production is reachable, with checkout configured and public access enabled."
+               jq -e --argjson trial "$trial" '.ok and (.trialMode == $trial) and (.checkoutConfigured == ($trial | not)) and (.midtransMode == "production") and (.privateAccess == false)' > /dev/null; then
+              echo "MTA Production is reachable, with the selected trial and checkout settings."
               exit 0
             fi
             sleep 5
