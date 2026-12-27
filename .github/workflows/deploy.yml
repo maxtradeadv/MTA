@@ -64,12 +64,14 @@ jobs:
               body: JSON.stringify({ name: bucketName }),
             });
             if (!created.ok) throw Error('R2 bucket creation returned HTTP ' + created.status);
+          } else if (bucket.status === 403) {
+            console.log('::warning::Token cannot manage R2. Wrangler will validate the binding to the existing bucket.');
           } else if (!bucket.ok) {
             throw Error('R2 bucket check returned HTTP ' + bucket.status);
           }
           JS
           if ! npm exec --yes --package=wrangler@4.177.0 -- wrangler deploy; then
-            echo "::error::Wrangler deploy failed after the Worker secret and R2 preflight checks passed."
+            echo "::error::Wrangler deploy failed Check the Actions log for Worker permissions and the mta-scan-orders R2 binding."
             exit 1
           fi
 
