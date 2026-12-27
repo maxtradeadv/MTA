@@ -36,6 +36,11 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           node --input-type=module <<'JS'
+          process.on('uncaughtException', error => {
+            const message = error.message.replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A');
+            console.error('::error::' + message);
+            process.exitCode = 1;
+          });
           const { CLOUDFLARE_API_TOKEN: token, CLOUDFLARE_ACCOUNT_ID: account } = process.env;
           if (!token || !/^[a-f0-9]{32}$/i.test(account ?? '')) {
             throw Error('Configure CLOUDFLARE_API_TOKEN2 and CLOUDFLARE_ACCOUNT_ID in GitHub.');
@@ -63,7 +68,10 @@ jobs:
             throw Error('R2 bucket check returned HTTP ' + bucket.status);
           }
           JS
-          npm exec --yes --package=wrangler@4.177.0 -- wrangler deploy
+          if ! npm exec --yes --package=wrangler@4.177.0 -- wrangler deploy; then
+            echo "::error::Wrangler deploy failed after the Worker secret and R2 preflight checks passed."
+            exit 1
+          fi
 
       - name: Verify Production health without checkout
         run: |
