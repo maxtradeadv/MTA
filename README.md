@@ -4,7 +4,7 @@ PWA untuk memindai akumulasi, distribusi, dan timing saham Indonesia. Pilih look
 
 ## Trial gratis
 
-Saat `APP_TRIAL_MODE=true`, hasil scan langsung terbuka tanpa checkout. Jika riwayat terbaru tidak cukup, Worker menampilkan pesan bahwa data belum tersedia. Scan Yahoo Finance memakai cakupan katalog emiten MTA. Set `APP_TRIAL_MODE=false` untuk mengaktifkan kembali alur pembayaran.
+Saat `APP_TRIAL_MODE=true`, hasil scan langsung terbuka tanpa checkout. Jika riwayat terbaru tidak cukup, Worker menampilkan pesan bahwa data belum tersedia. Trial pasar memindai daftar kode IDX dalam beberapa batch. Daftar `idx-universe.json` berasal dari kolom kode emiten pada daftar yang dipakai MTAUP per 18 Desember 2026. Semua OHLCV berasal dari Yahoo Finance. Hasil menampilkan jumlah saham yang punya histori cukup pada sesi terbaru. Mode pembayaran satu request masih memakai katalog terbatas. Set `APP_TRIAL_MODE=false` untuk mengaktifkan kembali alur pembayaran.
 
 ## Alur pembayaran
 

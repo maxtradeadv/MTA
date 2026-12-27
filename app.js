@@ -149,6 +149,54 @@ function display(result) {
   $('report-mode').textContent = result.trial ? label : '';
   $('report-mode').hidden = !result.trial;
   $('status').textContent = `${label} · Lookback ${lookback} hari bursa`;
+  if (result.coverage) {
+    const { total, asOf, attempted, received, failed } = result.coverage;
+    $('report-mode').textContent += ` · OHLCV tersedia untuk ${received}/${total} emiten · ${results.length} dianalisis pada sesi ${latest}`;
+    $('metadata').textContent += ` · Daftar emiten per ${asOf} · ${attempted}/${total} permintaan tercatat · ${failed} batch gagal`;
+  }
+}
+
+async function scanTrialMarket(lookback) {
+  async function get(path) {
+    const response = await fetch(path, { cache: 'no-store' });
+    if (!response.ok) throw Error('Data scan pasar belum tersedia.');
+    return response.json();
+  }
+
+  const market = await get('/api/trial-market');
+  const reports = [];
+  let received = 0;
+  let attempted = 0;
+  let failed = 0;
+  for (let i = 0; i < market.batches; i += 2) {
+    const indexes = [i, i + 1].filter(index => index < market.batches);
+    const group = await Promise.allSettled(indexes.map(index =>
+      get(`/api/trial-market/batch?index=${index}&lookback=${lookback}`)));
+    for (const response of group) {
+      if (response.status === 'rejected') {
+        failed++;
+        continue;
+      }
+      const { report, received: found, attempted: requested } = response.value;
+      attempted += requested;
+      received += found;
+      if (report) reports.push(report);
+    }
+    $('status').textContent = `Scan Yahoo Finance · ${Math.min(i + 2, market.batches)}/${market.batches} batch selesai`;
+  }
+  if (!reports.length) throw Error('Yahoo Finance belum menyediakan riwayat yang cukup untuk lookback ini.');
+  const latest = reports.map(report => report.latest).sort().at(-1);
+  const current = reports.filter(report => report.latest === latest);
+  const order = (a, b) => b.timing - a.timing || b.score - a.score || a.ticker.localeCompare(b.ticker);
+  const { from, to } = current[0];
+  return {
+    trial: true, source: current[0].source, latest, lookback, from, to,
+    results: current.flatMap(report => report.results),
+    buy: current.flatMap(report => report.buy).sort(order).slice(0, 5),
+    sell: current.flatMap(report => report.sell).sort(order).slice(0, 5),
+    barCount: current.reduce((sum, report) => sum + report.barCount, 0),
+    coverage: { total: market.total, asOf: market.asOf, attempted, received, failed },
+  };
 }
 
 async function api(order, input) {
@@ -214,6 +262,11 @@ $('scan-form').addEventListener('submit', async event => {
       id: 'mta-' + crypto.randomUUID(), lookback: Number(new FormData(event.currentTarget).get('lookback')),
     };
     $('status').textContent = 'Mengambil 60 hari data dan menghitung sinyal…';
+    const health = await healthConfig;
+    if (health?.trialMode) {
+      display(await scanTrialMarket(order.lookback));
+      return;
+    }
     const result = await api(order, { lookback: order.lookback });
     if (result.state === 'trial') {
       display(result.snapshot);
@@ -321,6 +374,7 @@ else {
 window.addEventListener('pageshow', event => { if (event.persisted) verify(); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(console.warn);
 
-fetch('/health', { cache: 'no-store' }).then(response => response.json()).then(health => {
+const healthConfig = fetch('/health', { cache: 'no-store' }).then(response => response.json()).then(health => {
   $('scan-price').textContent = health.trialMode ? 'Trial gratis' : 'Rp1.900';
+  return health;
 }).catch(() => {});

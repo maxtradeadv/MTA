@@ -1,3 +1,4 @@
+import { trialMarket } from './trial-market.ts';
 import { requireAccess } from './access.ts';
 import { createCheckoutHandler } from './checkout.ts';
 import { frontendAssets } from './frontend-assets.ts';
@@ -26,6 +27,9 @@ Deno.serve(async req => {
       access: Deno.env.get('APP_ACCESS_CODE'), sessionSecret: Deno.env.get('APP_SESSION_SECRET'),
     });
     if (guard) return guard;
+  }
+  if (trial && (pathname === '/api/trial-market' || pathname === '/api/trial-market/batch')) {
+    return trialMarket(req);
   }
   if (pathname.startsWith('/api/scans/')) return checkout(
     req, key, production, trial,
