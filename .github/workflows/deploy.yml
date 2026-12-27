@@ -70,8 +70,14 @@ jobs:
             throw Error('R2 bucket check returned HTTP ' + bucket.status);
           }
           JS
-          if ! npm exec --yes --package=wrangler@4.177.0 -- wrangler deploy; then
-            echo "::error::Wrangler deploy failed Check the Actions log for Worker permissions and the mta-scan-orders R2 binding."
+          if ! npm exec --yes --package=wrangler@4.177.0 -- wrangler deploy 2>&1 | tee "$RUNNER_TEMP/mta-wrangler.log"; then
+            log="$RUNNER_TEMP/mta-wrangler.log"
+            codes=$(grep -oE '\[code: [0-9]+\]' "$log" | sort -u | tr '\n' ' ' || true)
+            if grep -qiE 'bucket.*(does not exist|not found)|could not find.*bucket' "$log"; then
+              echo "::error::Cloudflare could not find the mta-scan-orders R2 bucket. ${codes}"
+            else
+              echo "::error::Wrangler deploy failed. Cloudflare API codes: ${codes:-none reported}."
+            fi
             exit 1
           fi
 
