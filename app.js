@@ -66,7 +66,15 @@ function chartScale(stocks) {
 
 function backtestChart(stock, scale = chartScale([stock])) {
   const rows = chartRows(stock);
-  if (!rows.some(row => row.count > 0)) return '<span class="condition">Belum ada sampel backtest.</span>';
+  if (!rows.some(row => row.count > 0)) {
+    const checked = rows.find(row => row.h === 1)?.eligibleSessions;
+    const reason = checked === 0
+      ? 'Histori belum cukup untuk lookback dan T+1.'
+      : Number.isFinite(checked)
+        ? `0 sinyal terkonfirmasi dari ${checked} sesi yang bisa diuji di T+1.`
+        : 'Belum ada sampel pada horizon yang ditampilkan.';
+    return `<span class="condition">${reason}</span>`;
+  }
   const x = i => 66 + 62 * i;
   const top = 12, bottom = 78, height = bottom - top;
   const percentY = value => bottom - height * (value - scale.minPercent) / (scale.maxPercent - scale.minPercent);

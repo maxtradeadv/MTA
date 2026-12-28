@@ -109,3 +109,18 @@ Deno.test('Pareto rejects small moves and confirms qualifying BUY and SELL bars'
   assert(!confirmsSwing(setup, bars(996)), 'Move against BUY must not qualify');
   assert(confirmsSwing({ ...setup, signal: 'SELL' }, bars(996)), 'Directional SELL must qualify');
 });
+
+Deno.test('walk-forward uses the first session with a full lookback and a completed horizon', () => {
+  const rows = Array.from({ length: 6 }, (_, i) => {
+    const close = 500 + 2 * i;
+    return {
+      ticker: 'TEST', date: `2025-01-0${i + 1}`, close, open: close - 5,
+      high: close, low: close - 5, volume: 10000,
+    };
+  });
+  const result = buildScan(rows, 5, {}, 'Fixture', '2025-01-01', '2025-01-06');
+  assert(result?.buy.length, 'Fixture must qualify for BUY');
+  const { backtest } = result.buy[0];
+  assert(backtest[0].count === 1 && backtest[0].eligibleSessions === 1, 'First full lookback was skipped');
+  assert(backtest[1].count === 0 && backtest[1].eligibleSessions === 0, 'Incomplete T+3 must stay empty');
+});

@@ -104,14 +104,15 @@ function historical(series,side,lookback){
     const result=globalThis.StockFlowCalibration.walkForward([series],{
       lookback,horizon:h,buyCostPct:.15,sellCostPct:.25,confirmSignal:confirmsSwing
     });
+    const eligibleSessions=Math.max(0,series.rows.length-lookback-h+1);
     if (side === 'BUY') {
       const {avgReturn,hitRate,count}=result.buy;
-      return {h,return:avgReturn,hitRate,count};
+      return {h,return:avgReturn,hitRate,count,eligibleSessions};
     }
     const moves=result.observations.filter(row=>row.signal==='SELL').map(row=>row.priceReturn);
     const count=moves.length;
     return {
-      h, count, returnBasis:'price',
+      h, count, eligibleSessions, returnBasis:'price',
       return:count ? moves.reduce((sum, move)=>sum+move,0)/count : null,
       hitRate:count ? 100*moves.filter(move=>move<0).length/count : null,
     };

@@ -76,7 +76,7 @@ globalThis.StockFlowCalibration = (() => {
 
     rowsByStock.forEach(s => {
       const r = (s.rows || []).slice().sort((a,b) => new Date(a.date) - new Date(b.date));
-      for (let i = lookback; i < r.length - horizon; i++) {
+      for (let i = lookback - 1; i < r.length - horizon; i++) {
         // Signal is calculated only from bars through T. Nothing after T is
         // passed into the engine before the signal is frozen.
         const history = r.slice(0, i + 1);
