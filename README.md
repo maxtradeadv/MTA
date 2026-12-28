@@ -37,6 +37,6 @@ Uji awal Production tanpa uang dapat dilakukan dengan `deno run --allow-env=MIDT
 
 Skrip menerima ekspor JSON dari endpoint `/fundamental` di MTAUP, atau array dengan satu objek per ticker dengan kolom `ticker`, `name`, `roe`, `roa`, `der`, `yoy`, `cfps`, `eps`, `per`, dan `pbv`. Jalankan `node scripts/update-issuers.mjs sumber-terverifikasi.json > issuers.next.json`, periksa hasilnya, lalu ganti `issuers.json`.
 
-Aturan sinyal BUY/SELL tetap berasal dari engine MTA. Kandidat yang lolos diurutkan berdasarkan Timing yang dinormalisasi, lalu Strength. Grafik fase menunjukkan kategori, bukan grafik harga atau prediksi. Backtest per emiten memakai engine walk-forward pada T+1, T+3, T+5 dan T+7 dengan data yang tersedia dalam snapshot. Garis return memakai biaya beli 0,15% dan jual 0,25% sesuai model kalibrasi. Sinyal tanpa cukup histori tampil dengan nilai kosong dan jumlah nol.
+Aturan sinyal BUY/SELL tetap berasal dari engine MTA. Kandidat yang lolos diurutkan berdasarkan Timing yang dinormalisasi, lalu Strength. Grafik fase menunjukkan kategori, bukan grafik harga atau prediksi. Backtest per emiten memakai engine walk-forward pada T+1, T+3, T+5 dan T+7 dengan data yang tersedia dalam snapshot. Grafik BUY menampilkan return long setelah biaya beli 0,15% dan jual 0,25%. Grafik SELL menampilkan perubahan harga setelah sinyal sebelum biaya, dengan hit rate sebagai persentase sampel yang turun. Sinyal tanpa cukup histori tampil dengan nilai kosong dan jumlah nol.
 
 Ekspor PNG menggunakan html2canvas 1.4.1. Lisensi MIT disertakan di `HTML2CANVAS-LICENSE.md`.

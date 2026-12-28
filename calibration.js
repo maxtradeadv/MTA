@@ -116,6 +116,7 @@ globalThis.StockFlowCalibration = (() => {
           signal: a.signal,
           signedReturn: signedNet,
           grossReturn: signedGross,
+          priceReturn: rawReturn,
           score: num(a.score) ?? 0,
           confidence: num(a.confidence) ?? 0,
           pattern: a.pattern || 'NEUTRAL',

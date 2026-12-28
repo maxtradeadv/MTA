@@ -41,8 +41,21 @@ function phaseGraphic(stock) {
     </svg><span>${escapeHTML(stock.phase)}</span></div>`;
 }
 
+function chartRows(stock) {
+  return (stock.backtest || []).map(row => {
+    if (stock.signal !== 'SELL' || row.returnBasis === 'price') return row;
+    // Old SELL snapshots recorded avoided downside less the 0.25% sell fee.
+    // Their hit rate used that fee, so the raw decline rate is unavailable.
+    return {
+      ...row,
+      return: Number.isFinite(row.return) ? -(row.return + .25) : null,
+      hitRate: null,
+    };
+  });
+}
+
 function chartScale(stocks) {
-  const rows = stocks.flatMap(stock => stock.backtest || []);
+  const rows = stocks.flatMap(chartRows);
   const returns = rows.map(row => row.return ?? 0);
   return {
     minPercent: 25 * Math.floor(Math.min(0, ...returns) / 25),
@@ -52,7 +65,7 @@ function chartScale(stocks) {
 }
 
 function backtestChart(stock, scale = chartScale([stock])) {
-  const rows = stock.backtest || [];
+  const rows = chartRows(stock);
   if (!rows.some(row => row.count > 0)) return '<span class="condition">Belum ada sampel backtest.</span>';
   const x = i => 66 + 62 * i;
   const top = 12, bottom = 78, height = bottom - top;
@@ -80,7 +93,11 @@ function backtestChart(stock, scale = chartScale([stock])) {
     return `<path d="M278 ${y}h4" stroke="#91a89b"/>
       <text x="286" y="${y + 3}" fill="#405b50">${value}</text>`;
   }).join('');
-  const description = rows.map(row => `T+${row.h}: return ${percentage(row.return)}, hit rate ${percentage(row.hitRate, 0)}, ${row.count} sinyal`).join('; ');
+  const sell = stock.signal === 'SELL';
+  const returnLabel = sell ? 'perubahan harga' : 'return net';
+  const hitLabel = sell ? 'harga turun' : 'trade untung';
+  const description = rows.map(row =>
+    `T+${row.h}: ${returnLabel} ${percentage(row.return)}, ${hitLabel} ${percentage(row.hitRate, 0)}, ${row.count} sinyal`).join('; ');
   return `<svg class="backtest-chart" viewBox="0 0 332 98" role="img" aria-label="${escapeHTML(description)}" font-size="10">
     <title>${escapeHTML(description)}</title>
     <path d="M40 ${top}V${bottom}H278V${top}" fill="none" stroke="#91a89b"/>
