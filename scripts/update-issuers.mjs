@@ -1,10 +1,11 @@
 import { readFile } from 'node:fs/promises';
 
 if (process.argv.length !== 3) {
-  console.error('Usage: node scripts/update-issuers.mjs verified-monthly-issuers.json');
+  console.error('Usage: node scripts/update-issuers.mjs verified-issuers.json');
   process.exit(1);
 }
-const rows = JSON.parse(await readFile(process.argv[2], 'utf8'));
+const input = JSON.parse(await readFile(process.argv[2], 'utf8'));
+const rows = input?.ok === true ? input.data : input;
 if (!Array.isArray(rows) || !rows.length) throw Error('Expected a nonempty array of issuers');
 
 const current = JSON.parse(await readFile(new URL('../issuers.json', import.meta.url), 'utf8'));

@@ -1,24 +1,3702 @@
 {
-  "ADRO": {"name":"Alamtri Resources Indonesia Tbk"},
-  "AMRT": {"name":"Sumber Alfaria Trijaya Tbk"},
-  "ANTM": {"name":"Aneka Tambang Tbk"},
-  "ASII": {"name":"Astra International Tbk"},
-  "BBCA": {"name":"Bank Central Asia Tbk"},
-  "BBNI": {"name":"Bank Negara Indonesia (Persero) Tbk"},
-  "BBRI": {"name":"Bank Rakyat Indonesia (Persero) Tbk"},
-  "BMRI": {"name":"Bank Mandiri (Persero) Tbk"},
-  "BUDI": {"name":"Budi Starch & Sweetener Tbk"},
-  "GOTO": {"name":"GoTo Gojek Tokopedia Tbk"},
-  "ICBP": {"name":"Indofood CBP Sukses Makmur Tbk"},
-  "INDF": {"name":"Indofood Sukses Makmur Tbk"},
-  "JPFA": {"name":"Japfa Comfeed Indonesia Tbk"},
-  "KLBF": {"name":"Kalbe Farma Tbk"},
-  "MDKA": {"name":"Merdeka Copper Gold Tbk"},
-  "MTEL": {"name":"Dayamitra Telekomunikasi Tbk"},
-  "PGAS": {"name":"Perusahaan Gas Negara Tbk"},
-  "PTBA": {"name":"Bukit Asam Tbk"},
-  "SMGR": {"name":"Semen Indonesia (Persero) Tbk"},
-  "TLKM": {"name":"Telkom Indonesia (Persero) Tbk"},
-  "TRST": {"name":"Trias Sentosa Tbk"},
-  "UNVR": {"name":"Unilever Indonesia Tbk"}
+  "AADI": {
+    "name": "",
+    "band": "purple"
+  },
+  "AALI": {
+    "name": "",
+    "band": "purple"
+  },
+  "ABBA": {
+    "name": "",
+    "band": "red"
+  },
+  "ABDA": {
+    "name": "",
+    "band": "green"
+  },
+  "ABMM": {
+    "name": "",
+    "band": "purple"
+  },
+  "ACES": {
+    "name": "",
+    "band": "purple"
+  },
+  "ACRO": {
+    "name": "",
+    "band": "yellow"
+  },
+  "ACST": {
+    "name": "",
+    "band": "orange"
+  },
+  "ADCP": {
+    "name": "",
+    "band": "red"
+  },
+  "ADES": {
+    "name": "",
+    "band": "green"
+  },
+  "ADHI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "ADMF": {
+    "name": "",
+    "band": "purple"
+  },
+  "ADMG": {
+    "name": "",
+    "band": "purple"
+  },
+  "ADMR": {
+    "name": "",
+    "band": "purple"
+  },
+  "ADRO": {
+    "name": "Alamtri Resources Indonesia Tbk",
+    "band": "yellow"
+  },
+  "AEGS": {
+    "name": "",
+    "band": "yellow"
+  },
+  "AGAR": {
+    "name": "",
+    "band": "yellow"
+  },
+  "AGII": {
+    "name": "",
+    "band": "yellow"
+  },
+  "AGRO": {
+    "name": "",
+    "band": "orange"
+  },
+  "AGRS": {
+    "name": "",
+    "band": "green"
+  },
+  "AHAP": {
+    "name": "",
+    "band": "red"
+  },
+  "AIMS": {
+    "name": "",
+    "band": "red"
+  },
+  "AISA": {
+    "name": "",
+    "band": "green"
+  },
+  "AKKU": {
+    "name": "",
+    "band": "orange"
+  },
+  "AKPI": {
+    "name": "",
+    "band": "green"
+  },
+  "AKRA": {
+    "name": "",
+    "band": "purple"
+  },
+  "AKSI": {
+    "name": "",
+    "band": "orange"
+  },
+  "ALDO": {
+    "name": "",
+    "band": "green"
+  },
+  "ALII": {
+    "name": "",
+    "band": "green"
+  },
+  "ALKA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "ALMI": {
+    "name": "",
+    "band": "red"
+  },
+  "ALTO": {
+    "name": "",
+    "band": "orange"
+  },
+  "AMAG": {
+    "name": "",
+    "band": "purple"
+  },
+  "AMAN": {
+    "name": "",
+    "band": "green"
+  },
+  "AMAR": {
+    "name": "",
+    "band": "green"
+  },
+  "AMFG": {
+    "name": "",
+    "band": "purple"
+  },
+  "AMIN": {
+    "name": "",
+    "band": "purple"
+  },
+  "AMMN": {
+    "name": "",
+    "band": "green"
+  },
+  "AMMS": {
+    "name": "",
+    "band": "orange"
+  },
+  "AMOR": {
+    "name": "",
+    "band": "green"
+  },
+  "AMRT": {
+    "name": "Sumber Alfaria Trijaya Tbk",
+    "band": "purple"
+  },
+  "ANDI": {
+    "name": "",
+    "band": "orange"
+  },
+  "ANJT": {
+    "name": "",
+    "band": "purple"
+  },
+  "ANTM": {
+    "name": "Aneka Tambang Tbk",
+    "band": "purple"
+  },
+  "APEX": {
+    "name": "",
+    "band": "green"
+  },
+  "APIC": {
+    "name": "",
+    "band": "orange"
+  },
+  "APII": {
+    "name": "",
+    "band": "green"
+  },
+  "APLI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "APLN": {
+    "name": "",
+    "band": "green"
+  },
+  "ARCI": {
+    "name": "",
+    "band": "purple"
+  },
+  "AREA": {
+    "name": "",
+    "band": "orange"
+  },
+  "ARGO": {
+    "name": "",
+    "band": "red"
+  },
+  "ARII": {
+    "name": "",
+    "band": "purple"
+  },
+  "ARKA": {
+    "name": "",
+    "band": "green"
+  },
+  "ARKO": {
+    "name": "",
+    "band": "yellow"
+  },
+  "ARNA": {
+    "name": "",
+    "band": "purple"
+  },
+  "ARTA": {
+    "name": "",
+    "band": "orange"
+  },
+  "ARTI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "ARTO": {
+    "name": "",
+    "band": "yellow"
+  },
+  "ASBI": {
+    "name": "",
+    "band": "orange"
+  },
+  "ASDM": {
+    "name": "",
+    "band": "yellow"
+  },
+  "ASGR": {
+    "name": "",
+    "band": "purple"
+  },
+  "ASHA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "ASII": {
+    "name": "Astra International Tbk",
+    "band": "green"
+  },
+  "ASJT": {
+    "name": "",
+    "band": "orange"
+  },
+  "ASLC": {
+    "name": "",
+    "band": "yellow"
+  },
+  "ASLI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "ASMI": {
+    "name": "",
+    "band": "orange"
+  },
+  "ASPI": {
+    "name": "",
+    "band": "red"
+  },
+  "ASPR": {
+    "name": "",
+    "band": "yellow"
+  },
+  "ASRI": {
+    "name": "",
+    "band": "green"
+  },
+  "ASRM": {
+    "name": "",
+    "band": "yellow"
+  },
+  "ASSA": {
+    "name": "",
+    "band": "green"
+  },
+  "ATAP": {
+    "name": "",
+    "band": "yellow"
+  },
+  "ATIC": {
+    "name": "",
+    "band": "yellow"
+  },
+  "ATLA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "AUTO": {
+    "name": "",
+    "band": "purple"
+  },
+  "AVIA": {
+    "name": "",
+    "band": "purple"
+  },
+  "AWAN": {
+    "name": "",
+    "band": "yellow"
+  },
+  "AXIO": {
+    "name": "",
+    "band": "green"
+  },
+  "AYAM": {
+    "name": "",
+    "band": "orange"
+  },
+  "AYLS": {
+    "name": "",
+    "band": "red"
+  },
+  "BABP": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BABY": {
+    "name": "",
+    "band": "green"
+  },
+  "BACA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BACH": {
+    "name": "",
+    "band": "purple"
+  },
+  "BAIK": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BAJA": {
+    "name": "",
+    "band": "green"
+  },
+  "BALI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BANK": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BAPA": {
+    "name": "",
+    "band": "orange"
+  },
+  "BAPI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BATA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BATR": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BAUT": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BAYU": {
+    "name": "",
+    "band": "purple"
+  },
+  "BBCA": {
+    "name": "Bank Central Asia Tbk",
+    "band": "green"
+  },
+  "BBHI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BBKP": {
+    "name": "",
+    "band": "red"
+  },
+  "BBLD": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BBMD": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BBNI": {
+    "name": "Bank Negara Indonesia (Persero) Tbk",
+    "band": "yellow"
+  },
+  "BBRI": {
+    "name": "Bank Rakyat Indonesia (Persero) Tbk",
+    "band": "green"
+  },
+  "BBRM": {
+    "name": "",
+    "band": "purple"
+  },
+  "BBSI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BBSS": {
+    "name": "",
+    "band": "orange"
+  },
+  "BBTN": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BBYB": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BCAP": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BCIC": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BCIP": {
+    "name": "",
+    "band": "green"
+  },
+  "BDKR": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BDMN": {
+    "name": "",
+    "band": "green"
+  },
+  "BEBS": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BEEF": {
+    "name": "",
+    "band": "orange"
+  },
+  "BEER": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BEKS": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BELI": {
+    "name": "",
+    "band": "orange"
+  },
+  "BELL": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BESS": {
+    "name": "",
+    "band": "orange"
+  },
+  "BEST": {
+    "name": "",
+    "band": "green"
+  },
+  "BFIN": {
+    "name": "",
+    "band": "purple"
+  },
+  "BGTG": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BHAT": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BHIT": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BIKA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BIKE": {
+    "name": "",
+    "band": "red"
+  },
+  "BIMA": {
+    "name": "",
+    "band": "red"
+  },
+  "BINA": {
+    "name": "",
+    "band": "orange"
+  },
+  "BINO": {
+    "name": "",
+    "band": "green"
+  },
+  "BIPI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BIPP": {
+    "name": "",
+    "band": "orange"
+  },
+  "BIRD": {
+    "name": "",
+    "band": "green"
+  },
+  "BISI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BJBR": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BJTM": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BKDP": {
+    "name": "",
+    "band": "orange"
+  },
+  "BKSL": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BKSW": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BLES": {
+    "name": "",
+    "band": "purple"
+  },
+  "BLOG": {
+    "name": "",
+    "band": "purple"
+  },
+  "BLTA": {
+    "name": "",
+    "band": "purple"
+  },
+  "BLTZ": {
+    "name": "",
+    "band": "orange"
+  },
+  "BLUE": {
+    "name": "",
+    "band": "green"
+  },
+  "BMAS": {
+    "name": "",
+    "band": "orange"
+  },
+  "BMBL": {
+    "name": "",
+    "band": "orange"
+  },
+  "BMHS": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BMRI": {
+    "name": "Bank Mandiri (Persero) Tbk",
+    "band": "yellow"
+  },
+  "BMSR": {
+    "name": "",
+    "band": "green"
+  },
+  "BMTR": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BNBA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BNBR": {
+    "name": "",
+    "band": "orange"
+  },
+  "BNGA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BNII": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BNLI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BOAT": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BOBA": {
+    "name": "",
+    "band": "purple"
+  },
+  "BOGA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BOLA": {
+    "name": "",
+    "band": "orange"
+  },
+  "BOLT": {
+    "name": "",
+    "band": "purple"
+  },
+  "BOSS": {
+    "name": "",
+    "band": "orange"
+  },
+  "BPFI": {
+    "name": "",
+    "band": "green"
+  },
+  "BPII": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BPTR": {
+    "name": "",
+    "band": "green"
+  },
+  "BRAM": {
+    "name": "",
+    "band": "purple"
+  },
+  "BREN": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BRIS": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BRMS": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BRNA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BRPT": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BRRC": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BSBK": {
+    "name": "",
+    "band": "green"
+  },
+  "BSDE": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BSIM": {
+    "name": "",
+    "band": "orange"
+  },
+  "BSML": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BSSR": {
+    "name": "",
+    "band": "purple"
+  },
+  "BSWD": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BTEK": {
+    "name": "",
+    "band": "red"
+  },
+  "BTEL": {
+    "name": "",
+    "band": "orange"
+  },
+  "BTON": {
+    "name": "",
+    "band": "purple"
+  },
+  "BTPN": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BTPS": {
+    "name": "",
+    "band": "purple"
+  },
+  "BUAH": {
+    "name": "",
+    "band": "green"
+  },
+  "BUDI": {
+    "name": "Budi Starch & Sweetener Tbk",
+    "band": "purple"
+  },
+  "BUKA": {
+    "name": "",
+    "band": "orange"
+  },
+  "BUKK": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BULL": {
+    "name": "",
+    "band": "purple"
+  },
+  "BUMI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BUVA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BVIC": {
+    "name": "",
+    "band": "yellow"
+  },
+  "BWPT": {
+    "name": "",
+    "band": "purple"
+  },
+  "BYAN": {
+    "name": "",
+    "band": "green"
+  },
+  "CAKK": {
+    "name": "",
+    "band": "yellow"
+  },
+  "CAMP": {
+    "name": "",
+    "band": "green"
+  },
+  "CANI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "CARE": {
+    "name": "",
+    "band": "yellow"
+  },
+  "CARS": {
+    "name": "",
+    "band": "purple"
+  },
+  "CASA": {
+    "name": "",
+    "band": "orange"
+  },
+  "CASH": {
+    "name": "",
+    "band": "orange"
+  },
+  "CASS": {
+    "name": "",
+    "band": "purple"
+  },
+  "CBDK": {
+    "name": "",
+    "band": "purple"
+  },
+  "CBPE": {
+    "name": "",
+    "band": "purple"
+  },
+  "CBRE": {
+    "name": "",
+    "band": "orange"
+  },
+  "CBUT": {
+    "name": "",
+    "band": "green"
+  },
+  "CCSI": {
+    "name": "",
+    "band": "green"
+  },
+  "CDIA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "CEKA": {
+    "name": "",
+    "band": "purple"
+  },
+  "CENT": {
+    "name": "",
+    "band": "red"
+  },
+  "CFIN": {
+    "name": "",
+    "band": "green"
+  },
+  "CGAS": {
+    "name": "",
+    "band": "purple"
+  },
+  "CHEK": {
+    "name": "",
+    "band": "yellow"
+  },
+  "CHEM": {
+    "name": "",
+    "band": "yellow"
+  },
+  "CHIP": {
+    "name": "",
+    "band": "yellow"
+  },
+  "CINT": {
+    "name": "",
+    "band": "green"
+  },
+  "CITA": {
+    "name": "",
+    "band": "purple"
+  },
+  "CITY": {
+    "name": "",
+    "band": "yellow"
+  },
+  "CLAY": {
+    "name": "",
+    "band": "yellow"
+  },
+  "CLEO": {
+    "name": "",
+    "band": "green"
+  },
+  "CLPI": {
+    "name": "",
+    "band": "green"
+  },
+  "CMNP": {
+    "name": "",
+    "band": "green"
+  },
+  "CMNT": {
+    "name": "",
+    "band": "red"
+  },
+  "CMPP": {
+    "name": "",
+    "band": "yellow"
+  },
+  "CMRY": {
+    "name": "",
+    "band": "green"
+  },
+  "CNKO": {
+    "name": "",
+    "band": "green"
+  },
+  "CNMA": {
+    "name": "",
+    "band": "purple"
+  },
+  "COAL": {
+    "name": "",
+    "band": "orange"
+  },
+  "COCO": {
+    "name": "",
+    "band": "yellow"
+  },
+  "COIN": {
+    "name": "",
+    "band": "orange"
+  },
+  "CPIN": {
+    "name": "",
+    "band": "purple"
+  },
+  "CPRO": {
+    "name": "",
+    "band": "yellow"
+  },
+  "CRAB": {
+    "name": "",
+    "band": "yellow"
+  },
+  "CRSN": {
+    "name": "",
+    "band": "yellow"
+  },
+  "CSAP": {
+    "name": "",
+    "band": "yellow"
+  },
+  "CSIS": {
+    "name": "",
+    "band": "green"
+  },
+  "CSMI": {
+    "name": "",
+    "band": "red"
+  },
+  "CSRA": {
+    "name": "",
+    "band": "purple"
+  },
+  "CTBN": {
+    "name": "",
+    "band": "orange"
+  },
+  "CTRA": {
+    "name": "",
+    "band": "green"
+  },
+  "CTTH": {
+    "name": "",
+    "band": "red"
+  },
+  "CUAN": {
+    "name": "",
+    "band": "red"
+  },
+  "CYBR": {
+    "name": "",
+    "band": "green"
+  },
+  "DAAZ": {
+    "name": "",
+    "band": "green"
+  },
+  "DADA": {
+    "name": "",
+    "band": "green"
+  },
+  "DART": {
+    "name": "",
+    "band": "orange"
+  },
+  "DATA": {
+    "name": "",
+    "band": "green"
+  },
+  "DAYA": {
+    "name": "",
+    "band": "green"
+  },
+  "DCII": {
+    "name": "",
+    "band": "green"
+  },
+  "DEFI": {
+    "name": "",
+    "band": "orange"
+  },
+  "DEPO": {
+    "name": "",
+    "band": "green"
+  },
+  "DEWA": {
+    "name": "",
+    "band": "green"
+  },
+  "DEWI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "DFAM": {
+    "name": "",
+    "band": "red"
+  },
+  "DGIK": {
+    "name": "",
+    "band": "yellow"
+  },
+  "DGNS": {
+    "name": "",
+    "band": "orange"
+  },
+  "DGWG": {
+    "name": "",
+    "band": "green"
+  },
+  "DIGI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "DILD": {
+    "name": "",
+    "band": "yellow"
+  },
+  "DIVA": {
+    "name": "",
+    "band": "orange"
+  },
+  "DKFT": {
+    "name": "",
+    "band": "purple"
+  },
+  "DKHH": {
+    "name": "",
+    "band": "yellow"
+  },
+  "DLTA": {
+    "name": "",
+    "band": "purple"
+  },
+  "DMAS": {
+    "name": "",
+    "band": "purple"
+  },
+  "DMMX": {
+    "name": "",
+    "band": "orange"
+  },
+  "DMND": {
+    "name": "",
+    "band": "purple"
+  },
+  "DNAR": {
+    "name": "",
+    "band": "green"
+  },
+  "DNET": {
+    "name": "",
+    "band": "yellow"
+  },
+  "DOID": {
+    "name": "",
+    "band": "red"
+  },
+  "DOOH": {
+    "name": "",
+    "band": "green"
+  },
+  "DOSS": {
+    "name": "",
+    "band": "purple"
+  },
+  "DPNS": {
+    "name": "",
+    "band": "yellow"
+  },
+  "DPUM": {
+    "name": "",
+    "band": "orange"
+  },
+  "DRMA": {
+    "name": "",
+    "band": "purple"
+  },
+  "DSFI": {
+    "name": "",
+    "band": "purple"
+  },
+  "DSNG": {
+    "name": "",
+    "band": "purple"
+  },
+  "DSSA": {
+    "name": "",
+    "band": "green"
+  },
+  "DUTI": {
+    "name": "",
+    "band": "green"
+  },
+  "DVLA": {
+    "name": "",
+    "band": "green"
+  },
+  "DWGL": {
+    "name": "",
+    "band": "green"
+  },
+  "DYAN": {
+    "name": "",
+    "band": "green"
+  },
+  "EAST": {
+    "name": "",
+    "band": "green"
+  },
+  "ECII": {
+    "name": "",
+    "band": "yellow"
+  },
+  "EDGE": {
+    "name": "",
+    "band": "orange"
+  },
+  "EKAD": {
+    "name": "",
+    "band": "green"
+  },
+  "ELIT": {
+    "name": "",
+    "band": "purple"
+  },
+  "ELPI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "ELSA": {
+    "name": "",
+    "band": "purple"
+  },
+  "ELTY": {
+    "name": "",
+    "band": "orange"
+  },
+  "EMAS": {
+    "name": "",
+    "band": "red"
+  },
+  "EMDE": {
+    "name": "",
+    "band": "yellow"
+  },
+  "EMMI": {
+    "name": "",
+    "band": "orange"
+  },
+  "EMTK": {
+    "name": "",
+    "band": "orange"
+  },
+  "ENAK": {
+    "name": "",
+    "band": "red"
+  },
+  "ENRG": {
+    "name": "",
+    "band": "purple"
+  },
+  "ENZO": {
+    "name": "",
+    "band": "green"
+  },
+  "EPAC": {
+    "name": "",
+    "band": "orange"
+  },
+  "EPMT": {
+    "name": "",
+    "band": "purple"
+  },
+  "ERAA": {
+    "name": "",
+    "band": "purple"
+  },
+  "ERAL": {
+    "name": "",
+    "band": "purple"
+  },
+  "ERTX": {
+    "name": "",
+    "band": "green"
+  },
+  "ESIP": {
+    "name": "",
+    "band": "green"
+  },
+  "ESSA": {
+    "name": "",
+    "band": "purple"
+  },
+  "ESTA": {
+    "name": "",
+    "band": "orange"
+  },
+  "ESTI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "EURO": {
+    "name": "",
+    "band": "orange"
+  },
+  "EXCL": {
+    "name": "",
+    "band": "yellow"
+  },
+  "FAPA": {
+    "name": "",
+    "band": "green"
+  },
+  "FAST": {
+    "name": "",
+    "band": "red"
+  },
+  "FASW": {
+    "name": "",
+    "band": "yellow"
+  },
+  "FILM": {
+    "name": "",
+    "band": "yellow"
+  },
+  "FIMP": {
+    "name": "",
+    "band": "orange"
+  },
+  "FIRE": {
+    "name": "",
+    "band": "yellow"
+  },
+  "FISH": {
+    "name": "",
+    "band": "yellow"
+  },
+  "FITT": {
+    "name": "",
+    "band": "red"
+  },
+  "FLMC": {
+    "name": "",
+    "band": "yellow"
+  },
+  "FMII": {
+    "name": "",
+    "band": "orange"
+  },
+  "FOLK": {
+    "name": "",
+    "band": "purple"
+  },
+  "FOOD": {
+    "name": "",
+    "band": "yellow"
+  },
+  "FORE": {
+    "name": "",
+    "band": "green"
+  },
+  "FORU": {
+    "name": "",
+    "band": "red"
+  },
+  "FPNI": {
+    "name": "",
+    "band": "purple"
+  },
+  "FUJI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "FUTR": {
+    "name": "",
+    "band": "red"
+  },
+  "FWCT": {
+    "name": "",
+    "band": "red"
+  },
+  "GDST": {
+    "name": "",
+    "band": "green"
+  },
+  "GDYR": {
+    "name": "",
+    "band": "yellow"
+  },
+  "GEMA": {
+    "name": "",
+    "band": "orange"
+  },
+  "GEMS": {
+    "name": "",
+    "band": "purple"
+  },
+  "GGRM": {
+    "name": "",
+    "band": "purple"
+  },
+  "GGRP": {
+    "name": "",
+    "band": "yellow"
+  },
+  "GHON": {
+    "name": "",
+    "band": "green"
+  },
+  "GIAA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "GJTL": {
+    "name": "",
+    "band": "purple"
+  },
+  "GLOB": {
+    "name": "",
+    "band": "orange"
+  },
+  "GLVA": {
+    "name": "",
+    "band": "green"
+  },
+  "GMFI": {
+    "name": "",
+    "band": "green"
+  },
+  "GMTD": {
+    "name": "",
+    "band": "green"
+  },
+  "GOLD": {
+    "name": "",
+    "band": "yellow"
+  },
+  "GOLF": {
+    "name": "",
+    "band": "yellow"
+  },
+  "GOOD": {
+    "name": "",
+    "band": "green"
+  },
+  "GOTO": {
+    "name": "GoTo Gojek Tokopedia Tbk",
+    "band": "green"
+  },
+  "GPRA": {
+    "name": "",
+    "band": "green"
+  },
+  "GPSO": {
+    "name": "",
+    "band": "orange"
+  },
+  "GRIA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "GRPH": {
+    "name": "",
+    "band": "green"
+  },
+  "GRPM": {
+    "name": "",
+    "band": "green"
+  },
+  "GSMF": {
+    "name": "",
+    "band": "orange"
+  },
+  "GTBO": {
+    "name": "",
+    "band": "red"
+  },
+  "GTRA": {
+    "name": "",
+    "band": "purple"
+  },
+  "GTSI": {
+    "name": "",
+    "band": "orange"
+  },
+  "GULA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "GUNA": {
+    "name": "",
+    "band": "purple"
+  },
+  "GWSA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "GZCO": {
+    "name": "",
+    "band": "purple"
+  },
+  "HADE": {
+    "name": "",
+    "band": "orange"
+  },
+  "HAIS": {
+    "name": "",
+    "band": "yellow"
+  },
+  "HAJJ": {
+    "name": "",
+    "band": "green"
+  },
+  "HALO": {
+    "name": "",
+    "band": "purple"
+  },
+  "HATM": {
+    "name": "",
+    "band": "yellow"
+  },
+  "HBAT": {
+    "name": "",
+    "band": "orange"
+  },
+  "HDFA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "HDIT": {
+    "name": "",
+    "band": "orange"
+  },
+  "HEAL": {
+    "name": "",
+    "band": "yellow"
+  },
+  "HELI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "HERO": {
+    "name": "",
+    "band": "green"
+  },
+  "HEXA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "HGII": {
+    "name": "",
+    "band": "yellow"
+  },
+  "HILL": {
+    "name": "",
+    "band": "orange"
+  },
+  "HITS": {
+    "name": "",
+    "band": "yellow"
+  },
+  "HMSP": {
+    "name": "",
+    "band": "purple"
+  },
+  "HOKI": {
+    "name": "",
+    "band": "orange"
+  },
+  "HOMI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "HOPE": {
+    "name": "",
+    "band": "red"
+  },
+  "HOTL": {
+    "name": "",
+    "band": "orange"
+  },
+  "HRME": {
+    "name": "",
+    "band": "orange"
+  },
+  "HRTA": {
+    "name": "",
+    "band": "purple"
+  },
+  "HRUM": {
+    "name": "",
+    "band": "purple"
+  },
+  "HUMI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "HYGN": {
+    "name": "",
+    "band": "green"
+  },
+  "IATA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "IBFN": {
+    "name": "",
+    "band": "yellow"
+  },
+  "IBOS": {
+    "name": "",
+    "band": "yellow"
+  },
+  "IBST": {
+    "name": "",
+    "band": "yellow"
+  },
+  "ICBP": {
+    "name": "Indofood CBP Sukses Makmur Tbk",
+    "band": "green"
+  },
+  "ICON": {
+    "name": "",
+    "band": "orange"
+  },
+  "IDEA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "IDPR": {
+    "name": "",
+    "band": "yellow"
+  },
+  "IFII": {
+    "name": "",
+    "band": "purple"
+  },
+  "IFSH": {
+    "name": "",
+    "band": "orange"
+  },
+  "IGAR": {
+    "name": "",
+    "band": "purple"
+  },
+  "IIKP": {
+    "name": "",
+    "band": "red"
+  },
+  "IKAI": {
+    "name": "",
+    "band": "green"
+  },
+  "IKAN": {
+    "name": "",
+    "band": "yellow"
+  },
+  "IKBI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "IKPM": {
+    "name": "",
+    "band": "yellow"
+  },
+  "IMAS": {
+    "name": "",
+    "band": "orange"
+  },
+  "IMJS": {
+    "name": "",
+    "band": "green"
+  },
+  "IMPC": {
+    "name": "",
+    "band": "green"
+  },
+  "INAF": {
+    "name": "",
+    "band": "yellow"
+  },
+  "INAI": {
+    "name": "",
+    "band": "red"
+  },
+  "INCF": {
+    "name": "",
+    "band": "orange"
+  },
+  "INCI": {
+    "name": "",
+    "band": "purple"
+  },
+  "INCO": {
+    "name": "",
+    "band": "yellow"
+  },
+  "INDF": {
+    "name": "Indofood Sukses Makmur Tbk",
+    "band": "green"
+  },
+  "INDO": {
+    "name": "",
+    "band": "green"
+  },
+  "INDR": {
+    "name": "",
+    "band": "green"
+  },
+  "INDS": {
+    "name": "",
+    "band": "yellow"
+  },
+  "INDX": {
+    "name": "",
+    "band": "orange"
+  },
+  "INDY": {
+    "name": "",
+    "band": "green"
+  },
+  "INET": {
+    "name": "",
+    "band": "yellow"
+  },
+  "INKP": {
+    "name": "",
+    "band": "purple"
+  },
+  "INOV": {
+    "name": "",
+    "band": "purple"
+  },
+  "INPC": {
+    "name": "",
+    "band": "yellow"
+  },
+  "INPP": {
+    "name": "",
+    "band": "yellow"
+  },
+  "INPS": {
+    "name": "",
+    "band": "yellow"
+  },
+  "INRU": {
+    "name": "",
+    "band": "red"
+  },
+  "INTA": {
+    "name": "",
+    "band": "orange"
+  },
+  "INTD": {
+    "name": "",
+    "band": "orange"
+  },
+  "INTP": {
+    "name": "",
+    "band": "green"
+  },
+  "IOTF": {
+    "name": "",
+    "band": "yellow"
+  },
+  "IPAC": {
+    "name": "",
+    "band": "orange"
+  },
+  "IPCC": {
+    "name": "",
+    "band": "purple"
+  },
+  "IPCM": {
+    "name": "",
+    "band": "green"
+  },
+  "IPOL": {
+    "name": "",
+    "band": "green"
+  },
+  "IPPE": {
+    "name": "",
+    "band": "yellow"
+  },
+  "IPTV": {
+    "name": "",
+    "band": "yellow"
+  },
+  "IRRA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "IRSX": {
+    "name": "",
+    "band": "green"
+  },
+  "ISAP": {
+    "name": "",
+    "band": "orange"
+  },
+  "ISAT": {
+    "name": "",
+    "band": "purple"
+  },
+  "ISEA": {
+    "name": "",
+    "band": "green"
+  },
+  "ISSP": {
+    "name": "",
+    "band": "green"
+  },
+  "ITIC": {
+    "name": "",
+    "band": "green"
+  },
+  "ITMA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "ITMG": {
+    "name": "",
+    "band": "purple"
+  },
+  "JARR": {
+    "name": "",
+    "band": "green"
+  },
+  "JAST": {
+    "name": "",
+    "band": "orange"
+  },
+  "JATI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "JAWA": {
+    "name": "",
+    "band": "green"
+  },
+  "JAYA": {
+    "name": "",
+    "band": "purple"
+  },
+  "JECC": {
+    "name": "",
+    "band": "yellow"
+  },
+  "JECX": {
+    "name": "",
+    "band": "yellow"
+  },
+  "JELI": {
+    "name": "",
+    "band": "orange"
+  },
+  "JGLE": {
+    "name": "",
+    "band": "orange"
+  },
+  "JIHD": {
+    "name": "",
+    "band": "purple"
+  },
+  "JKON": {
+    "name": "",
+    "band": "green"
+  },
+  "JPFA": {
+    "name": "Japfa Comfeed Indonesia Tbk",
+    "band": "purple"
+  },
+  "JRPT": {
+    "name": "",
+    "band": "purple"
+  },
+  "JSMR": {
+    "name": "",
+    "band": "green"
+  },
+  "JSPT": {
+    "name": "",
+    "band": "purple"
+  },
+  "JTPE": {
+    "name": "",
+    "band": "green"
+  },
+  "KAEF": {
+    "name": "",
+    "band": "yellow"
+  },
+  "KAQI": {
+    "name": "",
+    "band": "purple"
+  },
+  "KARW": {
+    "name": "",
+    "band": "green"
+  },
+  "KBAG": {
+    "name": "",
+    "band": "orange"
+  },
+  "KBLI": {
+    "name": "",
+    "band": "green"
+  },
+  "KBLM": {
+    "name": "",
+    "band": "purple"
+  },
+  "KBLV": {
+    "name": "",
+    "band": "orange"
+  },
+  "KDSI": {
+    "name": "",
+    "band": "purple"
+  },
+  "KDTN": {
+    "name": "",
+    "band": "yellow"
+  },
+  "KEEN": {
+    "name": "",
+    "band": "yellow"
+  },
+  "KEJU": {
+    "name": "",
+    "band": "green"
+  },
+  "KETR": {
+    "name": "",
+    "band": "green"
+  },
+  "KIAS": {
+    "name": "",
+    "band": "orange"
+  },
+  "KICI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "KIJA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "KING": {
+    "name": "",
+    "band": "orange"
+  },
+  "KINO": {
+    "name": "",
+    "band": "purple"
+  },
+  "KIOS": {
+    "name": "",
+    "band": "yellow"
+  },
+  "KJEN": {
+    "name": "",
+    "band": "yellow"
+  },
+  "KKES": {
+    "name": "",
+    "band": "yellow"
+  },
+  "KKGI": {
+    "name": "",
+    "band": "green"
+  },
+  "KLAS": {
+    "name": "",
+    "band": "yellow"
+  },
+  "KLBF": {
+    "name": "Kalbe Farma Tbk",
+    "band": "purple"
+  },
+  "KLIN": {
+    "name": "",
+    "band": "red"
+  },
+  "KMDS": {
+    "name": "",
+    "band": "purple"
+  },
+  "KMTR": {
+    "name": "",
+    "band": "yellow"
+  },
+  "KOBX": {
+    "name": "",
+    "band": "orange"
+  },
+  "KOCI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "KOIN": {
+    "name": "",
+    "band": "yellow"
+  },
+  "KOKA": {
+    "name": "",
+    "band": "orange"
+  },
+  "KONI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "KOPI": {
+    "name": "",
+    "band": "purple"
+  },
+  "KOTA": {
+    "name": "",
+    "band": "green"
+  },
+  "KPIG": {
+    "name": "",
+    "band": "yellow"
+  },
+  "KRAS": {
+    "name": "",
+    "band": "yellow"
+  },
+  "KREN": {
+    "name": "",
+    "band": "yellow"
+  },
+  "KRYA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "KSIX": {
+    "name": "",
+    "band": "yellow"
+  },
+  "KUAS": {
+    "name": "",
+    "band": "green"
+  },
+  "LABA": {
+    "name": "",
+    "band": "red"
+  },
+  "LABS": {
+    "name": "",
+    "band": "yellow"
+  },
+  "LAJU": {
+    "name": "",
+    "band": "green"
+  },
+  "LAND": {
+    "name": "",
+    "band": "yellow"
+  },
+  "LAPD": {
+    "name": "",
+    "band": "orange"
+  },
+  "LCKM": {
+    "name": "",
+    "band": "yellow"
+  },
+  "LEAD": {
+    "name": "",
+    "band": "orange"
+  },
+  "LFLO": {
+    "name": "",
+    "band": "green"
+  },
+  "LIFE": {
+    "name": "",
+    "band": "yellow"
+  },
+  "LINK": {
+    "name": "",
+    "band": "red"
+  },
+  "LION": {
+    "name": "",
+    "band": "orange"
+  },
+  "LIVE": {
+    "name": "",
+    "band": "yellow"
+  },
+  "LMAX": {
+    "name": "",
+    "band": "yellow"
+  },
+  "LMPI": {
+    "name": "",
+    "band": "green"
+  },
+  "LMSH": {
+    "name": "",
+    "band": "yellow"
+  },
+  "LOPI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "LPCK": {
+    "name": "",
+    "band": "yellow"
+  },
+  "LPGI": {
+    "name": "",
+    "band": "purple"
+  },
+  "LPIN": {
+    "name": "",
+    "band": "purple"
+  },
+  "LPKR": {
+    "name": "",
+    "band": "green"
+  },
+  "LPLI": {
+    "name": "",
+    "band": "orange"
+  },
+  "LPPF": {
+    "name": "",
+    "band": "green"
+  },
+  "LPPS": {
+    "name": "",
+    "band": "orange"
+  },
+  "LRNA": {
+    "name": "",
+    "band": "orange"
+  },
+  "LSIP": {
+    "name": "",
+    "band": "purple"
+  },
+  "LTLS": {
+    "name": "",
+    "band": "purple"
+  },
+  "LUCK": {
+    "name": "",
+    "band": "yellow"
+  },
+  "LUCY": {
+    "name": "",
+    "band": "red"
+  },
+  "MAHA": {
+    "name": "",
+    "band": "purple"
+  },
+  "MAIN": {
+    "name": "",
+    "band": "green"
+  },
+  "MANG": {
+    "name": "",
+    "band": "orange"
+  },
+  "MAPA": {
+    "name": "",
+    "band": "purple"
+  },
+  "MAPB": {
+    "name": "",
+    "band": "orange"
+  },
+  "MAPI": {
+    "name": "",
+    "band": "purple"
+  },
+  "MARI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MARK": {
+    "name": "",
+    "band": "purple"
+  },
+  "MASB": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MAXI": {
+    "name": "",
+    "band": "orange"
+  },
+  "MAYA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MBAP": {
+    "name": "",
+    "band": "purple"
+  },
+  "MBMA": {
+    "name": "",
+    "band": "purple"
+  },
+  "MBSS": {
+    "name": "",
+    "band": "green"
+  },
+  "MBTO": {
+    "name": "",
+    "band": "green"
+  },
+  "MCAS": {
+    "name": "",
+    "band": "orange"
+  },
+  "MCOL": {
+    "name": "",
+    "band": "purple"
+  },
+  "MCOR": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MDIA": {
+    "name": "",
+    "band": "orange"
+  },
+  "MDIY": {
+    "name": "",
+    "band": "green"
+  },
+  "MDKA": {
+    "name": "Merdeka Copper Gold Tbk",
+    "band": "green"
+  },
+  "MDKI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MDLA": {
+    "name": "",
+    "band": "purple"
+  },
+  "MDLN": {
+    "name": "",
+    "band": "orange"
+  },
+  "MDRN": {
+    "name": "",
+    "band": "green"
+  },
+  "MEDC": {
+    "name": "",
+    "band": "purple"
+  },
+  "MEDS": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MEGA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MEJA": {
+    "name": "",
+    "band": "red"
+  },
+  "MENN": {
+    "name": "",
+    "band": "red"
+  },
+  "MERI": {
+    "name": "",
+    "band": "orange"
+  },
+  "MERK": {
+    "name": "",
+    "band": "purple"
+  },
+  "META": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MFMI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MGLV": {
+    "name": "",
+    "band": "red"
+  },
+  "MGNA": {
+    "name": "",
+    "band": "red"
+  },
+  "MGRO": {
+    "name": "",
+    "band": "orange"
+  },
+  "MHKI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MICE": {
+    "name": "",
+    "band": "green"
+  },
+  "MIDI": {
+    "name": "",
+    "band": "purple"
+  },
+  "MIKA": {
+    "name": "",
+    "band": "green"
+  },
+  "MINA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MINE": {
+    "name": "",
+    "band": "purple"
+  },
+  "MIRA": {
+    "name": "",
+    "band": "purple"
+  },
+  "MITI": {
+    "name": "",
+    "band": "orange"
+  },
+  "MKAP": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MKNT": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MKPI": {
+    "name": "",
+    "band": "green"
+  },
+  "MKTR": {
+    "name": "",
+    "band": "green"
+  },
+  "MLBI": {
+    "name": "",
+    "band": "purple"
+  },
+  "MLIA": {
+    "name": "",
+    "band": "orange"
+  },
+  "MLPL": {
+    "name": "",
+    "band": "orange"
+  },
+  "MLPT": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MMIX": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MMLP": {
+    "name": "",
+    "band": "orange"
+  },
+  "MNCN": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MOLI": {
+    "name": "",
+    "band": "purple"
+  },
+  "MORA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MPIX": {
+    "name": "",
+    "band": "green"
+  },
+  "MPMX": {
+    "name": "",
+    "band": "purple"
+  },
+  "MPOW": {
+    "name": "",
+    "band": "orange"
+  },
+  "MPPA": {
+    "name": "",
+    "band": "orange"
+  },
+  "MPRO": {
+    "name": "",
+    "band": "orange"
+  },
+  "MPXL": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MRAT": {
+    "name": "",
+    "band": "green"
+  },
+  "MREI": {
+    "name": "",
+    "band": "green"
+  },
+  "MSIE": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MSIN": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MSJA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MSKY": {
+    "name": "",
+    "band": "orange"
+  },
+  "MSTI": {
+    "name": "",
+    "band": "purple"
+  },
+  "MTDL": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MTEL": {
+    "name": "Dayamitra Telekomunikasi Tbk",
+    "band": "green"
+  },
+  "MTFN": {
+    "name": "",
+    "band": "orange"
+  },
+  "MTLA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MTMH": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MTPS": {
+    "name": "",
+    "band": "red"
+  },
+  "MTSM": {
+    "name": "",
+    "band": "yellow"
+  },
+  "MTWI": {
+    "name": "",
+    "band": "orange"
+  },
+  "MUTU": {
+    "name": "",
+    "band": "green"
+  },
+  "MYOH": {
+    "name": "",
+    "band": "purple"
+  },
+  "MYOR": {
+    "name": "",
+    "band": "purple"
+  },
+  "MYTX": {
+    "name": "",
+    "band": "yellow"
+  },
+  "NAIK": {
+    "name": "",
+    "band": "green"
+  },
+  "NANO": {
+    "name": "",
+    "band": "green"
+  },
+  "NASA": {
+    "name": "",
+    "band": "orange"
+  },
+  "NASI": {
+    "name": "",
+    "band": "orange"
+  },
+  "NATO": {
+    "name": "",
+    "band": "red"
+  },
+  "NAYZ": {
+    "name": "",
+    "band": "orange"
+  },
+  "NCKL": {
+    "name": "",
+    "band": "purple"
+  },
+  "NELY": {
+    "name": "",
+    "band": "orange"
+  },
+  "NEST": {
+    "name": "",
+    "band": "yellow"
+  },
+  "NETV": {
+    "name": "",
+    "band": "orange"
+  },
+  "NFCX": {
+    "name": "",
+    "band": "red"
+  },
+  "NICE": {
+    "name": "",
+    "band": "purple"
+  },
+  "NICK": {
+    "name": "",
+    "band": "orange"
+  },
+  "NICL": {
+    "name": "",
+    "band": "purple"
+  },
+  "NIKL": {
+    "name": "",
+    "band": "green"
+  },
+  "NINE": {
+    "name": "",
+    "band": "red"
+  },
+  "NIRO": {
+    "name": "",
+    "band": "orange"
+  },
+  "NISP": {
+    "name": "",
+    "band": "green"
+  },
+  "NOBU": {
+    "name": "",
+    "band": "green"
+  },
+  "NPGF": {
+    "name": "",
+    "band": "yellow"
+  },
+  "NRCA": {
+    "name": "",
+    "band": "green"
+  },
+  "NSSS": {
+    "name": "",
+    "band": "green"
+  },
+  "NTBK": {
+    "name": "",
+    "band": "orange"
+  },
+  "NZIA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "OASA": {
+    "name": "",
+    "band": "red"
+  },
+  "OBAT": {
+    "name": "",
+    "band": "purple"
+  },
+  "OBMD": {
+    "name": "",
+    "band": "yellow"
+  },
+  "OCAP": {
+    "name": "",
+    "band": "orange"
+  },
+  "OILS": {
+    "name": "",
+    "band": "purple"
+  },
+  "OKAS": {
+    "name": "",
+    "band": "purple"
+  },
+  "OLIV": {
+    "name": "",
+    "band": "orange"
+  },
+  "OMED": {
+    "name": "",
+    "band": "purple"
+  },
+  "OMRE": {
+    "name": "",
+    "band": "orange"
+  },
+  "OPMS": {
+    "name": "",
+    "band": "orange"
+  },
+  "PACK": {
+    "name": "",
+    "band": "yellow"
+  },
+  "PADA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "PADI": {
+    "name": "",
+    "band": "orange"
+  },
+  "PALM": {
+    "name": "",
+    "band": "red"
+  },
+  "PAMG": {
+    "name": "",
+    "band": "orange"
+  },
+  "PANI": {
+    "name": "",
+    "band": "green"
+  },
+  "PANR": {
+    "name": "",
+    "band": "green"
+  },
+  "PANS": {
+    "name": "",
+    "band": "green"
+  },
+  "PART": {
+    "name": "",
+    "band": "green"
+  },
+  "PBID": {
+    "name": "",
+    "band": "purple"
+  },
+  "PBRX": {
+    "name": "",
+    "band": "orange"
+  },
+  "PBSA": {
+    "name": "",
+    "band": "green"
+  },
+  "PCAR": {
+    "name": "",
+    "band": "purple"
+  },
+  "PDES": {
+    "name": "",
+    "band": "purple"
+  },
+  "PDPP": {
+    "name": "",
+    "band": "purple"
+  },
+  "PEGE": {
+    "name": "",
+    "band": "orange"
+  },
+  "PEHA": {
+    "name": "",
+    "band": "green"
+  },
+  "PEVE": {
+    "name": "",
+    "band": "green"
+  },
+  "PGAS": {
+    "name": "Perusahaan Gas Negara Tbk",
+    "band": "purple"
+  },
+  "PGEO": {
+    "name": "",
+    "band": "green"
+  },
+  "PGJO": {
+    "name": "",
+    "band": "yellow"
+  },
+  "PGLI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "PGUN": {
+    "name": "",
+    "band": "yellow"
+  },
+  "PICO": {
+    "name": "",
+    "band": "yellow"
+  },
+  "PIPA": {
+    "name": "",
+    "band": "orange"
+  },
+  "PJAA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "PJHB": {
+    "name": "",
+    "band": "green"
+  },
+  "PKPK": {
+    "name": "",
+    "band": "yellow"
+  },
+  "PLAN": {
+    "name": "",
+    "band": "orange"
+  },
+  "PLIN": {
+    "name": "",
+    "band": "green"
+  },
+  "PMJS": {
+    "name": "",
+    "band": "green"
+  },
+  "PMMP": {
+    "name": "",
+    "band": "yellow"
+  },
+  "PMUI": {
+    "name": "",
+    "band": "green"
+  },
+  "PNBN": {
+    "name": "",
+    "band": "green"
+  },
+  "PNBS": {
+    "name": "",
+    "band": "yellow"
+  },
+  "PNGO": {
+    "name": "",
+    "band": "purple"
+  },
+  "PNIN": {
+    "name": "",
+    "band": "yellow"
+  },
+  "PNLF": {
+    "name": "",
+    "band": "yellow"
+  },
+  "PNSE": {
+    "name": "",
+    "band": "purple"
+  },
+  "POLA": {
+    "name": "",
+    "band": "orange"
+  },
+  "POLI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "POLL": {
+    "name": "",
+    "band": "yellow"
+  },
+  "POLU": {
+    "name": "",
+    "band": "yellow"
+  },
+  "POLY": {
+    "name": "",
+    "band": "green"
+  },
+  "PORT": {
+    "name": "",
+    "band": "green"
+  },
+  "POSA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "POWR": {
+    "name": "",
+    "band": "purple"
+  },
+  "PPGL": {
+    "name": "",
+    "band": "yellow"
+  },
+  "PPRE": {
+    "name": "",
+    "band": "orange"
+  },
+  "PPRI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "PPRO": {
+    "name": "",
+    "band": "orange"
+  },
+  "PRAY": {
+    "name": "",
+    "band": "yellow"
+  },
+  "PRDA": {
+    "name": "",
+    "band": "green"
+  },
+  "PRDL": {
+    "name": "",
+    "band": "orange"
+  },
+  "PRIM": {
+    "name": "",
+    "band": "yellow"
+  },
+  "PSAB": {
+    "name": "",
+    "band": "purple"
+  },
+  "PSAT": {
+    "name": "",
+    "band": "yellow"
+  },
+  "PSDN": {
+    "name": "",
+    "band": "purple"
+  },
+  "PSGO": {
+    "name": "",
+    "band": "purple"
+  },
+  "PSKT": {
+    "name": "",
+    "band": "orange"
+  },
+  "PSSI": {
+    "name": "",
+    "band": "orange"
+  },
+  "PTBA": {
+    "name": "Bukit Asam Tbk",
+    "band": "purple"
+  },
+  "PTDU": {
+    "name": "",
+    "band": "yellow"
+  },
+  "PTIS": {
+    "name": "",
+    "band": "green"
+  },
+  "PTMP": {
+    "name": "",
+    "band": "purple"
+  },
+  "PTMR": {
+    "name": "",
+    "band": "green"
+  },
+  "PTPP": {
+    "name": "",
+    "band": "yellow"
+  },
+  "PTPS": {
+    "name": "",
+    "band": "purple"
+  },
+  "PTPW": {
+    "name": "",
+    "band": "green"
+  },
+  "PTRO": {
+    "name": "",
+    "band": "yellow"
+  },
+  "PTSN": {
+    "name": "",
+    "band": "green"
+  },
+  "PTSP": {
+    "name": "",
+    "band": "yellow"
+  },
+  "PUDP": {
+    "name": "",
+    "band": "orange"
+  },
+  "PURA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "PURE": {
+    "name": "",
+    "band": "orange"
+  },
+  "PURI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "PWON": {
+    "name": "",
+    "band": "green"
+  },
+  "PYFA": {
+    "name": "",
+    "band": "red"
+  },
+  "PZZA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "RAAM": {
+    "name": "",
+    "band": "orange"
+  },
+  "RAFI": {
+    "name": "",
+    "band": "orange"
+  },
+  "RAJA": {
+    "name": "",
+    "band": "green"
+  },
+  "RALS": {
+    "name": "",
+    "band": "green"
+  },
+  "RANC": {
+    "name": "",
+    "band": "orange"
+  },
+  "RANS": {
+    "name": "",
+    "band": "yellow"
+  },
+  "RATU": {
+    "name": "",
+    "band": "purple"
+  },
+  "RBMS": {
+    "name": "",
+    "band": "yellow"
+  },
+  "RCCC": {
+    "name": "",
+    "band": "green"
+  },
+  "RDTX": {
+    "name": "",
+    "band": "purple"
+  },
+  "REAL": {
+    "name": "",
+    "band": "yellow"
+  },
+  "RELF": {
+    "name": "",
+    "band": "yellow"
+  },
+  "RELI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "RGAS": {
+    "name": "",
+    "band": "yellow"
+  },
+  "RICY": {
+    "name": "",
+    "band": "orange"
+  },
+  "RIGS": {
+    "name": "",
+    "band": "yellow"
+  },
+  "RISE": {
+    "name": "",
+    "band": "yellow"
+  },
+  "RLCO": {
+    "name": "",
+    "band": "yellow"
+  },
+  "RMKE": {
+    "name": "",
+    "band": "purple"
+  },
+  "RMKO": {
+    "name": "",
+    "band": "orange"
+  },
+  "ROCK": {
+    "name": "",
+    "band": "yellow"
+  },
+  "RODA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "RONY": {
+    "name": "",
+    "band": "yellow"
+  },
+  "ROTI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "RSCH": {
+    "name": "",
+    "band": "orange"
+  },
+  "RSGK": {
+    "name": "",
+    "band": "green"
+  },
+  "RUIS": {
+    "name": "",
+    "band": "green"
+  },
+  "RUNS": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SAFE": {
+    "name": "",
+    "band": "green"
+  },
+  "SAGE": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SAME": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SAMF": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SAPX": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SATU": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SBMA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SCCO": {
+    "name": "",
+    "band": "purple"
+  },
+  "SCMA": {
+    "name": "",
+    "band": "purple"
+  },
+  "SCNP": {
+    "name": "",
+    "band": "green"
+  },
+  "SCPI": {
+    "name": "",
+    "band": "purple"
+  },
+  "SDMU": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SDPC": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SDRA": {
+    "name": "",
+    "band": "green"
+  },
+  "SEMA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SFAN": {
+    "name": "",
+    "band": "red"
+  },
+  "SGER": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SGRO": {
+    "name": "",
+    "band": "purple"
+  },
+  "SHID": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SHIP": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SICO": {
+    "name": "",
+    "band": "green"
+  },
+  "SIDO": {
+    "name": "",
+    "band": "purple"
+  },
+  "SILO": {
+    "name": "",
+    "band": "green"
+  },
+  "SIMP": {
+    "name": "",
+    "band": "purple"
+  },
+  "SINI": {
+    "name": "",
+    "band": "green"
+  },
+  "SIPD": {
+    "name": "",
+    "band": "orange"
+  },
+  "SKBM": {
+    "name": "",
+    "band": "purple"
+  },
+  "SKLT": {
+    "name": "",
+    "band": "green"
+  },
+  "SKRN": {
+    "name": "",
+    "band": "green"
+  },
+  "SLIS": {
+    "name": "",
+    "band": "orange"
+  },
+  "SMAR": {
+    "name": "",
+    "band": "purple"
+  },
+  "SMBR": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SMCB": {
+    "name": "",
+    "band": "green"
+  },
+  "SMDM": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SMDR": {
+    "name": "",
+    "band": "purple"
+  },
+  "SMGA": {
+    "name": "",
+    "band": "purple"
+  },
+  "SMGR": {
+    "name": "Semen Indonesia (Persero) Tbk",
+    "band": "green"
+  },
+  "SMIL": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SMKL": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SMKM": {
+    "name": "",
+    "band": "orange"
+  },
+  "SMLE": {
+    "name": "",
+    "band": "orange"
+  },
+  "SMMA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SMMT": {
+    "name": "",
+    "band": "green"
+  },
+  "SMRA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SMRU": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SMSM": {
+    "name": "",
+    "band": "purple"
+  },
+  "SNLK": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SOCI": {
+    "name": "",
+    "band": "purple"
+  },
+  "SOFA": {
+    "name": "",
+    "band": "red"
+  },
+  "SOHO": {
+    "name": "",
+    "band": "green"
+  },
+  "SOLA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SONA": {
+    "name": "",
+    "band": "green"
+  },
+  "SOSS": {
+    "name": "",
+    "band": "orange"
+  },
+  "SOTS": {
+    "name": "",
+    "band": "orange"
+  },
+  "SOUL": {
+    "name": "",
+    "band": "orange"
+  },
+  "SPMA": {
+    "name": "",
+    "band": "green"
+  },
+  "SPRE": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SPTO": {
+    "name": "",
+    "band": "green"
+  },
+  "SQMI": {
+    "name": "",
+    "band": "red"
+  },
+  "SRAJ": {
+    "name": "",
+    "band": "red"
+  },
+  "SRSN": {
+    "name": "",
+    "band": "purple"
+  },
+  "SRTG": {
+    "name": "",
+    "band": "purple"
+  },
+  "SSIA": {
+    "name": "",
+    "band": "green"
+  },
+  "SSMS": {
+    "name": "",
+    "band": "green"
+  },
+  "SSTM": {
+    "name": "",
+    "band": "green"
+  },
+  "STAA": {
+    "name": "",
+    "band": "purple"
+  },
+  "STAR": {
+    "name": "",
+    "band": "yellow"
+  },
+  "STRK": {
+    "name": "",
+    "band": "orange"
+  },
+  "STTP": {
+    "name": "",
+    "band": "purple"
+  },
+  "SULI": {
+    "name": "",
+    "band": "red"
+  },
+  "SUNI": {
+    "name": "",
+    "band": "purple"
+  },
+  "SUPA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SUPR": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SURE": {
+    "name": "",
+    "band": "yellow"
+  },
+  "SURI": {
+    "name": "",
+    "band": "green"
+  },
+  "SWAT": {
+    "name": "",
+    "band": "orange"
+  },
+  "SWID": {
+    "name": "",
+    "band": "green"
+  },
+  "TALF": {
+    "name": "",
+    "band": "green"
+  },
+  "TAMA": {
+    "name": "",
+    "band": "orange"
+  },
+  "TAMU": {
+    "name": "",
+    "band": "yellow"
+  },
+  "TAPG": {
+    "name": "",
+    "band": "purple"
+  },
+  "TARA": {
+    "name": "",
+    "band": "orange"
+  },
+  "TAXI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "TAYS": {
+    "name": "",
+    "band": "red"
+  },
+  "TBIG": {
+    "name": "",
+    "band": "green"
+  },
+  "TBLA": {
+    "name": "",
+    "band": "green"
+  },
+  "TBMS": {
+    "name": "",
+    "band": "green"
+  },
+  "TCID": {
+    "name": "",
+    "band": "green"
+  },
+  "TCPI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "TEBE": {
+    "name": "",
+    "band": "green"
+  },
+  "TFAS": {
+    "name": "",
+    "band": "orange"
+  },
+  "TFCO": {
+    "name": "",
+    "band": "yellow"
+  },
+  "TGKA": {
+    "name": "",
+    "band": "green"
+  },
+  "TGRA": {
+    "name": "",
+    "band": "red"
+  },
+  "TGUK": {
+    "name": "",
+    "band": "yellow"
+  },
+  "TIFA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "TINS": {
+    "name": "",
+    "band": "purple"
+  },
+  "TIRA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "TIRT": {
+    "name": "",
+    "band": "yellow"
+  },
+  "TKIM": {
+    "name": "",
+    "band": "purple"
+  },
+  "TLDN": {
+    "name": "",
+    "band": "purple"
+  },
+  "TLKM": {
+    "name": "Telkom Indonesia (Persero) Tbk",
+    "band": "green"
+  },
+  "TMAS": {
+    "name": "",
+    "band": "purple"
+  },
+  "TMPO": {
+    "name": "",
+    "band": "orange"
+  },
+  "TNCA": {
+    "name": "",
+    "band": "orange"
+  },
+  "TOBA": {
+    "name": "",
+    "band": "orange"
+  },
+  "TOOL": {
+    "name": "",
+    "band": "orange"
+  },
+  "TOPS": {
+    "name": "",
+    "band": "orange"
+  },
+  "TOSK": {
+    "name": "",
+    "band": "yellow"
+  },
+  "TOTL": {
+    "name": "",
+    "band": "purple"
+  },
+  "TOTO": {
+    "name": "",
+    "band": "green"
+  },
+  "TOWR": {
+    "name": "",
+    "band": "green"
+  },
+  "TPIA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "TPMA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "TRGU": {
+    "name": "",
+    "band": "yellow"
+  },
+  "TRIM": {
+    "name": "",
+    "band": "purple"
+  },
+  "TRIN": {
+    "name": "",
+    "band": "orange"
+  },
+  "TRIO": {
+    "name": "",
+    "band": "orange"
+  },
+  "TRIS": {
+    "name": "",
+    "band": "green"
+  },
+  "TRJA": {
+    "name": "",
+    "band": "green"
+  },
+  "TRON": {
+    "name": "",
+    "band": "yellow"
+  },
+  "TRST": {
+    "name": "Trias Sentosa Tbk",
+    "band": "purple"
+  },
+  "TRUE": {
+    "name": "",
+    "band": "orange"
+  },
+  "TRUK": {
+    "name": "",
+    "band": "orange"
+  },
+  "TRUS": {
+    "name": "",
+    "band": "yellow"
+  },
+  "TSPC": {
+    "name": "",
+    "band": "purple"
+  },
+  "TUGU": {
+    "name": "",
+    "band": "green"
+  },
+  "TYRE": {
+    "name": "",
+    "band": "yellow"
+  },
+  "UANG": {
+    "name": "",
+    "band": "red"
+  },
+  "UCID": {
+    "name": "",
+    "band": "yellow"
+  },
+  "UDNG": {
+    "name": "",
+    "band": "red"
+  },
+  "UFOE": {
+    "name": "",
+    "band": "green"
+  },
+  "ULTJ": {
+    "name": "",
+    "band": "purple"
+  },
+  "UNIC": {
+    "name": "",
+    "band": "purple"
+  },
+  "UNIQ": {
+    "name": "",
+    "band": "green"
+  },
+  "UNSP": {
+    "name": "",
+    "band": "yellow"
+  },
+  "UNTD": {
+    "name": "",
+    "band": "red"
+  },
+  "UNTR": {
+    "name": "",
+    "band": "yellow"
+  },
+  "UNVR": {
+    "name": "Unilever Indonesia Tbk",
+    "band": "green"
+  },
+  "URBN": {
+    "name": "",
+    "band": "orange"
+  },
+  "UVCR": {
+    "name": "",
+    "band": "yellow"
+  },
+  "VAST": {
+    "name": "",
+    "band": "green"
+  },
+  "VERN": {
+    "name": "",
+    "band": "yellow"
+  },
+  "VICI": {
+    "name": "",
+    "band": "yellow"
+  },
+  "VICO": {
+    "name": "",
+    "band": "yellow"
+  },
+  "VINS": {
+    "name": "",
+    "band": "purple"
+  },
+  "VISI": {
+    "name": "",
+    "band": "orange"
+  },
+  "VIVA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "VKTR": {
+    "name": "",
+    "band": "yellow"
+  },
+  "VOKS": {
+    "name": "",
+    "band": "red"
+  },
+  "VRNA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "VTNY": {
+    "name": "",
+    "band": "yellow"
+  },
+  "WAPO": {
+    "name": "",
+    "band": "orange"
+  },
+  "WBSA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "WEGE": {
+    "name": "",
+    "band": "orange"
+  },
+  "WEHA": {
+    "name": "",
+    "band": "green"
+  },
+  "WGSH": {
+    "name": "",
+    "band": "green"
+  },
+  "WICO": {
+    "name": "",
+    "band": "yellow"
+  },
+  "WIDI": {
+    "name": "",
+    "band": "orange"
+  },
+  "WIFI": {
+    "name": "",
+    "band": "green"
+  },
+  "WIIM": {
+    "name": "",
+    "band": "purple"
+  },
+  "WIKA": {
+    "name": "",
+    "band": "yellow"
+  },
+  "WINE": {
+    "name": "",
+    "band": "purple"
+  },
+  "WINR": {
+    "name": "",
+    "band": "green"
+  },
+  "WINS": {
+    "name": "",
+    "band": "purple"
+  },
+  "WIRG": {
+    "name": "",
+    "band": "green"
+  },
+  "WMPP": {
+    "name": "",
+    "band": "green"
+  },
+  "WMUU": {
+    "name": "",
+    "band": "yellow"
+  },
+  "WOMF": {
+    "name": "",
+    "band": "purple"
+  },
+  "WOOD": {
+    "name": "",
+    "band": "green"
+  },
+  "WOWS": {
+    "name": "",
+    "band": "orange"
+  },
+  "WSBP": {
+    "name": "",
+    "band": "yellow"
+  },
+  "WSKT": {
+    "name": "",
+    "band": "yellow"
+  },
+  "WTON": {
+    "name": "",
+    "band": "yellow"
+  },
+  "YELO": {
+    "name": "",
+    "band": "orange"
+  },
+  "YOII": {
+    "name": "",
+    "band": "green"
+  },
+  "YPAS": {
+    "name": "",
+    "band": "purple"
+  },
+  "YULE": {
+    "name": "",
+    "band": "yellow"
+  },
+  "YUPI": {
+    "name": "",
+    "band": "green"
+  },
+  "ZATA": {
+    "name": "",
+    "band": "red"
+  },
+  "ZBRA": {
+    "name": "",
+    "band": "orange"
+  },
+  "ZINC": {
+    "name": "",
+    "band": "red"
+  },
+  "ZONE": {
+    "name": "",
+    "band": "green"
+  },
+  "ZYRX": {
+    "name": "",
+    "band": "orange"
+  }
 }

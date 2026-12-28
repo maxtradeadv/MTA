@@ -33,9 +33,9 @@ Uji awal Production tanpa uang dapat dilakukan dengan `deno run --allow-env=MIDT
 
 ## Data emiten dan grafik
 
-`issuers.json` merupakan daftar lokal tanpa permintaan jaringan saat scan. Perbarui sebulan sekali dari data nama dan fundamental yang terverifikasi. Format entri adalah `"TICKER": {"name":"Nama perusahaan", "band":"purple"}`. Skala MTAUP memakai `purple` (≥80), `green` (≥70), `yellow` (≥45), `orange` (≥30), dan `red` (<30). Hilangkan `band` jika fundamental sumber belum tersedia. Rilis awal memuat nama beberapa emiten. Ticker di luar daftar memakai nama dari provider bila tersedia.
+`issuers.json` merupakan daftar lokal tanpa permintaan jaringan saat scan. Pembaruan dilakukan manual dari data nama dan fundamental yang terverifikasi. Format entri adalah `"TICKER": {"name":"Nama perusahaan", "band":"purple"}`. Skala MTAUP memakai `purple` (≥80), `green` (≥70), `yellow` (≥45), `orange` (≥30), dan `red` (<30). Hilangkan `band` jika fundamental sumber belum tersedia. Rilis awal memuat nama beberapa emiten. Ticker di luar daftar memakai nama dari provider bila tersedia.
 
-Untuk menerapkan rumus MTAUP pada data terverifikasi, siapkan satu baris JSON per ticker dengan kolom `ticker`, `name`, `roe`, `roa`, `der`, `yoy`, `cfps`, `eps`, `per`, dan `pbv`. Jalankan `node scripts/update-issuers.mjs sumber-bulanan.json > issuers.next.json`, periksa hasilnya, lalu ganti `issuers.json`.
+Skrip menerima ekspor JSON dari endpoint `/fundamental` di MTAUP, atau array dengan satu objek per ticker dengan kolom `ticker`, `name`, `roe`, `roa`, `der`, `yoy`, `cfps`, `eps`, `per`, dan `pbv`. Jalankan `node scripts/update-issuers.mjs sumber-terverifikasi.json > issuers.next.json`, periksa hasilnya, lalu ganti `issuers.json`.
 
 Aturan sinyal BUY/SELL tetap berasal dari engine MTA. Kandidat yang lolos diurutkan berdasarkan Timing yang dinormalisasi, lalu Strength. Grafik fase menunjukkan kategori, bukan grafik harga atau prediksi. Backtest per emiten memakai engine walk-forward pada T+1, T+3, T+5 dan T+7 dengan data yang tersedia dalam snapshot. Garis return memakai biaya beli 0,15% dan jual 0,25% sesuai model kalibrasi. Sinyal tanpa cukup histori tampil dengan nilai kosong dan jumlah nol.
 
