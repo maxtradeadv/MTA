@@ -86,10 +86,23 @@ function moment(series,a,lb){
     return {timing:null,phase:null};
 }
 
+export function confirmsSwing(signal, history) {
+  if (signal.signal !== 'BUY' && signal.signal !== 'SELL') return false;
+  const last = history.at(-1);
+  const previous = history.at(-2);
+  if (!previous || !(previous.close > 0) || !(signal.atr > 0) ||
+      !(last.volume > 0) || !(signal.volRatio >= 1)) return false;
+
+  const move = last.close - previous.close;
+  const directionalMove = signal.signal === 'BUY' ? move : -move;
+  const minimumMove = Math.max(previous.close * .003, signal.atr * .35);
+  return directionalMove >= minimumMove;
+}
+
 function historical(series,side,lookback){
   return horizons.map(h=>{
     const result=globalThis.StockFlowCalibration.walkForward([series],{
-      lookback,horizon:h,buyCostPct:.15,sellCostPct:.25
+      lookback,horizon:h,buyCostPct:.15,sellCostPct:.25,confirmSignal:confirmsSwing
     });
     if (side === 'BUY') {
       const {avgReturn,hitRate,count}=result.buy;
@@ -130,11 +143,11 @@ export function buildScan(rows,lookback,catalog,source,from,to){
     return {
       ticker:a.ticker,name:issuer?.name||history.rows.at(-1).name||'',
       band:issuer?.band||null,signal:a.signal,price:a.price,resistance:a.resistance,acc:a.acc,dist:a.dist,
-      score:a.score,volRatio:a.volRatio,breakdown:a.breakdown,confidence:a.confidence,
+      score:a.score,paretoConfirmed:confirmsSwing(a,history.rows),volRatio:a.volRatio,breakdown:a.breakdown,confidence:a.confidence,
       ...moment(history,a,lookback)
     };
   });
-  const top=side=>results.filter(x=>x.signal===side)
+  const top=side=>results.filter(x=>x.signal===side&&x.paretoConfirmed)
     .sort((a,b)=>b.timing-a.timing||b.score-a.score||a.ticker.localeCompare(b.ticker))
     .slice(0,5).map(x=>({...x,backtest:historical(indexed.get(x.ticker),side,lookback)}));
   return {

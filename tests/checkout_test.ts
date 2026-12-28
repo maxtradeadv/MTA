@@ -98,3 +98,14 @@ Deno.test('trial returns live results without checkout and rejects missing data'
   const unavailable = createCheckoutHandler(() => Promise.resolve(null), noGateway);
   assert((await unavailable(request(), undefined, true, true)).status === 422, 'Missing live data must not show demo');
 });
+
+Deno.test('Pareto rejects small moves and confirms qualifying BUY and SELL bars', async () => {
+  const { confirmsSwing } = await import('../scan-engine.js');
+  const setup = { signal: 'BUY', atr: 10, volRatio: 1 };
+  const bars = (close: number) => [{ close: 1000, volume: 100 }, { close, volume: 100 }];
+  assert(!confirmsSwing(setup, bars(1002)), 'Weak price move must stay on watch');
+  assert(confirmsSwing(setup, bars(1004)), 'Directional BUY with volume must qualify');
+  assert(!confirmsSwing({ ...setup, volRatio: .9 }, bars(1004)), 'Weak volume must not qualify');
+  assert(!confirmsSwing(setup, bars(996)), 'Move against BUY must not qualify');
+  assert(confirmsSwing({ ...setup, signal: 'SELL' }, bars(996)), 'Directional SELL must qualify');
+});

@@ -323,7 +323,9 @@ function detail(ticker) {
   const stock = snapshot?.results.find(row => row.ticker === ticker);
   if (!stock) return;
   const ranked = [...snapshot.buy, ...snapshot.sell].find(row => row.ticker === ticker);
-  $('detail').innerHTML = `<h2>${escapeHTML(stock.ticker)} · ${escapeHTML(stock.signal)}</h2>
+  const watch = stock.paretoConfirmed === false && ['BUY', 'SELL'].includes(stock.signal);
+  $('detail').innerHTML = `<h2>${escapeHTML(stock.ticker)} · ${watch ? 'PANTAU' : escapeHTML(stock.signal)}</h2>
+    ${watch ? `<p class="condition">Sinyal dasar ${escapeHTML(stock.signal)} belum lolos konfirmasi gerak harga dan volume Pareto.</p>` : ''}
     <p class="company">${escapeHTML(stock.name)}</p><dl class="metrics">
     ${metric('Accum', number(stock.acc))}${metric('Distrib', number(stock.dist))}
     ${metric('Timing', number(stock.timing))}${metric('Harga', number(stock.price, 2))}</dl>

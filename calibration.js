@@ -82,6 +82,7 @@ globalThis.StockFlowCalibration = (() => {
         const history = r.slice(0, i + 1);
         const a = globalThis.StockFlow.analyze(history, lookback);
         if (!a || a.signal === 'NEUTRAL') continue;
+        if (options.confirmSignal && !options.confirmSignal(a, history)) continue;
         const entry = num(r[i].close);
         if (!entry) continue;
 
