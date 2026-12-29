@@ -1,19 +1,20 @@
 import './analysis.js';
 import './calibration.js';
+import earlyCalibration from './early-calibration.json' with { type: 'json' };
+import { calibratedProbability } from './early-probability.js';
 import { comparePareto } from './pareto-ranking.js';
 
 const clamp=(x,a=0,b=100)=>Math.max(a,Math.min(b,x));
 const pct=(a,b)=>b?((a/b)-1)*100:0;
 const horizons=[1,3,5,7];
 
-function moment(series,a,lb){
+export function signalTiming(r,a,lb){
     // IMPORTANT: scoreBreakdown.accumulation/distribution are RAW 0-100
     // evidence. The *Weighted variants are already multiplied by their
     // weights (for example broker max=18), so using them as 0-100 inputs
     // compresses the Pareto score into the old 45-48 range.
     const sb=a.scoreBreakdown||{},ae=sb.accumulation||{},de=sb.distribution||{};
     const b=a.broker;
-    const r=series.rows;
     const recent=r.slice(-Math.min(lb,r.length));
     const prev=recent.length>1?recent[recent.length-2]:null;
     const priceMove1=prev&&prev.close?pct(a.price,prev.close):0;
@@ -141,9 +142,10 @@ export function buildScan(rows,lookback,catalog,source,from,to){
     const issuer=catalog[a.ticker];
     return {
       ticker:a.ticker,name:issuer?.name||history.rows.at(-1).name||'',
-      band:issuer?.band||null,signal:a.signal,price:a.price,resistance:a.resistance,acc:a.acc,dist:a.dist,
+      band:issuer?.band||null,signal:a.signal,price:a.price,resistance:a.resistance,support:a.support,atr:a.atr,
+      acc:a.acc,dist:a.dist,
       score:a.score,paretoConfirmed:confirmsSwing(a,history.rows),volRatio:a.volRatio,breakdown:a.breakdown,confidence:a.confidence,
-      ...moment(history,a,lookback)
+      ...signalTiming(history.rows,a,lookback)
     };
   });
   const top = side => {
@@ -151,9 +153,11 @@ export function buildScan(rows,lookback,catalog,source,from,to){
       .sort(comparePareto);
     const ranked = [];
     for (const candidate of candidates) {
-      const backtest = historical(indexed.get(candidate.ticker), side, lookback);
+      const history = indexed.get(candidate.ticker);
+      const backtest = historical(history, side, lookback);
       if (!backtest.some(row => row.count > 0)) continue;
-      ranked.push({ ...candidate, backtest });
+      const earlyProbability = calibratedProbability(earlyCalibration, candidate, history.rows, lookback);
+      ranked.push({ ...candidate, backtest, earlyProbability });
       if (ranked.length === 5) break;
     }
     return ranked;

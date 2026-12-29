@@ -87,10 +87,12 @@ figure { margin: 0; }
 .rank-table th:nth-child(n+3):nth-child(-n+5) { width: 7%; }
 .rank-table th:nth-child(6) { width: 11%; }
 .rank-table th:nth-child(7) { width: 12%; }
-.rank-table .resistance { font-variant-numeric: tabular-nums; }
+.rank-table .reference-price { font-variant-numeric: tabular-nums; }
 .rank-table .phase { flex-direction: column; align-items: flex-start; overflow-wrap: anywhere; }
 .rank-table .phase svg { width: 52px; max-width: 100%; }
 .backtest-chart { display: block; width: 100%; max-width: 300px; margin: auto; }
+.early-estimate { color: var(--muted); font-size: .73rem; text-align: center; margin-top: 2px; }
+.early-estimate strong { color: var(--ink); }
 @media (max-width: 650px) {
   .rank-table, .rank-table thead, .rank-table tbody { display: block; }
   .rank-table tr { display: grid; grid-template-columns: 16px minmax(0, 1fr) repeat(3, 34px) minmax(50px, .65fr) minmax(49px, .65fr); align-items: center; }

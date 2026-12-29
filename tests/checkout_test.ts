@@ -1,6 +1,8 @@
 import { createCheckoutHandler } from '../checkout.ts';
+import { calibratedProbability } from '../early-probability.js';
 import { buildScan } from '../scan-engine.js';
 import { comparePareto } from '../pareto-ranking.js';
+import { studyEarlySignals } from '../scripts/early-study.js';
 
 const base = 'http://127.0.0.1:3000';
 const id = 'mta-9244ede0-fce0-4000-9000-f3008d9041e9';
@@ -29,6 +31,8 @@ Deno.test('checkout returns a sealed scan and verifies amount before release', a
   const report = sample();
   assert(report, 'Fixture must produce a report');
   assert(report.buy.length && report.sell.length, 'Fixture must exercise both Pareto sides');
+  assert(report.buy[0].resistance === 576, 'BUY must carry the engine resistance');
+  assert(report.sell[0].support === 424, 'SELL must carry the engine support');
   for (const item of [...report.buy, ...report.sell]) {
     assert(item.backtest.map((row: { h: number }) => row.h).join() === '1,3,5,7', 'Wrong horizons');
     assert(item.backtest.some((row: { return: number | null }) => Number.isFinite(row.return)), 'No historical results');
@@ -176,4 +180,45 @@ Deno.test('Pareto uses fundamental categories only after timing and technical sc
   ];
   const order = candidates.sort(comparePareto).map(stock => stock.ticker).join();
   assert(order === 'NODATA,RED,ORNG,YLW,PURP,FAST,SLOW', 'Expected timing, score, then fundamental rank');
+});
+
+Deno.test('early probability uses earlier calibration and an explicitly validated group or baseline', () => {
+  const history = [{ date: '2026-12-29' }];
+  const buy = { signal: 'BUY', phase: 'EARLY BREAKOUT', timing: 72, price: 500, resistance: 503, atr: 5 };
+  const table = {
+    asOf: '2026-12-28',
+    models: { '5:BUY': { method: 'phase', groups: {
+      all: { probability: .26, samples: 140 }, early: { probability: .34, samples: 78 },
+    } } },
+  };
+  const phase = calibratedProbability(table, buy, history, 5);
+  const baseline = calibratedProbability(table, { ...buy, phase: 'PEAK' }, history, 5);
+  assert(phase?.probability === .34 && phase.samples === 78 && phase.horizon === 5 && phase.targetAtr === 1,
+    'An early group should return its validated estimate');
+  assert(baseline?.probability === .26 && baseline.basis === 'baseline', 'Missing groups should show a labeled baseline');
+  assert(calibratedProbability(table, buy, history, 30) === null, 'Missing lookback must abstain');
+  assert(calibratedProbability(table, buy, [{ date: '2026-12-28' }], 5) === null,
+    'A signal on the calibration cutoff must abstain');
+});
+
+Deno.test('early study measures executable forward moves and withholds small samples', () => {
+  const bars = (ticker: string, direction: number) => Array.from({ length: 250 }, (_, index) => {
+    const start = direction > 0 ? 100 : direction < 0 ? 600 : 1000;
+    const close = start + index * direction * 2;
+    const open = close - direction * 5;
+    return {
+      ticker, date: new Date(Date.UTC(2025, 0, 1 + index)).toISOString().slice(0, 10),
+      open, high: Math.max(open, close), low: Math.min(open, close), close, volume: 10000,
+    };
+  });
+  const series = [{ ticker: 'UP', rows: bars('UP', 1) }, { ticker: 'DOWN', rows: bars('DOWN', -1) }];
+  const { model, study } = studyEarlySignals(series, bars('IHSG', 0));
+  assert(Object.keys(model.models).length === 0, 'Two issuers must not yield published probabilities');
+  const groups = study.groups as Record<string, { holdout: { samples: number; meanAtr: number | null } }>;
+  for (const side of ['BUY', 'SELL']) {
+    const holdout = groups[`5:${side}`].holdout;
+    assert(holdout.samples > 0 && holdout.samples <= 10, 'Holdout signals must not overlap for an issuer');
+    assert(holdout.meanAtr !== null && Math.abs(holdout.meanAtr - 2.6) < 1e-9,
+      'An opening T+1 to closing T+5 favorable move is 13 rupiah against 5 rupiah ATR');
+  }
 });

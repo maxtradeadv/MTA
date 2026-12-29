@@ -16,6 +16,8 @@ providers/
 *.ts
 issuers.json
 scan-engine.js
+early-probability.js
+early-calibration.json
 
 tests/
 scripts/

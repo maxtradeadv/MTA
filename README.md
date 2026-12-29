@@ -41,4 +41,18 @@ Aturan sinyal BUY/SELL tetap berasal dari engine MTA. Pareto menambahkan filter 
 
 Grafik fase menunjukkan posisi dalam siklus. Backtest per emiten memakai engine walk-forward dengan data yang tersedia dalam snapshot. Grafik BUY dan SELL menampilkan perubahan harga sebelum biaya, dari penutupan sesi sinyal sampai penutupan T+X. Hit rate menunjukkan persentase sampel yang naik untuk BUY atau turun untuk SELL. Horizon tanpa sampel tampil kosong. Pada snapshot lama yang menyimpan return setelah biaya, grafik mengonversi rata-rata return ke perubahan harga dan membiarkan hit rate kosong.
 
+Ref. Resistance pada BUY menunjukkan level untuk menilai breakout. Ref. Support pada SELL menunjukkan level untuk menilai pantulan atau breakdown. Detail emiten memuat kedua level.
+
+### Kalibrasi peluang T+5
+
+Target BUY adalah kenaikan minimal sebesar ATR sesi sinyal. Target SELL adalah penurunan dengan ambang yang sama. Keduanya diukur dari harga pembukaan T+1 ke harga penutupan T+5 sebelum biaya. Studi memakai sinyal yang memenuhi syarat Pareto dan kalender sesi IHSG dari Yahoo Finance. Sampel searah per emiten memakai jendela eksekusi tanpa tumpang tindih. Sampel berasal dari emiten dalam daftar IDX yang tersedia saat studi.
+
+Studi membandingkan tingkat dasar per sisi dan lookback, kelompok Timing, fase, serta konfirmasi OHLCV berdasarkan persistensi harga-volume dan jarak ke level. Data dipisah menurut waktu untuk melatih, memilih, dan menguji metode. Hasil yang melintasi batas periode dibuang. Brier score mengukur selisih antara probabilitas dan hasil aktual, dengan nilai yang lebih kecil lebih baik. Angka hanya tampil bila kelompok yang sesuai atau tingkat dasarnya punya minimal 60 sampel latih, 30 sampel uji, cakupan emiten dan tanggal, serta selisih terhadap hasil uji maksimal 10 poin persentase. Mode scan membaca angka yang sudah diterbitkan di `early-calibration.json`.
+
+Jalankan workflow **Calibrate MTA early signals offline** melalui GitHub Actions atau jalankan perintah berikut. Periksa laporan uji sebelum memasukkan hasil dari `early-calibration.next.json` ke `early-calibration.json`.
+
+```sh
+deno run --allow-net=query1.finance.yahoo.com,query2.finance.yahoo.com scripts/calibrate-early.ts > early-calibration.next.json
+```
+
 Ekspor PNG menggunakan html2canvas 1.4.1. Lisensi MIT disertakan di `HTML2CANVAS-LICENSE.md`.

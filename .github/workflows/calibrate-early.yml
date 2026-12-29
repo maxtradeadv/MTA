@@ -1,0 +1,38 @@
+name: Calibrate MTA early signals offline
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/calibrate-early.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  calibrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+
+      - name: Test chronological Yahoo Finance samples
+        shell: bash
+        run: |
+          set -o pipefail
+          npm exec --yes --package=deno@2.9.10 -- deno run \
+            --allow-net=query1.finance.yahoo.com,query2.finance.yahoo.com \
+            scripts/calibrate-early.ts > early-calibration.next.json 2> >(tee early-study.log >&2)
+          cat early-calibration.next.json
+
+      - name: Save calibration and validation results
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: early-calibration
+          path: |
+            early-calibration.next.json
+            early-study.log
+          retention-days: 7

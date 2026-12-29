@@ -30,6 +30,8 @@ function escapeHTML(value) {
 const number = (value, places = 0) => Number.isFinite(value) ? value.toFixed(places) : '—';
 const metric = (label, value) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
 const percentage = (value, places = 1) => Number.isFinite(value) ? `${number(value, places)}%` : '—';
+const rupiah = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 });
+const formatPrice = value => Number.isFinite(value) ? rupiah.format(value) : '—';
 
 function phaseGraphic(stock) {
   const position = phases[stock.phase];
@@ -130,11 +132,22 @@ function backtestChart(stock, scale = chartScale([stock])) {
   </svg>`;
 }
 
+function probabilitySummary(stock) {
+  const estimate = stock.earlyProbability;
+  if (!estimate) return '<p class="early-estimate">Kalibrasi peluang T+5 belum tersedia.</p>';
+  const move = stock.signal === 'SELL' ? 'turun' : 'naik';
+  const sampleScope = estimate.basis === 'baseline' ? ' umum' : '';
+  return `<p class="early-estimate"><strong>${percentage(estimate.probability * 100, 0)}</strong>
+    peluang ${move} ≥${number(estimate.targetAtr)} ATR di T+${number(estimate.horizon)}
+    · ${formatPrice(estimate.samples)} sampel${sampleScope}</p>`;
+}
+
 function paretoTable(stocks, side) {
   if (!stocks.length) return `<p>Belum ada kandidat ${side} dengan konfirmasi harga, volume, dan sampel backtest.</p>`;
   const scale = chartScale(stocks);
-  const price = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 });
-  const headers = ['#', 'Emiten', 'Accum', 'Distrib', 'Timing', 'Ref. Resistance', 'Fase', 'Backtest'];
+  const level = side === 'SELL' ? 'support' : 'resistance';
+  const levelLabel = side === 'SELL' ? 'Ref. Support' : 'Ref. Resistance';
+  const headers = ['#', 'Emiten', 'Accum', 'Distrib', 'Timing', levelLabel, 'Fase', 'Backtest'];
   return `<table class="rank-table" aria-label="Pareto ${side}">
     <thead><tr>${headers.map(label => `<th scope="col">${label}</th>`).join('')}</tr></thead>
     <tbody>${stocks.map((stock, i) => {
@@ -146,9 +159,9 @@ function paretoTable(stocks, side) {
         <p class="company">${escapeHTML(stock.name)}</p></td>
         <td>${number(stock.acc, 1)}</td><td>${number(stock.dist, 1)}</td>
         <td>${number(stock.timing, 1)}</td>
-        <td class="resistance">${Number.isFinite(stock.resistance) ? price.format(stock.resistance) : '—'}</td>
+        <td class="reference-price">${formatPrice(stock[level])}</td>
         <td>${phaseGraphic(stock) || '—'}</td>
-        <td class="chart-cell">${backtestChart(stock, scale)}</td></tr>`;
+        <td class="chart-cell">${backtestChart(stock, scale)}${probabilitySummary(stock)}</td></tr>`;
     }).join('')}</tbody></table>`;
 }
 
@@ -346,8 +359,9 @@ function detail(ticker) {
     ${watch ? `<p class="condition">Sinyal dasar ${escapeHTML(stock.signal)} belum lolos konfirmasi gerak harga dan volume Pareto.</p>` : ''}
     <p class="company">${escapeHTML(stock.name)}</p><dl class="metrics">
     ${metric('Accum', number(stock.acc))}${metric('Distrib', number(stock.dist))}
-    ${metric('Timing', number(stock.timing))}${metric('Harga', number(stock.price, 2))}</dl>
-    ${phaseGraphic(stock)}${ranked ? backtestChart(ranked) : ''}`;
+    ${metric('Timing', number(stock.timing))}${metric('Harga', formatPrice(stock.price))}
+    ${metric('Ref. Support', formatPrice(stock.support))}${metric('Ref. Resistance', formatPrice(stock.resistance))}</dl>
+    ${phaseGraphic(stock)}${ranked ? backtestChart(ranked) + probabilitySummary(ranked) : ''}`;
   $('detail').hidden = false;
   $('detail').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   $('search').value = stock.ticker;
