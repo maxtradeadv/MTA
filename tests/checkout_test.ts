@@ -124,3 +124,33 @@ Deno.test('walk-forward uses the first session with a full lookback and a comple
   assert(backtest[0].count === 1 && backtest[0].eligibleSessions === 1, 'First full lookback was skipped');
   assert(backtest[1].count === 0 && backtest[1].eligibleSessions === 0, 'Incomplete T+3 must stay empty');
 });
+
+Deno.test('Pareto skips candidates without samples before taking the top five', () => {
+  const series = (ticker: string, sessions: number, direction: number) =>
+    Array.from({ length: sessions }, (_, i) => {
+      const day = 6 - sessions + i;
+      const close = 500 + 2 * day * direction;
+      const open = close - 5 * direction;
+      return {
+        ticker, date: `2025-01-0${day + 1}`, close, open,
+        high: Math.max(close, open), low: Math.min(close, open), volume: 10000,
+      };
+    });
+  const eligibleBuys = ['BUYB', 'BUYC', 'BUYD', 'BUYE', 'BUYF', 'BUYG'];
+  const rows = [
+    ...series('BUYA', 5, 1),
+    ...eligibleBuys.flatMap(ticker => series(ticker, 6, 1)),
+    ...series('SELLA', 5, -1),
+    ...series('SELLB', 6, -1),
+  ];
+  const result = buildScan(rows, 5, {}, 'Fixture', '2025-01-01', '2025-01-06');
+  assert(result, 'Fixture must produce a scan');
+  assert(result.results.find((row: { ticker: string }) => row.ticker === 'BUYA')?.paretoConfirmed,
+    'BUYA must pass the price and volume filter and remain searchable');
+  assert(result.buy.map((row: { ticker: string }) => row.ticker).join() === 'BUYB,BUYC,BUYD,BUYE,BUYF',
+    'Removing BUYA must free a spot for the next eligible candidate');
+  assert(result.buy[0].backtest[0].count === 1 && result.buy[0].backtest[0].return < 0,
+    'A single valid sample with a negative return must qualify');
+  assert(result.sell.length === 1 && result.sell[0].ticker === 'SELLB',
+    'SELL should omit sampleless candidates even if that leaves fewer than five');
+});

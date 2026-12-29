@@ -127,7 +127,7 @@ function backtestChart(stock, scale = chartScale([stock])) {
 }
 
 function paretoTable(stocks, side) {
-  if (!stocks.length) return `<p>Belum ada kandidat ${side} yang memenuhi syarat.</p>`;
+  if (!stocks.length) return `<p>Belum ada kandidat ${side} dengan konfirmasi harga, volume, dan sampel backtest.</p>`;
   const scale = chartScale(stocks);
   const price = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 });
   const headers = ['#', 'Emiten', 'Accum', 'Distrib', 'Timing', 'Ref. Resistance', 'Fase', 'Backtest'];
@@ -149,8 +149,10 @@ function paretoTable(stocks, side) {
 }
 
 function display(result) {
-  snapshot = result;
-  const { results, buy, sell, lookback, latest, from, to, barCount, source } = result;
+  // Saved scans can predate the backtest filter.
+  const hasSamples = stock => stock.backtest?.some(row => row.count > 0);
+  snapshot = { ...result, buy: result.buy.filter(hasSamples), sell: result.sell.filter(hasSamples) };
+  const { results, buy, sell, lookback, latest, from, to, barCount, source } = snapshot;
   const buyCount = results.filter(x => x.signal === 'BUY').length;
   const sellCount = results.filter(x => x.signal === 'SELL').length;
   const neutral = results.length - buyCount - sellCount;

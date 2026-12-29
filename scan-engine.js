@@ -148,9 +148,18 @@ export function buildScan(rows,lookback,catalog,source,from,to){
       ...moment(history,a,lookback)
     };
   });
-  const top=side=>results.filter(x=>x.signal===side&&x.paretoConfirmed)
-    .sort((a,b)=>b.timing-a.timing||b.score-a.score||a.ticker.localeCompare(b.ticker))
-    .slice(0,5).map(x=>({...x,backtest:historical(indexed.get(x.ticker),side,lookback)}));
+  const top = side => {
+    const candidates = results.filter(stock => stock.signal === side && stock.paretoConfirmed)
+      .sort((a, b) => b.timing - a.timing || b.score - a.score || a.ticker.localeCompare(b.ticker));
+    const ranked = [];
+    for (const candidate of candidates) {
+      const backtest = historical(indexed.get(candidate.ticker), side, lookback);
+      if (!backtest.some(row => row.count > 0)) continue;
+      ranked.push({ ...candidate, backtest });
+      if (ranked.length === 5) break;
+    }
+    return ranked;
+  };
   return {
     lookback,source,from,to,latest,barCount:rows.length,results,buy:top('BUY'),sell:top('SELL')
   };
