@@ -41,7 +41,7 @@ const data = first === '--input'
   ? JSON.parse(await Deno.readTextFile(last))
   : await download(first, last, Number(count));
 const { model, study } = studyEarlySignals(data.series, data.market);
-console.error(JSON.stringify({ ...study, analyzed: data.series.length, requested: data.requested ?? data.series.length }, null, 2));
-console.log(JSON.stringify({ ...model, study: {
-  from: study.from, holdoutFrom: study.holdoutFrom, symbols: data.series.length,
-} }, null, 2));
+console.log(JSON.stringify({
+  model: { ...model, study: { from: study.from, holdoutFrom: study.holdoutFrom, symbols: data.series.length } },
+  study: { ...study, analyzed: data.series.length, requested: data.requested ?? data.series.length },
+}, null, 2));

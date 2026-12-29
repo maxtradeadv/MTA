@@ -22,11 +22,18 @@ jobs:
       - name: Test chronological Yahoo Finance samples
         shell: bash
         run: |
-          set -o pipefail
+          set -euo pipefail
           npm exec --yes --package=deno@2.9.10 -- deno run \
             --allow-net=query1.finance.yahoo.com,query2.finance.yahoo.com \
-            scripts/calibrate-early.ts > early-calibration.next.json 2> >(tee early-study.log >&2)
-          cat early-calibration.next.json
+            scripts/calibrate-early.ts > early-study.json
+          jq '.model' early-study.json > early-calibration.next.json
+          jq -r '"::notice title=MTA early calibration::" + (.model | tojson),
+            "::notice title=MTA early validation::" + (.study | tojson)' early-study.json
+          jq -r '.study | "### Hasil uji MTA hingga \(.through)\n\n" +
+            "Uji sejak \(.holdoutFrom) dengan cakupan \(.analyzed)/\(.requested) emiten Yahoo.\n\n" +
+            "| Lookback dan sinyal | Sampel uji | Target tercapai | Model terbit |\n|---|---:|---:|---|\n" +
+            (.groups | to_entries | map("| \(.key) | \(.value.holdout.samples) | \(.value.holdout.hits) | \(.value.published // "—") |") | join("\n"))' \
+            early-study.json >> "$GITHUB_STEP_SUMMARY"
 
       - name: Save calibration and validation results
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -34,5 +41,5 @@ jobs:
           name: early-calibration
           path: |
             early-calibration.next.json
-            early-study.log
+            early-study.json
           retention-days: 7

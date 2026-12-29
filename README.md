@@ -52,7 +52,8 @@ Studi membandingkan tingkat dasar per sisi dan lookback, kelompok Timing, fase, 
 Jalankan workflow **Calibrate MTA early signals offline** melalui GitHub Actions atau jalankan perintah berikut. Periksa laporan uji sebelum memasukkan hasil dari `early-calibration.next.json` ke `early-calibration.json`.
 
 ```sh
-deno run --allow-net=query1.finance.yahoo.com,query2.finance.yahoo.com scripts/calibrate-early.ts > early-calibration.next.json
+deno run --allow-net=query1.finance.yahoo.com,query2.finance.yahoo.com scripts/calibrate-early.ts > early-study.json
+jq '.model' early-study.json > early-calibration.next.json
 ```
 
 Ekspor PNG menggunakan html2canvas 1.4.1. Lisensi MIT disertakan di `HTML2CANVAS-LICENSE.md`.
