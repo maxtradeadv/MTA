@@ -49,6 +49,8 @@ Target BUY adalah kenaikan minimal sebesar ATR sesi sinyal. Target SELL adalah p
 
 Studi membandingkan tingkat dasar per sisi dan lookback, kelompok Timing, fase, serta konfirmasi OHLCV berdasarkan persistensi harga-volume dan jarak ke level. Data dipisah menurut waktu untuk melatih, memilih, dan menguji metode. Hasil yang melintasi batas periode dibuang. Brier score mengukur selisih antara probabilitas dan hasil aktual, dengan nilai yang lebih kecil lebih baik. Angka hanya tampil bila kelompok yang sesuai atau tingkat dasarnya punya minimal 60 sampel latih, 30 sampel uji, cakupan emiten dan tanggal, serta selisih terhadap hasil uji maksimal 10 poin persentase. Mode scan membaca angka yang sudah diterbitkan di `early-calibration.json`.
 
+Estimasi untuk BUY lookback 30 sesi ditarik setelah audit pada emiten yang disisihkan dari pemilihan aturan. Kelompok dengan estimasi 38,8% mencapai target pada 12 dari 79 sinyal atau 15,2% di uji tersebut. [Studi uji independen](https://github.com/maxtradeadv/MTA/actions/runs/52531254391)
+
 Jalankan workflow **Calibrate MTA early signals offline** melalui GitHub Actions atau jalankan perintah berikut. Periksa laporan uji sebelum memasukkan hasil dari `early-calibration.next.json` ke `early-calibration.json`.
 
 ```sh

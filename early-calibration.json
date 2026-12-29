@@ -21,16 +21,6 @@
         }
       }
     },
-    "30:BUY": {
-      "method": "ohlcv",
-      "groups": {
-        "confirmed": {
-          "probability": 0.38848920863309355,
-          "samples": 137,
-          "tested": 34
-        }
-      }
-    },
     "30:SELL": {
       "method": "baseline",
       "groups": {
