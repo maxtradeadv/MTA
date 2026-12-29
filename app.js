@@ -144,8 +144,8 @@ function paretoTable(stocks, side) {
         <span class="dot ${band}" title="${label}" role="img" aria-label="${label}"></span>
         <button class="ticker" type="button" data-ticker="${escapeHTML(stock.ticker)}">${escapeHTML(stock.ticker)}</button>
         <p class="company">${escapeHTML(stock.name)}</p></td>
-        <td>${number(stock.acc)}</td><td>${number(stock.dist)}</td>
-        <td>${number(stock.timing)}</td>
+        <td>${number(stock.acc, 1)}</td><td>${number(stock.dist, 1)}</td>
+        <td>${number(stock.timing, 1)}</td>
         <td class="resistance">${Number.isFinite(stock.resistance) ? price.format(stock.resistance) : '—'}</td>
         <td>${phaseGraphic(stock) || '—'}</td>
         <td class="chart-cell">${backtestChart(stock, scale)}</td></tr>`;
@@ -182,7 +182,8 @@ function display(result) {
   $('market-summary').textContent = `Akumulasi ${level(avg('acc'))}, distribusi ${level(avg('dist'))}. Risiko turun ${number(avg('breakdown'))}/100.`;
   $('buy-list').innerHTML = paretoTable(buy, 'BUY');
   $('sell-list').innerHTML = paretoTable(sell, 'SELL');
-  $('metadata').textContent = `Data Connection · ${source} · ${results.length} emiten dianalisis · ${barCount} baris OHLCV · ${from} s.d. ${to} · Sesi terakhir ${latest}`;
+  const brokerDetail = source === 'Yahoo Finance' ? ' · tanpa rincian broker' : '';
+  $('metadata').textContent = `Data Connection · ${source}${brokerDetail} · ${results.length} emiten dianalisis · ${barCount} baris OHLCV · ${from} s.d. ${to} · Sesi terakhir ${latest}`;
   $('scan-form').hidden = true;
   $('payment').hidden = true;
   $('paid').hidden = false;

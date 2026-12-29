@@ -48,8 +48,9 @@ button:disabled { opacity: .55; cursor: wait; }
 .legend { display: flex; justify-content: center; gap: 8px; font-size: .62rem; margin-top: 8px; flex-wrap: wrap; }
 .legend span::before, .dot { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #a8b4ae; margin-right: 3px; }
 .legend span:nth-child(1)::before, .dot.green { background: var(--green); }
-.legend span:nth-child(2)::before, .dot.yellow { background: var(--orange); }
+.legend span:nth-child(2)::before { background: var(--orange); }
 .legend span:nth-child(3)::before, .dot.red { background: var(--red); }
+.dot.yellow { background: #c7a300; }
 .dot.orange { background: #e96e31; }
 .dot.purple { background: #713ac3; }
 .metrics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
