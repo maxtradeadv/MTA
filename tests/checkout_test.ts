@@ -1,5 +1,6 @@
 import { createCheckoutHandler } from '../checkout.ts';
 import { buildScan } from '../scan-engine.js';
+import { comparePareto } from '../pareto-ranking.js';
 
 const base = 'http://127.0.0.1:3000';
 const id = 'mta-9244ede0-fce0-4000-9000-f3008d9041e9';
@@ -153,4 +154,18 @@ Deno.test('Pareto skips candidates without samples before taking the top five', 
     'A single valid sample with a negative return must qualify');
   assert(result.sell.length === 1 && result.sell[0].ticker === 'SELLB',
     'SELL should omit sampleless candidates even if that leaves fewer than five');
+});
+
+Deno.test('Pareto prioritizes fundamental categories before timing', () => {
+  const candidates = [
+    { ticker: 'NODATA', band: null, timing: 100, score: 100 },
+    { ticker: 'RED', band: 'red', timing: 99, score: 90 },
+    { ticker: 'ORNG', band: 'orange', timing: 98, score: 90 },
+    { ticker: 'YLW', band: 'yellow', timing: 97, score: 90 },
+    { ticker: 'SLOW', band: 'green', timing: 60, score: 90 },
+    { ticker: 'FAST', band: 'green', timing: 70, score: 80 },
+    { ticker: 'PURP', band: 'purple', timing: 50, score: 80 },
+  ];
+  const order = candidates.sort(comparePareto).map(stock => stock.ticker).join();
+  assert(order === 'PURP,FAST,SLOW,YLW,ORNG,RED,NODATA', 'Expected fundamental priority followed by timing');
 });

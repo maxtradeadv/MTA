@@ -1,3 +1,5 @@
+import { comparePareto } from './pareto-ranking.js';
+
 const $ = id => document.getElementById(id);
 const orderKey = 'mta-scan-order-v2';
 const resultKey = 'mta-scan-result-v1';
@@ -151,7 +153,11 @@ function paretoTable(stocks, side) {
 function display(result) {
   // Saved scans can predate the backtest filter.
   const hasSamples = stock => stock.backtest?.some(row => row.count > 0);
-  snapshot = { ...result, buy: result.buy.filter(hasSamples), sell: result.sell.filter(hasSamples) };
+  snapshot = {
+    ...result,
+    buy: result.buy.filter(hasSamples).sort(comparePareto),
+    sell: result.sell.filter(hasSamples).sort(comparePareto),
+  };
   const { results, buy, sell, lookback, latest, from, to, barCount, source } = snapshot;
   const buyCount = results.filter(x => x.signal === 'BUY').length;
   const sellCount = results.filter(x => x.signal === 'SELL').length;
@@ -221,13 +227,12 @@ async function scanTrialMarket(lookback) {
   if (!reports.length) throw Error('Yahoo Finance belum menyediakan riwayat yang cukup untuk lookback ini.');
   const latest = reports.map(report => report.latest).sort().at(-1);
   const current = reports.filter(report => report.latest === latest);
-  const order = (a, b) => b.timing - a.timing || b.score - a.score || a.ticker.localeCompare(b.ticker);
   const { from, to } = current[0];
   return {
     trial: true, source: current[0].source, latest, lookback, from, to,
     results: current.flatMap(report => report.results),
-    buy: current.flatMap(report => report.buy).sort(order).slice(0, 5),
-    sell: current.flatMap(report => report.sell).sort(order).slice(0, 5),
+    buy: current.flatMap(report => report.buy).sort(comparePareto).slice(0, 5),
+    sell: current.flatMap(report => report.sell).sort(comparePareto).slice(0, 5),
     barCount: current.reduce((sum, report) => sum + report.barCount, 0),
     coverage: { total: market.total, asOf: market.asOf, attempted, received, failed },
   };
