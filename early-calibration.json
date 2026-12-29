@@ -1,4 +1,50 @@
 {
-  "asOf": null,
-  "models": {}
+  "asOf": "2026-12-28",
+  "models": {
+    "5:BUY": {
+      "method": "baseline",
+      "groups": {
+        "all": {
+          "probability": 0.2045009784735812,
+          "samples": 1020,
+          "tested": 221
+        }
+      }
+    },
+    "5:SELL": {
+      "method": "baseline",
+      "groups": {
+        "all": {
+          "probability": 0.21581632653061225,
+          "samples": 1958,
+          "tested": 537
+        }
+      }
+    },
+    "30:BUY": {
+      "method": "ohlcv",
+      "groups": {
+        "confirmed": {
+          "probability": 0.38848920863309355,
+          "samples": 137,
+          "tested": 34
+        }
+      }
+    },
+    "30:SELL": {
+      "method": "baseline",
+      "groups": {
+        "all": {
+          "probability": 0.21016166281755197,
+          "samples": 431,
+          "tested": 136
+        }
+      }
+    }
+  },
+  "study": {
+    "from": "2023-01-02",
+    "holdoutFrom": "2026-03-13",
+    "symbols": 175
+  }
 }

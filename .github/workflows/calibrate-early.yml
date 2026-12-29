@@ -28,7 +28,9 @@ jobs:
             scripts/calibrate-early.ts > early-study.json
           jq '.model' early-study.json > early-calibration.next.json
           jq -r '"::notice title=MTA early calibration::" + (.model | tojson),
-            "::notice title=MTA early validation::" + (.study | tojson)' early-study.json
+            "::notice title=MTA early validation summary::" + (.study | del(.groups) | tojson),
+            (.study.groups | to_entries[] | "::notice title=MTA early validation \(.key)::" + (.value | tojson))' \
+            early-study.json
           jq -r '.study | "### Hasil uji MTA hingga \(.through)\n\n" +
             "Uji sejak \(.holdoutFrom) dengan cakupan \(.analyzed)/\(.requested) emiten Yahoo.\n\n" +
             "| Lookback dan sinyal | Sampel uji | Target tercapai | Model terbit |\n|---|---:|---:|---|\n" +
