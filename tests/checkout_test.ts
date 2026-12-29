@@ -1,7 +1,7 @@
 import { createCheckoutHandler } from '../checkout.ts';
 import { calibratedProbability } from '../early-probability.js';
 import { buildScan } from '../scan-engine.js';
-import { comparePareto } from '../pareto-ranking.js';
+import { comparePareto, compareSellPareto } from '../pareto-ranking.js';
 import { studyEarlySignals } from '../scripts/early-study.js';
 
 const base = 'http://127.0.0.1:3000';
@@ -151,16 +151,19 @@ Deno.test('Pareto skips candidates without samples before taking the top five', 
     ...eligibleBuys.flatMap(ticker => series(ticker, 6, 1)),
     ...series('SELLA', 5, -1),
     ...series('SELLB', 6, -1),
+    ...series('SELLC', 6, -1),
+    ...series('SELLD', 6, -1),
   ];
-  const result = buildScan(rows, 5, {}, 'Fixture', '2025-01-01', '2025-01-06');
+  const catalog = { SELLA: { band: 'purple' }, SELLB: { band: 'red' }, SELLD: { band: 'green' } };
+  const result = buildScan(rows, 5, catalog, 'Fixture', '2025-01-01', '2025-01-06');
   assert(result, 'Fixture must produce a scan');
   assert(result.results.find((row: { ticker: string }) => row.ticker === 'BUYA')?.paretoConfirmed,
     'BUYA must pass the price and volume filter and remain searchable');
   assert(result.buy.map((row: { ticker: string }) => row.ticker).join() === 'BUYB,BUYC,BUYD,BUYE,BUYF',
     'Removing BUYA must free a spot for the next eligible candidate');
   assert(result.buy[0].backtest[0].count === 1, 'A single BUY sample must qualify');
-  assert(result.sell.length === 1 && result.sell[0].ticker === 'SELLB',
-    'SELL should omit sampleless candidates even if that leaves fewer than five');
+  assert(result.sell.map((row: { ticker: string }) => row.ticker).join() === 'SELLD,SELLB,SELLC',
+    'SELL must omit a purple candidate without samples and retain eligible red and unrated candidates');
   const sellBacktest = result.sell[0].backtest[0];
   const sellMove = (490 / 492 - 1) * 100;
   assert(sellBacktest.count === 1 && sellBacktest.returnBasis === 'price' &&
@@ -168,7 +171,7 @@ Deno.test('Pareto skips candidates without samples before taking the top five', 
     'SELL must show a negative price change and count a decline before fees');
 });
 
-Deno.test('Pareto uses fundamental categories only after timing and technical score', () => {
+Deno.test('BUY prioritizes technical scores and SELL prioritizes fundamental categories', () => {
   const candidates = [
     { ticker: 'NODATA', band: null, timing: 100, score: 100 },
     { ticker: 'RED', band: 'red', timing: 99, score: 90 },
@@ -178,8 +181,10 @@ Deno.test('Pareto uses fundamental categories only after timing and technical sc
     { ticker: 'FAST', band: 'green', timing: 70, score: 80 },
     { ticker: 'PURP', band: 'purple', timing: 70, score: 80 },
   ];
-  const order = candidates.sort(comparePareto).map(stock => stock.ticker).join();
-  assert(order === 'NODATA,RED,ORNG,YLW,PURP,FAST,SLOW', 'Expected timing, score, then fundamental rank');
+  const buyOrder = [...candidates].sort(comparePareto).map(stock => stock.ticker).join();
+  assert(buyOrder === 'NODATA,RED,ORNG,YLW,PURP,FAST,SLOW', 'BUY uses timing, score, then fundamental rank');
+  const sellOrder = [...candidates].sort(compareSellPareto).map(stock => stock.ticker).join();
+  assert(sellOrder === 'PURP,FAST,SLOW,YLW,ORNG,RED,NODATA', 'SELL uses fundamental rank, timing, then score');
 });
 
 Deno.test('early probability uses earlier calibration and an explicitly validated group or baseline', () => {

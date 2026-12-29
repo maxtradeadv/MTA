@@ -2,7 +2,7 @@ import './analysis.js';
 import './calibration.js';
 import earlyCalibration from './early-calibration.json' with { type: 'json' };
 import { calibratedProbability } from './early-probability.js';
-import { comparePareto } from './pareto-ranking.js';
+import { comparePareto, compareSellPareto } from './pareto-ranking.js';
 
 const clamp=(x,a=0,b=100)=>Math.max(a,Math.min(b,x));
 const pct=(a,b)=>b?((a/b)-1)*100:0;
@@ -150,7 +150,7 @@ export function buildScan(rows,lookback,catalog,source,from,to){
   });
   const top = side => {
     const candidates = results.filter(stock => stock.signal === side && stock.paretoConfirmed)
-      .sort(comparePareto);
+      .sort(side === 'SELL' ? compareSellPareto : comparePareto);
     const ranked = [];
     for (const candidate of candidates) {
       const history = indexed.get(candidate.ticker);
