@@ -100,22 +100,19 @@ export function confirmsSwing(signal, history) {
   return directionalMove >= minimumMove;
 }
 
-function historical(series,side,lookback){
-  return horizons.map(h=>{
-    const result=globalThis.StockFlowCalibration.walkForward([series],{
-      lookback,horizon:h,buyCostPct:.15,sellCostPct:.25,confirmSignal:confirmsSwing
+function historical(series, side, lookback) {
+  const direction = side === 'BUY' ? 1 : -1;
+  return horizons.map(h => {
+    const { observations } = globalThis.StockFlowCalibration.walkForward([series], {
+      lookback, horizon: h, buyCostPct: 0, sellCostPct: 0, confirmSignal: confirmsSwing,
     });
-    const eligibleSessions=Math.max(0,series.rows.length-lookback-h+1);
-    if (side === 'BUY') {
-      const {avgReturn,hitRate,count}=result.buy;
-      return {h,return:avgReturn,hitRate,count,eligibleSessions};
-    }
-    const moves=result.observations.filter(row=>row.signal==='SELL').map(row=>row.priceReturn);
-    const count=moves.length;
+    const eligibleSessions = Math.max(0, series.rows.length - lookback - h + 1);
+    const moves = observations.filter(row => row.signal === side).map(row => row.priceReturn);
+    const count = moves.length;
     return {
-      h, count, eligibleSessions, returnBasis:'price',
-      return:count ? moves.reduce((sum, move)=>sum+move,0)/count : null,
-      hitRate:count ? 100*moves.filter(move=>move<0).length/count : null,
+      h, count, eligibleSessions, returnBasis: 'price',
+      return: count ? moves.reduce((sum, move) => sum + move, 0) / count : null,
+      hitRate: count ? 100 * moves.filter(move => move * direction > 0).length / count : null,
     };
   });
 }

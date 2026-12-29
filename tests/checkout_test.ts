@@ -123,6 +123,10 @@ Deno.test('walk-forward uses the first session with a full lookback and a comple
   assert(result?.buy.length, 'Fixture must qualify for BUY');
   const { backtest } = result.buy[0];
   assert(backtest[0].count === 1 && backtest[0].eligibleSessions === 1, 'First full lookback was skipped');
+  const buyMove = (510 / 508 - 1) * 100;
+  assert(backtest[0].returnBasis === 'price' &&
+    Math.abs((backtest[0].return ?? NaN) - buyMove) < 1e-8 && backtest[0].hitRate === 100,
+    'BUY must show price change from signal close and count a rise before fees');
   assert(backtest[1].count === 0 && backtest[1].eligibleSessions === 0, 'Incomplete T+3 must stay empty');
 });
 
@@ -150,22 +154,26 @@ Deno.test('Pareto skips candidates without samples before taking the top five', 
     'BUYA must pass the price and volume filter and remain searchable');
   assert(result.buy.map((row: { ticker: string }) => row.ticker).join() === 'BUYB,BUYC,BUYD,BUYE,BUYF',
     'Removing BUYA must free a spot for the next eligible candidate');
-  assert(result.buy[0].backtest[0].count === 1 && result.buy[0].backtest[0].return < 0,
-    'A single valid sample with a negative return must qualify');
+  assert(result.buy[0].backtest[0].count === 1, 'A single BUY sample must qualify');
   assert(result.sell.length === 1 && result.sell[0].ticker === 'SELLB',
     'SELL should omit sampleless candidates even if that leaves fewer than five');
+  const sellBacktest = result.sell[0].backtest[0];
+  const sellMove = (490 / 492 - 1) * 100;
+  assert(sellBacktest.count === 1 && sellBacktest.returnBasis === 'price' &&
+    Math.abs((sellBacktest.return ?? NaN) - sellMove) < 1e-8 && sellBacktest.hitRate === 100,
+    'SELL must show a negative price change and count a decline before fees');
 });
 
-Deno.test('Pareto prioritizes fundamental categories before timing', () => {
+Deno.test('Pareto uses fundamental categories only after timing and technical score', () => {
   const candidates = [
     { ticker: 'NODATA', band: null, timing: 100, score: 100 },
     { ticker: 'RED', band: 'red', timing: 99, score: 90 },
     { ticker: 'ORNG', band: 'orange', timing: 98, score: 90 },
-    { ticker: 'YLW', band: 'yellow', timing: 97, score: 90 },
+    { ticker: 'YLW', band: 'yellow', timing: 98, score: 80 },
     { ticker: 'SLOW', band: 'green', timing: 60, score: 90 },
     { ticker: 'FAST', band: 'green', timing: 70, score: 80 },
-    { ticker: 'PURP', band: 'purple', timing: 50, score: 80 },
+    { ticker: 'PURP', band: 'purple', timing: 70, score: 80 },
   ];
   const order = candidates.sort(comparePareto).map(stock => stock.ticker).join();
-  assert(order === 'PURP,FAST,SLOW,YLW,ORNG,RED,NODATA', 'Expected fundamental priority followed by timing');
+  assert(order === 'NODATA,RED,ORNG,YLW,PURP,FAST,SLOW', 'Expected timing, score, then fundamental rank');
 });

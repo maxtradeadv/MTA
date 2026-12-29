@@ -7,8 +7,8 @@ const fundamentalPriority = new Map([
 ]);
 
 export function comparePareto(a, b) {
-  return (fundamentalPriority.get(b.band) ?? 0) - (fundamentalPriority.get(a.band) ?? 0) ||
-    b.timing - a.timing ||
+  return b.timing - a.timing ||
     b.score - a.score ||
+    (fundamentalPriority.get(b.band) ?? 0) - (fundamentalPriority.get(a.band) ?? 0) ||
     a.ticker.localeCompare(b.ticker);
 }

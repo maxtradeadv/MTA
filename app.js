@@ -44,15 +44,19 @@ function phaseGraphic(stock) {
 }
 
 function chartRows(stock) {
+  const sell = stock.signal === 'SELL';
   return (stock.backtest || []).map(row => {
-    if (stock.signal !== 'SELL' || row.returnBasis === 'price') return row;
-    // Old SELL snapshots recorded avoided downside less the 0.25% sell fee.
-    // Their hit rate used that fee, so the raw decline rate is unavailable.
-    return {
-      ...row,
-      return: Number.isFinite(row.return) ? -(row.return + .25) : null,
-      hitRate: null,
-    };
+    if (row.returnBasis === 'price') return row;
+    // Old BUY snapshots used a 0.15% entry fee and 0.25% exit fee.
+    // Old SELL snapshots used avoided downside less the 0.25% exit fee.
+    let priceReturn = null;
+    if (Number.isFinite(row.return)) {
+      priceReturn = sell
+        ? -(row.return + .25)
+        : ((1 + row.return / 100) * 1.0015 / .9975 - 1) * 100;
+    }
+    // The fee-adjusted hit rate cannot be converted without individual samples.
+    return { ...row, return: priceReturn, hitRate: null };
   });
 }
 
@@ -103,11 +107,9 @@ function backtestChart(stock, scale = chartScale([stock])) {
     return `<path d="M278 ${y}h4" stroke="#91a89b"/>
       <text x="286" y="${y + 3}" fill="#405b50">${value}</text>`;
   }).join('');
-  const sell = stock.signal === 'SELL';
-  const returnLabel = sell ? 'perubahan harga' : 'return net';
-  const hitLabel = sell ? 'harga turun' : 'trade untung';
+  const hitLabel = stock.signal === 'SELL' ? 'harga turun' : 'harga naik';
   const description = rows.map(row =>
-    `T+${row.h}: ${returnLabel} ${percentage(row.return)}, ${hitLabel} ${percentage(row.hitRate, 0)}, ${row.count} sinyal`).join('; ');
+    `T+${row.h}: perubahan harga ${percentage(row.return)}, ${hitLabel} ${percentage(row.hitRate, 0)}, ${row.count} sinyal`).join('; ');
   return `<svg class="backtest-chart" viewBox="0 0 332 98" role="img" aria-label="${escapeHTML(description)}" font-size="10">
     <title>${escapeHTML(description)}</title>
     <path d="M40 ${top}V${bottom}H278V${top}" fill="none" stroke="#91a89b"/>
