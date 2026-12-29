@@ -154,13 +154,16 @@ Deno.test('Pareto skips candidates without samples before taking the top five', 
     ...series('SELLC', 6, -1),
     ...series('SELLD', 6, -1),
   ];
-  const catalog = { SELLA: { band: 'purple' }, SELLB: { band: 'red' }, SELLD: { band: 'green' } };
+  const catalog = {
+    BUYA: { band: 'purple' }, BUYB: { band: 'orange' }, BUYD: { band: 'yellow' }, BUYG: { band: 'green' },
+    SELLA: { band: 'purple' }, SELLB: { band: 'red' }, SELLD: { band: 'green' },
+  };
   const result = buildScan(rows, 5, catalog, 'Fixture', '2025-01-01', '2025-01-06');
   assert(result, 'Fixture must produce a scan');
   assert(result.results.find((row: { ticker: string }) => row.ticker === 'BUYA')?.paretoConfirmed,
     'BUYA must pass the price and volume filter and remain searchable');
-  assert(result.buy.map((row: { ticker: string }) => row.ticker).join() === 'BUYB,BUYC,BUYD,BUYE,BUYF',
-    'Removing BUYA must free a spot for the next eligible candidate');
+  assert(result.buy.map((row: { ticker: string }) => row.ticker).join() === 'BUYG,BUYD,BUYB,BUYC,BUYE',
+    'BUY must omit a purple candidate without samples and take the best eligible categories before cutting to five');
   assert(result.buy[0].backtest[0].count === 1, 'A single BUY sample must qualify');
   assert(result.sell.map((row: { ticker: string }) => row.ticker).join() === 'SELLD,SELLB,SELLC',
     'SELL must omit a purple candidate without samples and retain eligible red and unrated candidates');
@@ -171,7 +174,7 @@ Deno.test('Pareto skips candidates without samples before taking the top five', 
     'SELL must show a negative price change and count a decline before fees');
 });
 
-Deno.test('BUY prioritizes technical scores and SELL prioritizes fundamental categories', () => {
+Deno.test('Pareto orders both sides by fundamental category, timing, then score', () => {
   const candidates = [
     { ticker: 'NODATA', band: null, timing: 100, score: 100 },
     { ticker: 'RED', band: 'red', timing: 99, score: 90 },
@@ -179,12 +182,12 @@ Deno.test('BUY prioritizes technical scores and SELL prioritizes fundamental cat
     { ticker: 'YLW', band: 'yellow', timing: 98, score: 80 },
     { ticker: 'SLOW', band: 'green', timing: 60, score: 90 },
     { ticker: 'FAST', band: 'green', timing: 70, score: 80 },
+    { ticker: 'BEST', band: 'green', timing: 70, score: 90 },
     { ticker: 'PURP', band: 'purple', timing: 70, score: 80 },
   ];
-  const buyOrder = [...candidates].sort(comparePareto).map(stock => stock.ticker).join();
-  assert(buyOrder === 'NODATA,RED,ORNG,YLW,PURP,FAST,SLOW', 'BUY uses timing, score, then fundamental rank');
-  const sellOrder = [...candidates].sort(compareSellPareto).map(stock => stock.ticker).join();
-  assert(sellOrder === 'PURP,FAST,SLOW,YLW,ORNG,RED,NODATA', 'SELL uses fundamental rank, timing, then score');
+  const order = candidates.sort(comparePareto).map(stock => stock.ticker).join();
+  assert(order === 'PURP,BEST,FAST,SLOW,YLW,ORNG,RED,NODATA', 'Both sides group categories before comparing scores');
+  assert(compareSellPareto === comparePareto, 'Older PWA callers must also receive the shared ordering rule');
 });
 
 Deno.test('early probability uses earlier calibration and an explicitly validated group or baseline', () => {

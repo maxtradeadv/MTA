@@ -1,4 +1,4 @@
-import { comparePareto, compareSellPareto } from './pareto-ranking.js';
+import { comparePareto } from './pareto-ranking.js';
 
 const $ = id => document.getElementById(id);
 const orderKey = 'mta-scan-order-v2';
@@ -182,7 +182,7 @@ function display(result) {
   snapshot = {
     ...result,
     buy: result.buy.filter(hasSamples).sort(comparePareto),
-    sell: result.sell.filter(hasSamples).sort(compareSellPareto),
+    sell: result.sell.filter(hasSamples).sort(comparePareto),
   };
   const { results, buy, sell, lookback, latest, from, to, barCount, source } = snapshot;
   const buySignals = results.filter(x => x.signal === 'BUY');
@@ -261,7 +261,7 @@ async function scanTrialMarket(lookback) {
     trial: true, source: current[0].source, latest, lookback, from, to,
     results: current.flatMap(report => report.results),
     buy: current.flatMap(report => report.buy).sort(comparePareto).slice(0, 5),
-    sell: current.flatMap(report => report.sell).sort(compareSellPareto).slice(0, 5),
+    sell: current.flatMap(report => report.sell).sort(comparePareto).slice(0, 5),
     barCount: current.reduce((sum, report) => sum + report.barCount, 0),
     coverage: { total: market.total, asOf: market.asOf, attempted, received, failed },
   };
