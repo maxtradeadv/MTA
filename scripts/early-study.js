@@ -16,7 +16,8 @@ function orderedBars(rows) {
     .sort((a, b) => a.date.localeCompare(b.date));
 }
 
-function collectObservations(series, market) {
+export function collectEarlyObservations(series, marketRows, describe) {
+  const market = orderedBars(marketRows);
   const sessions = market.map((bar, index) => {
     const previous = market[index - 20]?.close;
     const move = previous ? bar.close / previous - 1 : 0;
@@ -53,12 +54,14 @@ function collectObservations(series, market) {
         });
         const side = analysis.signal;
         if (!previous[side.toLowerCase()].count) continue;
-        const evidence = calibrationEvidence(history, { ...analysis, ...signalTiming(history, analysis, lookback) });
+        const signal = { ...analysis, ...signalTiming(history, analysis, lookback) };
+        const evidence = calibrationEvidence(history, signal);
         const direction = side === 'BUY' ? 1 : -1;
         const moveAtr = (exit.close - entry.open) * direction / analysis.atr;
         observations.push({
           ticker, date, exitDate, lookback, side, moveAtr,
           hit: moveAtr >= EARLY_TARGET_ATR, regime: sessions[marketIndex].regime, ...evidence,
+          ...describe?.(history, signal, market, marketIndex),
         });
         // A new same-side observation starts after the prior holding window.
         heldThrough.set(side, exitDate);
@@ -154,7 +157,7 @@ export function studyEarlySignals(series, marketRows) {
   const holdoutFrom = market[Math.floor(market.length * .80)].date;
   const model = { asOf: market.at(-1).date, models: {} };
   const study = { from: market[0].date, selectionFrom, holdoutFrom, through: model.asOf, groups: {} };
-  const observations = collectObservations(series, market);
+  const observations = collectEarlyObservations(series, market);
   for (const lookback of lookbacks) {
     for (const side of sides) {
       const key = `${lookback}:${side}`;
