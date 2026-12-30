@@ -17,6 +17,6 @@ export async function trialMarket(req: Request) {
     return Response.json({ error: 'Batch atau lookback tidak valid.' }, { status: 400, headers });
   }
   const tickers = universe.tickers.slice(index * batchSize, (index + 1) * batchSize);
-  const { report, received } = await calculateMarketBatch(tickers, lookback);
-  return Response.json({ report, received, attempted: tickers.length }, { headers });
+  const { report, alternate, received } = await calculateMarketBatch(tickers, lookback, Date.now(), true);
+  return Response.json({ report, alternate, received, attempted: tickers.length }, { headers });
 }

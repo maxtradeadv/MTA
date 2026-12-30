@@ -118,7 +118,8 @@ function historical(series, side, lookback) {
   });
 }
 
-export function buildScan(rows,lookback,catalog,source,from,to){
+/** @param {((history: any[]) => boolean) | null} earlySellFilter */
+export function buildScan(rows,lookback,catalog,source,from,to,earlySellFilter=null){
   const byTicker=new Map();
   for(const row of rows){
     if(!/^[A-Z0-9]{2,6}$/.test(row.ticker)||!/^\d{4}-\d{2}-\d{2}$/.test(row.date)||
@@ -154,9 +155,11 @@ export function buildScan(rows,lookback,catalog,source,from,to){
     const ranked = [];
     for (const candidate of candidates) {
       const history = indexed.get(candidate.ticker);
+      if (side === 'SELL' && earlySellFilter && !earlySellFilter(history.rows)) continue;
       const backtest = historical(history, side, lookback);
       if (!backtest.some(row => row.count > 0)) continue;
-      const earlyProbability = calibratedProbability(earlyCalibration, candidate, history.rows, lookback);
+      const earlyProbability = side === 'SELL' && earlySellFilter
+        ? null : calibratedProbability(earlyCalibration, candidate, history.rows, lookback);
       ranked.push({ ...candidate, backtest, earlyProbability });
       if (ranked.length === 5) break;
     }

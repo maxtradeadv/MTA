@@ -16,6 +16,7 @@ const bands = {
   purple: 'Sehat + murah', green: 'Sehat', yellow: 'Moderat', orange: 'Lemah', red: 'Buruk',
 };
 let snapshot;
+const localReports = new Map();
 let busy = false;
 
 function read(key) {
@@ -210,7 +211,12 @@ function display(result) {
   $('sell-list').innerHTML = paretoTable(sell, 'SELL', sellSignals);
   const brokerDetail = source === 'Yahoo Finance' ? ' · tanpa rincian broker' : '';
   $('metadata').textContent = `Data Connection · ${source}${brokerDetail} · ${results.length} emiten dianalisis · ${barCount} baris OHLCV · ${from} s.d. ${to} · Sesi terakhir ${latest}`;
-  $('scan-form').hidden = true;
+  $('scan-form').hidden = false;
+  $('scan').hidden = true;
+  for (const radio of $('scan-form').querySelectorAll('input')) {
+    radio.checked = Number(radio.value) === lookback;
+    radio.disabled = !localReports.has(Number(radio.value));
+  }
   $('payment').hidden = true;
   $('paid').hidden = false;
   const label = result.demo ? 'TRIAL DEMO · Harga dan sinyal simulasi' :
@@ -234,6 +240,7 @@ async function scanTrialMarket(lookback) {
 
   const market = await get('/api/trial-market');
   const reports = [];
+  const alternatives = [];
   let received = 0;
   let attempted = 0;
   let failed = 0;
@@ -246,14 +253,24 @@ async function scanTrialMarket(lookback) {
         failed++;
         continue;
       }
-      const { report, received: found, attempted: requested } = response.value;
+      const { report, alternate, received: found, attempted: requested } = response.value;
       attempted += requested;
       received += found;
       if (report) reports.push(report);
+      if (alternate) alternatives.push(alternate);
     }
     $('status').textContent = `Scan Yahoo Finance · ${Math.min(i + 2, market.batches)}/${market.batches} batch selesai`;
   }
   if (!reports.length) throw Error('Yahoo Finance belum menyediakan riwayat yang cukup untuk lookback ini.');
+  const coverage = { total: market.total, asOf: market.asOf, attempted, received, failed };
+  const report = mergeTrialReports(reports, lookback, coverage);
+  const alternate = alternatives.length
+    ? mergeTrialReports(alternatives, lookback === 5 ? 30 : 5, coverage)
+    : null;
+  return { ...report, alternate };
+}
+
+function mergeTrialReports(reports, lookback, coverage) {
   const latest = reports.map(report => report.latest).sort().at(-1);
   const current = reports.filter(report => report.latest === latest);
   const { from, to } = current[0];
@@ -263,9 +280,28 @@ async function scanTrialMarket(lookback) {
     buy: current.flatMap(report => report.buy).sort(comparePareto).slice(0, 5),
     sell: current.flatMap(report => report.sell).sort(comparePareto).slice(0, 5),
     barCount: current.reduce((sum, report) => sum + report.barCount, 0),
-    coverage: { total: market.total, asOf: market.asOf, attempted, received, failed },
+    coverage,
   };
 }
+
+function openReports(result) {
+  const { alternate, ...primary } = result;
+  localReports.clear();
+  localReports.set(primary.lookback, primary);
+  if (alternate?.results?.length) {
+    localReports.set(alternate.lookback, { ...alternate, trial: primary.trial, demo: primary.demo });
+  }
+  display(primary);
+}
+
+$('scan-form').addEventListener('change', event => {
+  const result = localReports.get(Number(event.target.value));
+  if (result && snapshot?.lookback !== result.lookback) {
+    $('detail').hidden = true;
+    $('suggestions').hidden = true;
+    display(result);
+  }
+});
 
 async function api(order, input) {
   const response = await fetch('/api/scans/' + order.id, {
@@ -295,7 +331,7 @@ async function verify() {
   try {
     const result = await api(order, { action: 'verify', envelope: order.envelope });
     if (result.state === 'paid') {
-      display(result.snapshot);
+      openReports(result.snapshot);
       try {
         localStorage.setItem(resultKey, JSON.stringify(result.snapshot));
         localStorage.removeItem(orderKey);
@@ -332,12 +368,12 @@ $('scan-form').addEventListener('submit', async event => {
     $('status').textContent = 'Mengambil 60 hari data dan menghitung sinyal…';
     const health = await healthConfig;
     if (health?.trialMode) {
-      display(await scanTrialMarket(order.lookback));
+      openReports(await scanTrialMarket(order.lookback));
       return;
     }
     const result = await api(order, { lookback: order.lookback });
     if (result.state === 'trial') {
-      display(result.snapshot);
+      openReports(result.snapshot);
       return;
     }
     if (!result.id || !result.envelope || !result.checkout) throw Error('Hasil scan belum siap.');
@@ -437,7 +473,7 @@ $('save').addEventListener('click', async () => {
 });
 
 const cached = read(resultKey);
-if (cached?.results?.length && !cached.demo) display(cached);
+if (cached?.results?.length && !cached.demo) openReports(cached);
 else {
   const order = read(orderKey);
   if (order) {

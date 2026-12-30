@@ -22,3 +22,6 @@ early-calibration.json
 tests/
 scripts/
 idx-universe.json
+
+sell-early.js
+sell-early-v1.json
