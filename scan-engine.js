@@ -153,17 +153,22 @@ export function buildScan(rows,lookback,catalog,source,from,to,earlySellFilter=n
     const candidates = results.filter(stock => stock.signal === side && stock.paretoConfirmed)
       .sort(comparePareto);
     const ranked = [];
+    const watch = [];
     for (const candidate of candidates) {
       const history = indexed.get(candidate.ticker);
-      if (side === 'SELL' && earlySellFilter && !earlySellFilter(history.rows)) continue;
+      const earlySellConfirmed = side === 'SELL' && earlySellFilter
+        ? earlySellFilter(history.rows) : null;
+      if (earlySellConfirmed === false && watch.length === 5) continue;
       const backtest = historical(history, side, lookback);
       if (!backtest.some(row => row.count > 0)) continue;
       const earlyProbability = side === 'SELL' && earlySellFilter
         ? null : calibratedProbability(earlyCalibration, candidate, history.rows, lookback);
-      ranked.push({ ...candidate, backtest, earlyProbability });
+      const entry = { ...candidate, backtest, earlyProbability, earlySellConfirmed };
+      if (earlySellConfirmed === false) watch.push(entry);
+      else ranked.push(entry);
       if (ranked.length === 5) break;
     }
-    return ranked;
+    return [...ranked, ...watch].slice(0, 5);
   };
   return {
     lookback,source,from,to,latest,barCount:rows.length,results,buy:top('BUY'),sell:top('SELL')

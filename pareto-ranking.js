@@ -14,5 +14,10 @@ export function comparePareto(a, b) {
     a.ticker.localeCompare(b.ticker);
 }
 
-// Older PWA clients still import this name.
+
+export function compareSellCandidates(a, b) {
+  return Number(b.earlySellConfirmed === true) - Number(a.earlySellConfirmed === true) ||
+    comparePareto(a, b);
+}
+
 export { comparePareto as compareSellPareto };

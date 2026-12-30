@@ -1,4 +1,4 @@
-import { comparePareto } from './pareto-ranking.js';
+import { comparePareto, compareSellCandidates } from './pareto-ranking.js';
 
 const $ = id => document.getElementById(id);
 const orderKey = 'mta-scan-order-v2';
@@ -135,6 +135,8 @@ function backtestChart(stock, scale = chartScale([stock])) {
 
 function probabilitySummary(stock) {
   const estimate = stock.earlyProbability;
+  if (stock.earlySellConfirmed === true) return '<p class="early-estimate">Early exit terkonfirmasi</p>';
+  if (stock.earlySellConfirmed === false) return '<p class="early-estimate">Pantauan · model early exit belum konfirmasi</p>';
   if (!estimate) return '<p class="early-estimate">Kalibrasi peluang T+5 belum tersedia.</p>';
   const move = stock.signal === 'SELL' ? 'turun' : 'naik';
   const sampleScope = estimate.basis === 'baseline' ? ' umum' : '';
@@ -145,7 +147,7 @@ function probabilitySummary(stock) {
 
 function paretoTable(stocks, side, signals) {
   const coverage = `<p class="condition">${paretoCoverage(signals, stocks.length)}</p>`;
-  if (!stocks.length) return coverage;
+  if (!stocks.length) return `${coverage}<p class="condition">Belum ada kandidat yang lolos harga dan volume serta punya sampel backtest.</p>`;
   const scale = chartScale(stocks);
   const level = side === 'SELL' ? 'support' : 'resistance';
   const levelLabel = side === 'SELL' ? 'Ref. Support' : 'Ref. Resistance';
@@ -183,7 +185,7 @@ function display(result) {
   snapshot = {
     ...result,
     buy: result.buy.filter(hasSamples).sort(comparePareto),
-    sell: result.sell.filter(hasSamples).sort(comparePareto),
+    sell: result.sell.filter(hasSamples).sort(compareSellCandidates),
   };
   const { results, buy, sell, lookback, latest, from, to, barCount, source } = snapshot;
   const buySignals = results.filter(x => x.signal === 'BUY');
@@ -278,7 +280,7 @@ function mergeTrialReports(reports, lookback, coverage) {
     trial: true, source: current[0].source, latest, lookback, from, to,
     results: current.flatMap(report => report.results),
     buy: current.flatMap(report => report.buy).sort(comparePareto).slice(0, 5),
-    sell: current.flatMap(report => report.sell).sort(comparePareto).slice(0, 5),
+    sell: current.flatMap(report => report.sell).sort(compareSellCandidates).slice(0, 5),
     barCount: current.reduce((sum, report) => sum + report.barCount, 0),
     coverage,
   };

@@ -167,6 +167,15 @@ Deno.test('Pareto skips candidates without samples before taking the top five', 
   assert(result.buy[0].backtest[0].count === 1, 'A single BUY sample must qualify');
   assert(result.sell.map((row: { ticker: string }) => row.ticker).join() === 'SELLD,SELLB,SELLC',
     'SELL must omit a purple candidate without samples and retain eligible red and unrated candidates');
+  const withFilter = buildScan(rows, 5, catalog, 'Fixture', '2025-01-01', '2025-01-06',
+    history => history[0].ticker === 'SELLB');
+  assert(withFilter?.sell.map(row => row.ticker).join() === 'SELLB,SELLD,SELLC',
+    'Confirmed SELL must precede watch candidates and candidates without samples stay excluded');
+  assert(withFilter.sell.map(row => row.earlySellConfirmed).join() === 'true,false,false',
+    'Watch candidates must be marked separately from confirmed early exits');
+  const allWatch = buildScan(rows, 5, catalog, 'Fixture', '2025-01-01', '2025-01-06', () => false);
+  assert(allWatch?.sell.length === 3 && allWatch.sell.every(row => row.earlySellConfirmed === false),
+    'A strict filter must leave the eligible SELL watchlist visible');
   const sellBacktest = result.sell[0].backtest[0];
   const sellMove = (490 / 492 - 1) * 100;
   assert(sellBacktest.count === 1 && sellBacktest.returnBasis === 'price' &&
