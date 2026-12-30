@@ -1,0 +1,43 @@
+name: Prepare Yahoo study cache
+
+on:
+  push:
+    branches: [study/entry-exit-cache]
+    paths: ['.github/workflows/study-yahoo-cache.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  yahoo-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+
+      - name: Download OHLCV once with MTA's Yahoo provider
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm exec --yes --package=deno@2.9.10 -- deno run \
+            --allow-net=query1.finance.yahoo.com,query2.finance.yahoo.com \
+            --allow-read=.mta-data --allow-write=.mta-data \
+            scripts/cache-yahoo-study.ts .mta-data/entry-exit-study 2023-01-01 2026-12-29
+          sha256sum .mta-data/entry-exit-study/2023-01-01_2026-12-29/yahoo-ohlcv.json.gz
+
+      - name: Stage the archive in an unpublished release draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mta_file=.mta-data/entry-exit-study/2023-01-01_2026-12-29/yahoo-ohlcv.json.gz
+          mta_digest=$(sha256sum "$mta_file" | cut -d ' ' -f 1)
+          gh release create mta-research-ohlcv-20261229-transfer "$mta_file" \
+            --draft --target "$GITHUB_SHA" --title 'Temporary MTA research data transfer' \
+            --notes "Unpublished transfer of cached Yahoo OHLCV. SHA256 $mta_digest"
