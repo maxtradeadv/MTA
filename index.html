@@ -60,12 +60,37 @@
         </section>
         <section class="card pareto-legend" aria-label="Legenda Pareto">
           <h2>Cara membaca Pareto</h2>
-          <p><strong>Backtest</strong> · Grafik memakai sinyal historis searah dari emiten yang sama. Sumbu kiri (%) memuat rata-rata perubahan harga sebelum biaya (merah) dan persentase sampel yang naik untuk BUY atau turun untuk SELL (hijau). Perubahan diukur dari penutupan sesi sinyal sampai penutupan T+X. Batang menunjukkan jumlah sampel di sumbu kanan. Horizon kosong berarti belum ada sampel. Lookback 30 sesi menyisakan lebih sedikit sampel dalam histori 60 hari kalender, terutama untuk T+7.</p>
-          <p><strong>Peluang T+5</strong> · Perkiraan harga naik pada BUY atau turun setelah SELL minimal 1 ATR, dari pembukaan T+1 ke penutupan T+5 sebelum biaya. ATR mengukur volatilitas harga pada sesi sinyal. Jumlah sampel berasal dari sinyal historis lintas emiten dan angka muncul setelah lolos uji kalibrasi.</p>
-          <p><strong>Fundamental</strong> · <span class="dot purple"></span> Sehat + murah · <span class="dot green"></span> Sehat · <span class="dot yellow"></span> Moderat · <span class="dot orange"></span> Lemah · <span class="dot red"></span> Buruk · <span class="dot"></span> Data belum tersedia</p>
-          <p><strong>Seleksi Pareto</strong> · Volume minimal 1× rata-rata lookback sebelum sesi sinyal. Gerak penutupan harus searah sinyal dan mencapai nilai yang lebih besar antara 0,30% dan 0,35 ATR. Aturan harga dan volume ini juga berlaku di backtest. Untuk masuk Pareto, kandidat perlu minimal satu sampel backtest pada salah satu horizon T+1, T+3, T+5, atau T+7.</p>
-          <p><strong>Prioritas</strong> · Kandidat BUY dan SELL yang lolos diurutkan berdasarkan fundamental sesuai urutan warna di atas. Dalam kategori yang sama, urutannya mengikuti Timing, lalu Accum untuk BUY atau Distrib untuk SELL.</p>
-          <p><strong>Fase dan level harga</strong> · Titik merah menandai fase. Accum, Distrib, dan Timing memakai skala 0–100. Ref. Resistance pada BUY membantu membaca potensi breakout. Ref. Support pada SELL membantu membaca potensi pantulan atau breakdown. Detail emiten menampilkan kedua level dalam rupiah.</p>
+          <ul class="pareto-guide">
+            <li><strong>Grafik</strong>
+              <span><b class="guide-line price" aria-hidden="true">━</b> Merah = perubahan harga</span>
+              <span><b class="guide-line hit" aria-hidden="true">━</b> Hijau = % sampel searah (BUY ↑ / SELL ↓)</span>
+              <span><b class="guide-bar" aria-hidden="true">▥</b> Batang = jumlah sampel</span>
+            </li>
+            <li><strong>Warna emiten</strong>
+              <span><i class="dot purple" aria-hidden="true"></i> Sehat + murah</span>
+              <span><i class="dot green" aria-hidden="true"></i> Sehat</span>
+              <span><i class="dot yellow" aria-hidden="true"></i> Moderat</span>
+              <span><i class="dot orange" aria-hidden="true"></i> Lemah</span>
+              <span><i class="dot red" aria-hidden="true"></i> Buruk</span>
+              <span><i class="dot" aria-hidden="true"></i> Data kosong</span>
+            </li>
+            <li><strong>Baca tabel</strong>
+              <span>🔴 Titik merah = fase</span>
+              <span>↑ BUY = lihat resistance</span>
+              <span>↓ SELL = lihat support</span>
+              <span>Accum / Distrib / Timing = skor 0–100</span>
+            </li>
+            <li><strong>Masuk Pareto</strong>
+              <span>✓ Harga dan volume</span>
+              <span>✓ Ada sampel backtest</span>
+            </li>
+          </ul>
+          <details class="pareto-details">
+            <summary>Detail perhitungan</summary>
+            <p><strong>T+X</strong> = X sesi bursa setelah sinyal. Grafik membandingkan harga penutupan, sebelum biaya. Sumbu kiri = %, kanan = jumlah sampel. Titik kosong = belum ada sampel.</p>
+            <p><strong>Seleksi</strong> · Volume ≥ 1× rata-rata sebelumnya. Harga bergerak searah minimal 0,30% atau 0,35 ATR, ambil yang lebih besar. Urutan memakai fundamental, Timing, lalu Accum (BUY) atau Distrib (SELL). SELL memprioritaskan early exit terkonfirmasi.</p>
+            <p><strong>Peluang T+5</strong> · Jika tersedia, angka memperkirakan gerak searah ≥ 1 ATR dari pembukaan T+1 ke penutupan T+5. ATR mengukur volatilitas harga.</p>
+          </details>
         </section>
         <section class="card">
           <h2>🏆 Pareto Top 5 BUY</h2>

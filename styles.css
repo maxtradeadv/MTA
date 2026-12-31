@@ -77,6 +77,14 @@ figure { margin: 0; }
   .scan form { align-items: stretch; }
 }
 
+.pareto-guide { list-style: none; padding: 0; margin: 8px 0; font-size: .84rem; }
+.pareto-guide li { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 5px 0; }
+.pareto-guide li > strong { flex: 0 0 7rem; }
+.guide-line.price { color: var(--red); }
+.guide-line.hit { color: var(--green); }
+.guide-bar { color: #527465; }
+.pareto-details { font-size: .84rem; }
+.pareto-details summary { cursor: pointer; }
 .pareto-legend p { color: var(--muted); font-size: .84rem; margin-top: 7px; }
 .rank-table { width: 100%; border-collapse: collapse; text-align: left; table-layout: fixed; }
 .rank-table th, .rank-table td { padding: 4px; border-bottom: 1px solid var(--line); }
